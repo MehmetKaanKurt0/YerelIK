@@ -76,6 +76,11 @@ class TalepGirdi(BaseModel):
     aciklama: str | None = None
 
 
+def _yetkili_mi(karar_veren: Calisan, sahip: Calisan) -> bool:
+    """İK tüm şirketi görür; yönetici yalnız `yonetici_id` ile kendisine bağlı ekibini."""
+    return karar_veren.rol == "ik" or (karar_veren.rol == "yonetici" and sahip.yonetici_id == karar_veren.id)
+
+
 def _talep_json(t: IzinTalebi) -> dict:
     return {"talep_id": t.id, "tur": t.tur, "baslangic": t.baslangic.isoformat(),
             "bitis": t.bitis.isoformat(), "is_gunu": t.is_gunu, "durum": t.durum,
@@ -145,6 +150,8 @@ def talep_karar(talep_id: int, girdi: KararGirdi, db: Session = Depends(get_db))
     karar_veren = _calisan(db, girdi.karar_veren_sicil)
     if t.calisan_id == karar_veren.id:  # görev ayrılığı: talep sahibi karar veremez
         raise HTTPException(403, "Kendi izin talebinizi karara bağlayamazsınız")
+    if not _yetkili_mi(karar_veren, t.calisan):
+        raise HTTPException(403, "Bu talep sizin ekibinize ait değil")
     if t.durum != "beklemede":
         raise HTTPException(409, "Yalnızca bekleyen talepler karara bağlanabilir")
     t.durum = girdi.karar
@@ -161,7 +168,12 @@ def talep_karar(talep_id: int, girdi: KararGirdi, db: Session = Depends(get_db))
 
 
 @router.get("/izin-talepleri", dependencies=[Depends(_servis_anahtari)])
-def bekleyen_talepler(durum: str = "beklemede", db: Session = Depends(get_db)):
-    rows = db.scalars(select(IzinTalebi).where(IzinTalebi.durum == durum)).all()
+def bekleyen_talepler(goren_sicil: str, durum: str = "beklemede", db: Session = Depends(get_db)):
+    """`goren_sicil` zorunludur: liste her zaman isteği yapanın yetki kapsamıyla sınırlanır."""
+    goren = _calisan(db, goren_sicil)
+    if goren.rol not in ("ik", "yonetici"):
+        raise HTTPException(403, "Bu listeyi görme yetkiniz yok")
+    rows = [t for t in db.scalars(select(IzinTalebi).where(IzinTalebi.durum == durum)).all()
+            if _yetkili_mi(goren, t.calisan)]
     return [{**_talep_json(t), "sicil_no": t.calisan.sicil_no,
              "ad_soyad": f"{t.calisan.ad} {t.calisan.soyad}"} for t in rows]

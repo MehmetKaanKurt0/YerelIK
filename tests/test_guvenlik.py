@@ -59,3 +59,31 @@ def test_ik_talebini_baska_ik_uzmani_onaylar(istemci):
     zeynep = giris_yap(istemci, "zeynep.arslan@ornek.com.tr")
     tid = _bekleyen_talep("1001")
     assert _karar(istemci, zeynep, tid).status_code == 200
+
+
+# ---------------- #2 ekip kapsamı ----------------
+def test_yonetici_yalniz_ekibinin_taleplerini_listeler(istemci, ayse_ik):
+    ekip, ekip_disi = _bekleyen_talep("1003"), _bekleyen_talep("1005")  # Elif Mert'e bağlı, Zeynep değil
+    mert = giris_yap(istemci, "mert.kaya@ornek.com.tr")
+    assert [t["talep_id"] for t in istemci.get("/ik/izin-talepleri", headers=mert).json()] == [ekip]
+    ik_listesi = {t["talep_id"] for t in istemci.get("/ik/izin-talepleri", headers=ayse_ik).json()}
+    assert ik_listesi == {ekip, ekip_disi}  # İK tümünü görür
+
+
+def test_yonetici_ekip_disi_talebi_karara_baglayamaz(istemci):
+    mert = giris_yap(istemci, "mert.kaya@ornek.com.tr")
+    ekip, ekip_disi = _bekleyen_talep("1003"), _bekleyen_talep("1005")
+    for karar in ("onaylandi", "reddedildi"):
+        assert _karar(istemci, mert, ekip_disi, karar).status_code == 403
+    assert _durum(ekip_disi) == "beklemede"
+    assert _karar(istemci, mert, ekip).status_code == 200
+
+
+def test_hris_liste_ucu_goren_sicil_olmadan_calismaz(istemci):
+    """Servis anahtarıyla doğrudan çağrıda da kapsam zorunludur (fail-secure)."""
+    from app.config import settings
+    h = {"X-API-Key": settings.hris_api_key}
+    assert istemci.get("/hris/v1/izin-talepleri", headers=h).status_code == 422
+    _bekleyen_talep("1003")
+    r = istemci.get("/hris/v1/izin-talepleri", headers=h, params={"goren_sicil": "1004"})  # düz çalışan
+    assert r.status_code == 403

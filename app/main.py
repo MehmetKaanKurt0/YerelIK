@@ -140,7 +140,10 @@ class KararGirdi(BaseModel):
 
 @app.get("/ik/izin-talepleri")
 async def ik_talepler(request: Request, k: Calisan = Depends(rol_gerekli("ik", "yonetici"))):
-    return await request.app.state.hris.bekleyen_talepler()
+    try:
+        return await request.app.state.hris.bekleyen_talepler(k.sicil_no)
+    except HRISHatasi as e:
+        raise HTTPException(e.kod, e.mesaj)
 
 
 @app.post("/ik/izin-talepleri/{talep_id}/karar")

@@ -35,7 +35,7 @@ class HRISAdapter(ABC):
     async def talebi_gonder(self, sicil: str, talep_id: int) -> dict: ...
 
     @abstractmethod
-    async def bekleyen_talepler(self) -> list[dict]: ...
+    async def bekleyen_talepler(self, goren_sicil: str) -> list[dict]: ...
 
     @abstractmethod
     async def talep_karar(self, talep_id: int, karar: str, karar_veren_sicil: str) -> dict: ...
@@ -80,8 +80,8 @@ class RestHRISAdapter(HRISAdapter):
     async def talebi_gonder(self, sicil, talep_id):
         return await self._istek("POST", f"/izin-talepleri/{talep_id}/gonder", params={"sicil": sicil})
 
-    async def bekleyen_talepler(self):
-        return await self._istek("GET", "/izin-talepleri")
+    async def bekleyen_talepler(self, goren_sicil):
+        return await self._istek("GET", "/izin-talepleri", params={"goren_sicil": goren_sicil})
 
     async def talep_karar(self, talep_id, karar, karar_veren_sicil):
         return await self._istek("POST", f"/izin-talepleri/{talep_id}/karar",

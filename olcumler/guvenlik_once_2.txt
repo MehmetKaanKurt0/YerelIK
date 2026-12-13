@@ -1,0 +1,28 @@
+$ python -m pytest tests/test_guvenlik.py -q -k ekib or ekip or goren   # düzeltme ÖNCESİ (#2), 2026-12-13 22:15 (oturum belirteçleri gizlendi)
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+_____________ test_yonetici_yalniz_ekibinin_taleplerini_listeler ______________
+tests\test_guvenlik.py:68: in test_yonetici_yalniz_ekibinin_taleplerini_listeler
+    assert [t["talep_id"] for t in istemci.get("/ik/izin-talepleri", headers=mert).json()] == [ekip]
+E   assert [1, 2] == [1]
+E     
+E     Left contains one more item: 2
+E     Use -v to get more diff
+______________ test_yonetici_ekip_disi_talebi_karara_baglayamaz _______________
+tests\test_guvenlik.py:77: in test_yonetici_ekip_disi_talebi_karara_baglayamaz
+    assert _karar(istemci, mert, ekip_disi, karar).status_code == 403
+E   AssertionError: assert 200 == 403
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +    where <Response [200 OK]> = _karar(<starlette.testclient.TestClient object at 0x000001EC241379D0>, {'Authorization': 'Bearer <gizlendi>'}, 2, 'onaylandi')
+______________ test_hris_liste_ucu_goren_sicil_olmadan_calismaz _______________
+tests\test_guvenlik.py:86: in test_hris_liste_ucu_goren_sicil_olmadan_calismaz
+    assert istemci.get("/hris/v1/izin-talepleri", headers=h).status_code == 422
+E   AssertionError: assert 200 == 422
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +    where <Response [200 OK]> = get('/hris/v1/izin-talepleri', headers={'X-API-Key': 'mock-hris-anahtari'})
+E    +      where get = <starlette.testclient.TestClient object at 0x000001EC24135950>.get
+=========================== short test summary info ===========================
+FAILED tests/test_guvenlik.py::test_yonetici_yalniz_ekibinin_taleplerini_listeler
+FAILED tests/test_guvenlik.py::test_yonetici_ekip_disi_talebi_karara_baglayamaz
+FAILED tests/test_guvenlik.py::test_hris_liste_ucu_goren_sicil_olmadan_calismaz
+3 failed, 4 deselected in 2.07s
