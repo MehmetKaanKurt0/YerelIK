@@ -142,9 +142,11 @@ def talep_karar(talep_id: int, girdi: KararGirdi, db: Session = Depends(get_db))
     t = db.get(IzinTalebi, talep_id)
     if t is None:
         raise HTTPException(404, "Talep bulunamadı")
+    karar_veren = _calisan(db, girdi.karar_veren_sicil)
+    if t.calisan_id == karar_veren.id:  # görev ayrılığı: talep sahibi karar veremez
+        raise HTTPException(403, "Kendi izin talebinizi karara bağlayamazsınız")
     if t.durum != "beklemede":
         raise HTTPException(409, "Yalnızca bekleyen talepler karara bağlanabilir")
-    karar_veren = _calisan(db, girdi.karar_veren_sicil)
     t.durum = girdi.karar
     t.karar_veren_id = karar_veren.id
     t.karar_zamani = datetime.now()

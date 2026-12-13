@@ -1,0 +1,19 @@
+$ python -m pytest tests/test_guvenlik.py -q   # düzeltme ÖNCESİ (#1), 2026-12-13 22:14 (oturum belirteçleri gizlendi)
+FF..                                                                     [100%]
+================================== FAILURES ===================================
+__________________ test_yonetici_kendi_talebini_onaylayamaz ___________________
+tests\test_guvenlik.py:37: in test_yonetici_kendi_talebini_onaylayamaz
+    assert _karar(istemci, mert, tid).status_code == 403
+E   AssertionError: assert 200 == 403
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +    where <Response [200 OK]> = _karar(<starlette.testclient.TestClient object at 0x000001EE2CD5A7B0>, {'Authorization': 'Bearer <gizlendi>'}, 1)
+__________________ test_ik_kendi_talebini_karara_baglayamaz ___________________
+tests\test_guvenlik.py:44: in test_ik_kendi_talebini_karara_baglayamaz
+    assert _karar(istemci, ayse_ik, tid, karar).status_code == 403
+E   AssertionError: assert 200 == 403
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +    where <Response [200 OK]> = _karar(<starlette.testclient.TestClient object at 0x000001EE2CED5810>, {'Authorization': 'Bearer <gizlendi>'}, 1, 'onaylandi')
+=========================== short test summary info ===========================
+FAILED tests/test_guvenlik.py::test_yonetici_kendi_talebini_onaylayamaz - Ass...
+FAILED tests/test_guvenlik.py::test_ik_kendi_talebini_karara_baglayamaz - Ass...
+2 failed, 2 passed in 2.71s
