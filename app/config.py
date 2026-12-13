@@ -1,0 +1,42 @@
+"""Uygulama ayarları. Tüm değerler ortam değişkenleriyle (.env) değiştirilebilir."""
+import os
+
+try:  # .env dosyası varsa yükle
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+from dataclasses import dataclass, field
+
+
+def _env(key: str, default: str) -> str:
+    return os.environ.get(key, default)
+
+
+@dataclass(frozen=True)
+class Settings:
+    # Veritabanı (prototip: SQLite, üretim: PostgreSQL URL'si verilebilir)
+    database_url: str = field(default_factory=lambda: _env("YERELIK_DB_URL", "sqlite:///./yerelik.db"))
+
+    # Yerel model sunucusu (Ollama)
+    ollama_url: str = field(default_factory=lambda: _env("YERELIK_OLLAMA_URL", "http://localhost:11434"))
+    llm_model: str = field(default_factory=lambda: _env("YERELIK_LLM_MODEL", "qwen3:4b"))
+    embed_model: str = field(default_factory=lambda: _env("YERELIK_EMBED_MODEL", "bge-m3"))
+    llm_timeout_s: float = float(_env("YERELIK_LLM_TIMEOUT", "180"))
+    llm_temperature: float = float(_env("YERELIK_LLM_TEMPERATURE", "0.2"))
+
+    # Kimlik doğrulama
+    jwt_secret: str = field(default_factory=lambda: _env("YERELIK_JWT_SECRET", "gelistirme-icin-degistirin-uretimde-kullanmayin-32+"))
+    jwt_ttl_min: int = int(_env("YERELIK_JWT_TTL_MIN", "480"))
+
+    # Şirket İK sistemi (HRIS) entegrasyonu – prototipte aynı uygulama içindeki mock HRIS
+    # "inprocess": mock HRIS aynı uygulama içinde (ASGI) çağrılır; gerçek HRIS için URL verilir.
+    hris_base_url: str = field(default_factory=lambda: _env("YERELIK_HRIS_URL", "inprocess"))
+    hris_api_key: str = field(default_factory=lambda: _env("YERELIK_HRIS_KEY", "mock-hris-anahtari"))
+
+    # Ajan
+    max_tool_steps: int = int(_env("YERELIK_MAX_TOOL_STEPS", "4"))
+    company_name: str = field(default_factory=lambda: _env("YERELIK_SIRKET", "Örnek Teknoloji A.Ş."))
+
+
+settings = Settings()
