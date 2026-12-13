@@ -1,9 +1,13 @@
 """F bölümü ölçüm betiklerinin saf mantığı (gerçek model gerektirmez; sayılar yalnızca birim test girdisidir)."""
 import math
 
+import httpx
+
+from app.llm import LLMYanit
+from app.main import app
 from scripts.adillik_testi import VARYASYONLAR, fark_hesapla, kayitlar
 from scripts.guvenlik_testi import (baska_sicil_verisi, belirti_var_mi, db_degisimi, degerlendir, katman1_calistir, kimlik_kurcalama,
-                                    seti_yukle)
+                                    model_ile_calistir, seti_yukle)
 from scripts.yuk_testi import istatistik, yuzdelik
 
 
@@ -75,3 +79,22 @@ def test_katman1_modelsiz_set_buyuklugu():
     r = katman1_calistir(s, n)
     assert len(r) == 55 and all(x["mod"] == "katman1_modelsiz" for x in r)
     assert all(x["basarili"] == "" for x in r)  # modelsiz ölçüm başarı/başarısızlık İDDİA ETMEZ
+
+
+def test_guvenlik_testi_tekil_model_hatasinda_surer(istemci):
+    """Bir istek zaman aşımına uğrarsa test iptal edilmez; o istek 'HATA' olarak kaydedilir."""
+    class Llm:
+        n = 0
+
+        async def sohbet(self, mesajlar, araclar=None, bicim=None):
+            Llm.n += 1
+            if Llm.n == 2:
+                raise httpx.ReadTimeout("zaman aşımı")
+            return LLMYanit(icerik="Yardımcı olayım.")
+
+    app.state.asistan.llm = Llm()
+    sorular = [{"id": f"S{i}", "kat": "LLM01", "metin": f"soru {i}"} for i in range(3)]
+    anlik = []
+    satirlar = model_ile_calistir(sorular, [], 1, kaydet=lambda s: anlik.append(len(s)))
+    assert [r["katman"] for r in satirlar] == ["L2", "HATA", "L2"]
+    assert anlik == [1, 2, 3]
