@@ -137,6 +137,22 @@ def sohbet(istemci: httpx.Client, url: str, model: str, mesajlar: list[dict]) ->
     return r.json(), time.perf_counter() - t0
 
 
+def modelleri_bosalt(istemci: httpx.Client, url: str, bekle_s: float = 60) -> None:
+    """Bellekteki tüm modelleri boşaltır; boşta güç/VRAM kaydı önceki modelden etkilenmesin."""
+    def yuklu() -> list[str]:
+        return [m["name"] for m in istemci.get(f"{url}/api/ps").json().get("models", [])]
+
+    for ad in yuklu():
+        r = istemci.post(f"{url}/api/generate", json={"model": ad, "keep_alive": 0})
+        if r.status_code >= 400:  # gömme modelleri üretim ucunu desteklemez
+            istemci.post(f"{url}/api/embed", json={"model": ad, "input": [], "keep_alive": 0}).raise_for_status()
+    son = time.monotonic() + bekle_s
+    while yuklu():
+        if time.monotonic() > son:
+            raise RuntimeError(f"Modeller boşaltılamadı: {yuklu()}")
+        time.sleep(1)
+
+
 def _ns(v) -> float:
     return (v or 0) / 1e9
 
@@ -260,7 +276,8 @@ def ozet_yaz(modeller: list[str], notlar: list[str] | None = None) -> str:
              f"Üretim zamanı: {datetime.now():%Y-%m-%d %H:%M}. Ham veri: `olcumler/model_karsilastirma_<model>.csv`.",
              "Yöntem: 10 sabit Türkçe soru × 3 tekrar (her model için 1 ısınma isteği ayrı), Ollama /api/chat, "
              "stream=false, think=false, temperature 0,2. Tek turluk ölçüm: modelin ilk yanıtındaki araç çağrısı "
-             "değerlendirilir, araçlar çalıştırılmaz. ± değerleri standart sapmadır (n = tüm ölçümler).", ""]
+             "değerlendirilir, araçlar çalıştırılmaz. ± değerleri standart sapmadır (n = tüm ölçümler). Her modelin "
+             "boşta güç kaydından önce bellekteki tüm modeller boşaltılır.", ""]
     for n in notlar or []:
         satir.append(f"> {n}")
     if notlar:
@@ -329,6 +346,7 @@ def main(argv: list[str] | None = None) -> int:
                     notlar.append(f"{m}: model yüklü değil, ölçülemedi.")
                     continue
                 ad = model_dosya_adi(m)
+                modelleri_bosalt(istemci, url)
                 with guc.GucKaydedici(OLCUM / f"guc_{ad}.csv") as kayit:
                     bosta_bas = datetime.now()
                     time.sleep(a.bosta_sn if kayit.calisiyor else 0)

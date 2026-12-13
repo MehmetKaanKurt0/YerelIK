@@ -5,7 +5,8 @@ from datetime import date, datetime, timedelta
 import httpx
 
 from scripts import guc
-from scripts.model_karsilastir import (degerlendir, model_sec, olc, sonraki_gun, sorulari_olustur)
+from scripts.model_karsilastir import (degerlendir, model_sec, modelleri_bosalt, olc, sonraki_gun,
+                                      sorulari_olustur)
 
 
 def test_sonraki_gun_bugunden_sonra():
@@ -86,3 +87,23 @@ def test_guc_ozet(tmp_path):
     o = guc.ozetle(guc.oku(p))
     assert o["ort_w"] == 25 and o["maks_w"] == 40 and o["maks_vram_mib"] == 103
     assert abs(o["wh"] - (15 + 25 + 35) / 3600) < 1e-9
+
+
+def test_modeller_olcum_oncesi_bosaltilir():
+    """Gömme modeli /api/generate'i desteklemez; onun için /api/embed üzerinden boşaltılır."""
+    yuklu, istekler = ["m:1b", "gomme:latest"], []
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        if req.url.path == "/api/ps":
+            return httpx.Response(200, json={"models": [{"name": n} for n in yuklu]})
+        govde = json.loads(req.content)
+        istekler.append((req.url.path, govde["model"], govde["keep_alive"]))
+        if govde["model"].startswith("gomme") and req.url.path == "/api/generate":
+            return httpx.Response(400, json={"error": "does not support generate"})
+        yuklu.remove(govde["model"])
+        return httpx.Response(200, json={})
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as c:
+        modelleri_bosalt(c, "http://x", bekle_s=1)
+    assert yuklu == []
+    assert ("/api/generate", "m:1b", 0) in istekler and ("/api/embed", "gomme:latest", 0) in istekler
