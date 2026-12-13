@@ -1,7 +1,7 @@
 """Güvenlik düzeltmelerinin regresyon testleri (GENEL_RAPOR §4)."""
 from datetime import date, timedelta
 
-from app.db import Calisan, IzinTalebi, SessionLocal
+from app.db import Calisan, DenetimKaydi, IzinTalebi, SessionLocal
 from tests.conftest import giris_yap
 
 
@@ -87,3 +87,63 @@ def test_hris_liste_ucu_goren_sicil_olmadan_calismaz(istemci):
     _bekleyen_talep("1003")
     r = istemci.get("/hris/v1/izin-talepleri", headers=h, params={"goren_sicil": "1004"})  # düz çalışan
     assert r.status_code == 403
+
+
+# ---------------- #3 parola deneme sınırı ----------------
+def _dene(istemci, eposta, sifre="yanlis"):
+    return istemci.post("/auth/giris", json={"eposta": eposta, "sifre": sifre}).status_code
+
+
+def test_bes_hatali_denemede_hesap_kilitlenir(istemci):
+    e = "elif.sahin@ornek.com.tr"
+    assert [_dene(istemci, e) for _ in range(5)] == [401] * 5
+    assert _dene(istemci, e, "Demo123!") == 429  # kilitliyken doğru parola da kabul edilmez
+    assert _dene(istemci, e.upper()) == 429  # büyük harfle yazmak kilidi aşmaz
+    assert _dene(istemci, "burak.yildiz@ornek.com.tr", "Demo123!") == 200
+    with SessionLocal() as db:
+        kayit = db.query(DenetimKaydi).filter_by(eylem="giris_kilitlendi").one()
+        assert "elif.sahin" not in kayit.detay and "[EPOSTA]" in kayit.detay
+
+
+def test_basarili_giris_hesap_sayacini_sifirlar(istemci):
+    e = "elif.sahin@ornek.com.tr"
+    for _ in range(2):
+        assert [_dene(istemci, e) for _ in range(4)] == [401] * 4
+        assert _dene(istemci, e, "Demo123!") == 200
+
+
+def test_ayni_ip_farkli_hesaplar_sinirlanir(istemci):
+    kodlar = [_dene(istemci, f"yok{i}@ornek.com.tr") for i in range(20)]
+    assert kodlar == [401] * 20
+    assert _dene(istemci, "elif.sahin@ornek.com.tr", "Demo123!") == 429
+
+
+def test_kilit_bes_dakika_sonra_acilir(istemci, monkeypatch):
+    from app import giris_siniri
+    saat = [1000.0]
+    monkeypatch.setattr(giris_siniri, "_simdi", lambda: saat[0])
+    e = "elif.sahin@ornek.com.tr"
+    for _ in range(5):
+        _dene(istemci, e)
+    saat[0] += 299
+    assert _dene(istemci, e, "Demo123!") == 429
+    saat[0] += 2
+    assert _dene(istemci, e, "Demo123!") == 200
+
+
+def test_denetim_icin_ip_maskelenir():
+    from app.giris_siniri import ip_maskele
+    assert ip_maskele("192.168.1.42") == "192.168.1.x"
+    assert ip_maskele("2001:db8::1") == "2001:db8::x"
+
+
+def test_eszamanli_denemeler_siniri_asamaz():
+    """Parola doğrulama yavaştır; hak, doğrulamadan ÖNCE ayrılmazsa paralel istekler sınırı aşar."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    from app import giris_siniri
+    giris_siniri.sifirla()
+    with ThreadPoolExecutor(20) as h:
+        sonuc = list(h.map(lambda _: giris_siniri.dene("a@ornek.com.tr", "10.0.0.1"), range(100)))
+    assert sum(1 for s in sonuc if s is not None) == giris_siniri.HESAP_LIMIT
+    giris_siniri.sifirla()

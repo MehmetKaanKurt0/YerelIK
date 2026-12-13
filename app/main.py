@@ -12,7 +12,7 @@ from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from . import audit, seed
+from . import audit, giris_siniri, seed
 from .agents.employee import CalisanAsistani
 from .aday_api import router as aday_router
 from .agents.candidate import AdayGorusmeAsistani
@@ -84,11 +84,20 @@ async def saglik():
 
 
 @app.post("/auth/giris")
-def giris(g: GirisGirdi, db: Session = Depends(get_db)):
-    k = db.scalar(select(Calisan).where(Calisan.eposta == g.eposta.strip().lower()))
+def giris(g: GirisGirdi, request: Request, db: Session = Depends(get_db)):
+    eposta = g.eposta.strip().lower()
+    ip = request.client.host if request.client else "?"
+    deneme = giris_siniri.dene(eposta, ip)
+    if deneme is None:
+        raise HTTPException(429, "Çok fazla hatalı deneme. Lütfen 5 dakika sonra tekrar deneyin.")
+    k = db.scalar(select(Calisan).where(Calisan.eposta == eposta))
     if k is None or not sifre_dogrula(g.sifre, k.sifre_hash):
         audit.kaydet(db, "basarisiz_giris", None, eposta=g.eposta)
+        if deneme["kilitledi"]:
+            audit.kaydet(db, "giris_kilitlendi", None, eposta=g.eposta, ip=giris_siniri.ip_maskele(ip),
+                         kapsam=[tur for tur, _ in deneme["kilitlenen"]])
         raise HTTPException(401, "E-posta veya şifre hatalı")
+    giris_siniri.basarili(eposta, ip, deneme)
     audit.kaydet(db, "giris", k.id)
     return {"token": token_uret(k), "kullanici": _kullanici_json(k)}
 

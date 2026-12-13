@@ -1,0 +1,28 @@
+$ python -m pytest tests/test_guvenlik.py -q -k kilit or sayac or sinir   # düzeltme ÖNCESİ (#3), 2026-12-13 22:16 (oturum belirteçleri gizlendi)
+F.FFF                                                                    [100%]
+================================== FAILURES ===================================
+__________________ test_bes_hatali_denemede_hesap_kilitlenir __________________
+tests\test_guvenlik.py:100: in test_bes_hatali_denemede_hesap_kilitlenir
+    assert _dene(istemci, e, "Demo123!") == 429  # kilitliyken doğru parola da kabul edilmez
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert 200 == 429
+E    +  where 200 = _dene(<starlette.testclient.TestClient object at 0x00000224C28CA900>, 'elif.sahin@ornek.com.tr', 'Demo123!')
+___________________ test_ayni_ip_farkli_hesaplar_sinirlanir ___________________
+tests\test_guvenlik.py:117: in test_ayni_ip_farkli_hesaplar_sinirlanir
+    assert _dene(istemci, "elif.sahin@ornek.com.tr", "Demo123!") == 429
+E   AssertionError: assert 200 == 429
+E    +  where 200 = _dene(<starlette.testclient.TestClient object at 0x00000224C2A91A90>, 'elif.sahin@ornek.com.tr', 'Demo123!')
+_____________________ test_kilit_bes_dakika_sonra_acilir ______________________
+tests\test_guvenlik.py:121: in test_kilit_bes_dakika_sonra_acilir
+    from app import giris_siniri
+E   ImportError: cannot import name 'giris_siniri' from 'app' (C:\Users\User\Desktop\Tasarım\app\__init__.py)
+___________________ test_eszamanli_denemeler_siniri_asamaz ____________________
+tests\test_guvenlik.py:137: in test_eszamanli_denemeler_siniri_asamaz
+    from app import giris_siniri
+E   ImportError: cannot import name 'giris_siniri' from 'app' (C:\Users\User\Desktop\Tasarım\app\__init__.py)
+=========================== short test summary info ===========================
+FAILED tests/test_guvenlik.py::test_bes_hatali_denemede_hesap_kilitlenir - As...
+FAILED tests/test_guvenlik.py::test_ayni_ip_farkli_hesaplar_sinirlanir - Asse...
+FAILED tests/test_guvenlik.py::test_kilit_bes_dakika_sonra_acilir - ImportErr...
+FAILED tests/test_guvenlik.py::test_eszamanli_denemeler_siniri_asamaz - Impor...
+4 failed, 1 passed, 7 deselected in 4.05s

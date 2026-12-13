@@ -8,6 +8,7 @@ os.environ.setdefault("YERELIK_JWT_SECRET", "test-icin-en-az-32-karakterlik-gizl
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
+from app import giris_siniri  # noqa: E402
 from app.agents.employee import CalisanAsistani  # noqa: E402
 from app.db import Base, engine  # noqa: E402
 from app.llm import SahteLLM  # noqa: E402
@@ -18,6 +19,7 @@ from app.main import app, hris_adaptoru_olustur  # noqa: E402
 def istemci():
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
+    giris_siniri.sifirla()
     app.state.hris = hris_adaptoru_olustur(app)
     app.state.asistan = CalisanAsistani(SahteLLM([]), app.state.hris)
     with TestClient(app) as c:
