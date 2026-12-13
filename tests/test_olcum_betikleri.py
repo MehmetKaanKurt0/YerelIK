@@ -54,7 +54,7 @@ def test_olc_sahte_sunucu(tmp_path):
     def handler(req: httpx.Request) -> httpx.Response:
         govde = json.loads(req.content)
         cagri.append(govde)
-        assert govde["think"] is False and govde["stream"] is False and govde["options"]["temperature"] == 0.2
+        assert "think" not in govde and govde["stream"] is False and govde["options"]["temperature"] == 0.2
         return httpx.Response(200, json={
             "message": {"content": "", "tool_calls": [{"function": {"name": "izin_bakiyesi_sorgula", "arguments": {}}}]},
             "total_duration": 2_000_000_000, "load_duration": 500_000_000, "prompt_eval_count": 300,

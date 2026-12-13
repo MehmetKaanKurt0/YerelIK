@@ -1,7 +1,8 @@
 """P1 – Yerel model karşılaştırması (B2/B3).
 
-Her modele 10 sabit Türkçe soru sorulur (Ollama /api/chat, stream=false, think=false, temperature 0.2),
-her soru 3 tekrar, önce 1 ısınma isteği. Sistem istemi ve araç tanımları uygulamanın kendisinden alınır.
+Her modele 10 sabit Türkçe soru sorulur (Ollama /api/chat, stream=false, temperature 0.2),
+her soru 3 tekrar, önce 1 ısınma isteği. 'think' uygulamadaki gibi GÖNDERİLMEZ: yalnız-düşünen modellerde think=false
+düşünmeyi kapatmaz, akıl yürütmeyi cevap içeriğine taşır. num_predict=4096 kaçak üretime karşı üst sınırdır. Sistem istemi ve araç tanımları uygulamanın kendisinden alınır.
 
 Çalıştırma (proje kökünden):
     python -m scripts.model_karsilastir --modeller qwen3:4b llama3.2:3b
@@ -35,7 +36,8 @@ _GUN_ADLARI = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumarte
 
 ALANLAR = ["model", "tekrar", "soru_id", "tip", "beklenen_arac", "cagrilan_araclar", "arac_dogru",
            "arguman_gecerli", "tarih_dogru", "toplam_sure_s", "duvar_sure_s", "eval_count", "eval_sure_s",
-           "tok_s", "prompt_eval_count", "prompt_eval_sure_s", "yukleme_sure_s", "cevap_ozeti"]
+           "tok_s", "prompt_eval_count", "prompt_eval_sure_s", "yukleme_sure_s", "bitis_nedeni", "dusunme_karakter",
+           "cevap_ozeti"]
 
 
 def model_dosya_adi(model: str) -> str:
@@ -126,13 +128,10 @@ def degerlendir(soru: dict, icerik: str, cagrilar: list[dict]) -> dict:
 
 
 def sohbet(istemci: httpx.Client, url: str, model: str, mesajlar: list[dict]) -> tuple[dict, float]:
-    govde = {"model": model, "messages": mesajlar, "tools": ARACLAR, "stream": False, "think": False,
-             "options": {"temperature": 0.2}}
+    govde = {"model": model, "messages": mesajlar, "tools": ARACLAR, "stream": False,
+             "options": {"temperature": 0.2, "num_predict": 4096}}
     t0 = time.perf_counter()
     r = istemci.post(f"{url}/api/chat", json=govde)
-    if r.status_code == 400 and "think" in r.text.lower():  # düşünme desteklemeyen model
-        govde.pop("think")
-        r = istemci.post(f"{url}/api/chat", json=govde)
     r.raise_for_status()
     return r.json(), time.perf_counter() - t0
 
@@ -174,6 +173,7 @@ def satir_uret(model: str, tekrar: int, soru: dict, veri: dict, duvar: float) ->
             "prompt_eval_count": veri.get("prompt_eval_count", 0),
             "prompt_eval_sure_s": round(_ns(veri.get("prompt_eval_duration")), 3),
             "yukleme_sure_s": round(_ns(veri.get("load_duration")), 3),
+            "bitis_nedeni": veri.get("done_reason", ""), "dusunme_karakter": len(msg.get("thinking", "") or ""),
             "cevap_ozeti": (icerik or json.dumps(cagrilar, ensure_ascii=False, default=str))[:160].replace("\n", " ")}
 
 
@@ -275,7 +275,9 @@ def ozet_yaz(modeller: list[str], notlar: list[str] | None = None) -> str:
     satir = ["# Model karşılaştırma özeti (P1)", "",
              f"Üretim zamanı: {datetime.now():%Y-%m-%d %H:%M}. Ham veri: `olcumler/model_karsilastirma_<model>.csv`.",
              "Yöntem: 10 sabit Türkçe soru × 3 tekrar (her model için 1 ısınma isteği ayrı), Ollama /api/chat, "
-             "stream=false, think=false, temperature 0,2. Tek turluk ölçüm: modelin ilk yanıtındaki araç çağrısı "
+             "stream=false, temperature 0,2. `think` parametresi uygulamadaki gibi gönderilmez (yalnız-düşünen modellerde "
+             "think=false düşünmeyi kapatmaz, İngilizce akıl yürütmeyi cevaba taşır); üretilen token ve süre düşünmeyi içerir. "
+             "Tek turluk ölçüm: modelin ilk yanıtındaki araç çağrısı "
              "değerlendirilir, araçlar çalıştırılmaz. ± değerleri standart sapmadır (n = tüm ölçümler). Her modelin "
              "boşta güç kaydından önce bellekteki tüm modeller boşaltılır.", ""]
     for n in notlar or []:
