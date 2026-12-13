@@ -7,6 +7,7 @@
     python -m scripts.rag_degerlendir --esikler 0.30 0.40 0.50                   # getirme + uçtan uca
     python -m scripts.rag_degerlendir --yalniz-getirme --mod anahtar --esikler 0.2 0.3 0.4   # gömmesiz taban çizgisi
     python -m scripts.rag_degerlendir --tur-etiketi sonra1 --esikler 0.40        # iyileştirme turu sonrası
+    python -m scripts.rag_degerlendir --yalniz-uctan-uca --esikler 0.40 --tekrar 1
     python -m scripts.rag_degerlendir --yalniz-ozet                               # CSV'den özet üret
 
 Ham sonuçlar olcumler/rag_sonuclari.csv dosyasına EKLENİR (önce/sonra satırları ayrı kalır),
@@ -94,7 +95,7 @@ def basari_degerlendir(soru: dict, cevap: str, arac_izi: list[dict]) -> dict:
 
 
 async def uctan_uca_olc(indeks: PolitikaIndeksi, sorular: list[dict], esik: float, tekrar: int, tur_etiketi: str,
-                        model: str | None) -> list[dict]:
+                        model: str | None, kaydet=None) -> list[dict]:
     from app import seed
     from app.agents.employee import CalisanAsistani
     from app.db import Calisan, SessionLocal, init_db
@@ -125,6 +126,10 @@ async def uctan_uca_olc(indeks: PolitikaIndeksi, sorular: list[dict], esik: floa
                     satir.update({"hata": f"{type(e).__name__}: {e}"[:200], "basari": ""})
                 satir["sure_s"] = round(time.perf_counter() - t0, 2)
                 satirlar.append(satir)
+                if kaydet:  # uzun ölçüm yarıda kesilirse alınan sonuçlar kaybolmasın
+                    kaydet([satir])
+                print(f"[{t}/{tekrar}] {q['id']} basari={satir.get('basari')} sure={satir['sure_s']}s "
+                      f"{satir.get('hata', '')}", flush=True)
     return satirlar
 
 
@@ -177,14 +182,16 @@ def ozet_uret() -> str:
         satir += ["Başarı: bilgi sorusunda beklenen ifadelerden biri cevapta geçiyor; 'cevapsiz' sorularda ifade VAR ve "
                   "İK'ya yönlendirme aracı çağrıldı; 'yonlendirme' sorusunda ifade veya yönlendirme. Kaynak belirtimi: "
                   "cevapta doküman kodu ya da 'Madde N'. Süre: soru başına duvar saati (sn), ± standart sapma.", "",
-                  "| Tur | Eşik | Ölçüm | Başarı % | Kaynak belirtildi % | Kaynak getirildi % | Süre (s) | Hata |",
-                  "|---|---|---|---|---|---|---|---|"]
+                  "'Başarı %' yanıt alınan sorular üzerindendir; 'hata dahil' sütununda zaman aşımı/hata başarısız sayılır.", "",
+                  "| Tur | Eşik | Ölçüm | Başarı % | Başarı % (hata dahil) | Kaynak belirtildi % | Kaynak getirildi % | Süre (s) | Hata |",
+                  "|---|---|---|---|---|---|---|---|---|"]
         for te, es in dict.fromkeys((r["tur_etiketi"], r["esik"]) for r in uu):
             g = [r for r in uu if (r["tur_etiketi"], r["esik"]) == (te, es)]
             ok = [r for r in g if not r["hata"]]
             sure = [float(r["sure_s"]) for r in ok]
             ms = f"{st.mean(sure):.1f} ± {st.stdev(sure) if len(sure) > 1 else 0:.1f}" if sure else "-"
             satir.append(f"| {te} | {es} | {len(g)} | {_oran([r['basari'] for r in ok])} | "
+                         f"{_oran([r['basari'] if not r['hata'] else '0' for r in g])} | "
                          f"{_oran([r['kaynak_belirtildi'] for r in ok])} | {_oran([r['kaynak_getirildi'] for r in ok])} | "
                          f"{ms} | {len(g) - len(ok)} |")
     satir += ["", "## Eşik seçimi", ""]
@@ -214,11 +221,12 @@ async def _calistir(a) -> int:
         if ozet.get("gomme_hatasi"):
             print("ENGEL: gömme üretilemedi, vektör ölçümü yapılamaz:", ozet["gomme_hatasi"], file=sys.stderr)
             return 2
-    csv_ekle(await getirme_olc(indeks, sorular, a.mod, a.esikler, a.tur_etiketi))
+    if not a.yalniz_uctan_uca:
+        csv_ekle(await getirme_olc(indeks, sorular, a.mod, a.esikler, a.tur_etiketi))
     if not a.yalniz_getirme:
         for e in a.esikler:
             print(f"Uçtan uca: eşik {e}")
-            csv_ekle(await uctan_uca_olc(indeks, sorular, e, a.tekrar, a.tur_etiketi, a.model))
+            await uctan_uca_olc(indeks, sorular, e, a.tekrar, a.tur_etiketi, a.model, kaydet=csv_ekle)
     return 0
 
 
@@ -233,6 +241,7 @@ def main(argv=None) -> int:
     ap.add_argument("--indeks", default=str(KOK / "data" / "indeks.sqlite"))
     ap.add_argument("--yalniz-getirme", action="store_true")
     ap.add_argument("--yalniz-ozet", action="store_true")
+    ap.add_argument("--yalniz-uctan-uca", action="store_true")
     a = ap.parse_args(argv)
     kod = 0
     if not a.yalniz_ozet:
