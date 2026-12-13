@@ -4,5 +4,4 @@ __pycache__/
 venv/
 *.db
 .env
-olcumler/*.csv
 .pytest_cache/
