@@ -1,0 +1,1 @@
+ENGEL – ölçülemedi: Ollama kurulu değil (komut bulunamadı, 11434 yanıt vermiyor); qwen3:4b + bge-m3 birlikte yüklüyken `ollama ps` alınamadı.

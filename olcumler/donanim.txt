@@ -1,0 +1,15 @@
+# Donanım ve yazılım ortamı (2026-12-13 18:57)
+
+## GPU (nvidia-smi)
+name, memory.total [MiB], driver_version, power.limit [W]
+NVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB, 610.74, [N/A]
+
+CPU: 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz | cekirdek=8 mantiksal=16
+RAM: 15.8 GB
+Disk C: bos=143.1 GB, kullanilan=787.3 GB
+OS: Microsoft Windows 11 Home Single Language
+
+## Ollama
+ollama --version : ollama komutu bulunamadi (kurulu degil)
+ollama list      : calistirilamadi (kurulu degil)
+http://localhost:11434/api/version : yanit yok (servis calismiyor)
