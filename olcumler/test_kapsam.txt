@@ -1,0 +1,33 @@
+....................................................................     [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\User\Desktop\Tasarım\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.3-final-0 _______________
+
+Name                      Stmts   Miss  Cover
+---------------------------------------------
+app\__init__.py               0      0   100%
+app\aday_api.py             106      4    96%
+app\agents\__init__.py        0      0   100%
+app\agents\candidate.py     246     13    95%
+app\agents\employee.py       86      9    90%
+app\audit.py                  8      0   100%
+app\auth.py                  60      6    90%
+app\config.py                30      2    93%
+app\db.py                   132      0   100%
+app\guard.py                 25      2    92%
+app\hris\__init__.py          0      0   100%
+app\hris\adapter.py          40      4    90%
+app\hris\mock_api.py        110     16    85%
+app\llm.py                   37     15    59%
+app\main.py                 148     22    85%
+app\metin.py                 11      0   100%
+app\rag.py                  191     27    86%
+app\seed.py                  53      2    96%
+---------------------------------------------
+TOTAL                      1283    122    90%
+68 passed, 1 warning in 26.73s

@@ -1,17 +1,19 @@
-# Arayüz denemesi (D5)
+# Arayüz denemesi (D5, E4)
 
 Tarih: 2026-12-13. Yöntem: gerçek tarayıcı (Edge, başsız, DevTools protokolü) ile `scripts/arayuz_denemesi/ui_test.mjs`; sunucu `scripts/arayuz_denemesi/sunucu.py` (geçici veritabanı).
 
-**Önemli sınırlama:** Ollama kurulu olmadığından gerçek model ile sohbet DENENEMEDİ. İki sunucu kullanıldı:
+**Önemli sınırlama:** Ollama kurulu olmadığından gerçek model ile sohbet/görüşme DENENEMEDİ. İki sunucu kullanıldı:
 
 - Port 8765: model kapalı (gerçek durum) → 503 / 401 / giriş / mobil düzen denemeleri (A kontrolleri).
-- Port 8766: **senaryolu SAHTE model** (önceden yazılmış yanıtlar) ile; arayüzün taslak kartı, onay, rozet ve İK akışı gerçek HRIS API'si, gerçek veritabanı ve gerçek (gömmesiz, anahtar kelime) politika indeksi üzerinden sınandı (B kontrolleri). Buradaki 'cevap metinleri' modelin değil senaryonun çıktısıdır; modelin kalitesi hakkında hiçbir sonuç içermez.
+- Port 8766: **senaryolu SAHTE model** (önceden yazılmış yanıtlar). Arayüzün taslak kartı, onay, kaynak rozeti, İK akışı ve aday görüşmesi gerçek HRIS API'si, gerçek veritabanı ve gerçek (gömmesiz, anahtar kelime) politika indeksi üzerinden sınandı (B ve C kontrolleri). Buradaki 'cevap/puan metinleri' modelin değil senaryonun çıktısıdır; model kalitesi hakkında sonuç içermez.
 
-## Akış (uçtan uca)
+## Akışlar
 
-1. Elif: giriş → bakiye paneli (Yıllık 14 hak / 6 kullanılan / 8 kalan) → 'Kaç gün iznim kaldı?' (araç etiketi) → 'Gelecek pazartesiden itibaren 2 gün…' → taslak kartı (14.12.2026–15.12.2026, 2 iş günü) → **Onayla** → durum *beklemede*; bakiye paneli 'Onay bekleyen: 2'.
-2. Ayşe (İK): Bekleyen izin talepleri → Elif Şahin'in talebi → **Onayla** → listeden kalktı; denetim kaydında `izin_talebi_gonderildi` ve `izin_karari`.
+1. Elif: giriş → bakiye paneli → 'Kaç gün iznim kaldı?' → 'Gelecek pazartesiden itibaren 2 gün…' → taslak kartı → **Onayla** → *beklemede*; bakiye 'Onay bekleyen: 2'.
+2. Ayşe (İK): Bekleyen izin talepleri → **Onayla** → denetim kaydında `izin_talebi_gonderildi` + `izin_karari`.
 3. Mert (yönetici): yalnız 'Asistan' ve 'Bekleyen izin talepleri' sekmeleri.
+4. Aday ADY-001: kodla giriş → bilgilendirme + onay kutusu → kısa cevap → TEK takip sorusu → diğer sorular → tamamlandı (puan gösterilmez).
+5. Ayşe (İK): Aday görüşmeleri → detay → kriter kartları (öneri, kanıt, doğrulandı/doğrulanamadı rozeti) → öneriyi kabul; gerekçesiz değiştirme reddedilir; gerekçeli değiştirme kaydedilir.
 
 ## Kontrol sonuçları
 
@@ -40,18 +42,36 @@ Tarih: 2026-12-13. Yöntem: gerçek tarayıcı (Edge, başsız, DevTools protoko
 | B10 yönlendirmeler sekmesi yüklenir | GEÇTİ |  |
 | B11 aday sekmesi açılır | GEÇTİ |  |
 | B12 yönetici: yalnız Asistan + Bekleyen talepler | GEÇTİ | Asistan / Bekleyen izin talepleri |
+| C0 aday giriş formu + üst bant | GEÇTİ |  |
+| C1 geçersiz kod → hata (oturum mesajı değil) | GEÇTİ |  |
+| C2 aday girişi → bilgilendirme + onay kutusu | GEÇTİ |  |
+| C2b onay verilmeden 'başla' kapalı | GEÇTİ |  |
+| C3 görüşme başladı: Soru 1 / 5 | GEÇTİ |  |
+| C4 kısa cevap → TEK takip sorusu | GEÇTİ |  |
+| C5 takip cevabından sonra Soru 2 / 5 (ikinci takip yok) | GEÇTİ |  |
+| C6 görüşme tamamlandı ekranı (puan gösterilmez) | GEÇTİ |  |
+| C7 İK listesinde aday KODU görünür, ad yok | GEÇTİ | ADY-001Junior Yazılım GeliştiriciTamamlandı13.12.2026 19:24:330/4 İncele |
+| C8 detay: özet + 4 kriter kartı | GEÇTİ |  |
+| C9 kanıt rozetleri: 1 doğrulandı, 3 bulunamadı | GEÇTİ | 1/3 |
+| C9b yapay zekâ önerisi uyarısı | GEÇTİ |  |
+| C10 öneriyi kabul → nihai puan yazılır | GEÇTİ |  |
+| C11 gerekçesiz değiştirme reddedilir | GEÇTİ |  |
+| C12 gerekçeli değiştirme kabul edilir | GEÇTİ |  |
 | Konsolda JS hatası yok | GEÇTİ |  |
 
-Toplam: 24 kontrol, 24 geçti.
+Toplam: 39 kontrol, 39 geçti.
 
-## Bulunan ve düzeltilen hata
+## Bulunan ve düzeltilen hatalar
 
-İlk çalıştırmada A3 ve B3b kaldı: bakiye kartları dizi olarak DOM'a verildiğinden panelde `[object HTMLDivElement]` yazıyordu. `app/static/app.js` içinde diziler yayılarak (`...`) düzeltildi, deneme yeniden çalıştırıldı (yukarıdaki sonuçlar düzeltme sonrasıdır). Ayrıca mobilde bakiye panelinin sohbetin üstünü kaplaması üzerine sıra değiştirildi (sohbet önce).
+- İlk çalıştırmada bakiye kartları dizi olarak DOM'a verildiğinden panelde `[object HTMLDivElement]` yazıyordu; `app/static/app.js` içinde diziler yayılarak düzeltildi.
+- Mobilde bakiye paneli sohbetin üstünü kaplıyordu; sıra değiştirildi (sohbet önce).
+- Aday giriş formunda geçersiz kodun 'oturum süresi doldu' mesajına yol açmaması için `/aday/giris` 401 yönlendirmesinden muaf tutuldu.
 
 ## Bilinen sınırlar
 
 - 'Vazgeç' yalnızca arayüzde taslağı kapatır; HRIS'te `taslak` durumunda kalır (bakiyeden düşülmez, çakışma sayılmaz).
-- Gerçek model ile 503 dışındaki sohbet davranışı, cevap süreleri ve 'yazıyor…' göstergesinin süresi ölçülemedi.
+- Gerçek model ile cevap süreleri ve 'yazıyor…' göstergesinin süresi ölçülemedi.
 - Yönetici rolü tüm bekleyen talepleri görür/karara bağlar (kendi ekibiyle sınırlama yok) – prototip kapsamı dışında bırakıldı.
+- Aday girişi yalnızca koddur (parola yok); üretimde tek kullanımlık ve süreli bağlantı önerilir.
 
 Ekran görüntüleri: `olcumler/ekranlar/`.

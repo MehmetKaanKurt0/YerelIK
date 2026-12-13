@@ -1,0 +1,1 @@
+örnek=199 süre=297s ort=6.16W maks=18.33W min=6.10W enerji=0.505Wh maksVRAM=0MiB ortKullanım=0.0%
