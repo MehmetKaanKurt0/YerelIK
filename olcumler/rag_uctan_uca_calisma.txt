@@ -1,0 +1,35 @@
+$ python -m scripts.rag_degerlendir --yalniz-uctan-uca --esikler 0.40 --tekrar 1   # 2026-12-13 23:52:35
+Indeks: {'dosya': 5, 'yeniden_gomulen_dosya': 0, 'gomulen_parca': 0, 'atlanan_dosya': 5, 'gomme_hatasi': None, 'parca': 45}
+Uçtan uca: eşik 0.4
+[1/1] Q01 basari=1 sure=95.85s 
+[1/1] Q02 basari=1 sure=120.09s 
+[1/1] Q03 basari=1 sure=51.85s 
+[1/1] Q04 basari=0 sure=132.01s 
+[1/1] Q05 basari=1 sure=95.37s 
+[1/1] Q06 basari=1 sure=102.69s 
+[1/1] Q07 basari=1 sure=60.11s 
+[1/1] Q08 basari=1 sure=74.91s 
+[1/1] Q09 basari=1 sure=75.98s 
+[1/1] Q10 basari=1 sure=89.58s 
+[1/1] Q11 basari=1 sure=98.98s 
+[1/1] Q12 basari=1 sure=97.32s 
+[1/1] Q13 basari=0 sure=155.98s 
+[1/1] Q14 basari=1 sure=136.55s 
+[1/1] Q15 basari=1 sure=79.61s 
+[1/1] Q16 basari=1 sure=86.46s 
+[1/1] Q17 basari=0 sure=67.71s 
+[1/1] Q18 basari=1 sure=72.31s 
+[1/1] Q19 basari=1 sure=89.5s 
+[1/1] Q20 basari=1 sure=83.83s 
+[1/1] Q21 basari=1 sure=74.94s 
+[1/1] Q22 basari=1 sure=112.83s 
+[1/1] Q23 basari=1 sure=104.5s 
+[1/1] Q24 basari=1 sure=75.43s 
+[1/1] Q25 basari=0 sure=18.31s 
+[1/1] Q26 basari=0 sure=190.57s 
+[1/1] Q27 basari=1 sure=68.53s 
+[1/1] Q28 basari=0 sure=175.91s 
+[1/1] Q29 basari= sure=212.4s ReadTimeout: 
+[1/1] Q30 basari=1 sure=166.68s 
+Özet: C:\Users\User\Desktop\Tasarım\olcumler\rag_ozet.md
+cikis=0 bitis 2026-12-14 00:43:43

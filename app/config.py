@@ -48,6 +48,7 @@ class Settings:
     # RAG (politika arama)
     politika_dizini: str = field(default_factory=lambda: _env("YERELIK_POLITIKA_DIZINI", "data/politikalar"))
     indeks_yolu: str = field(default_factory=lambda: _env("YERELIK_INDEKS_YOLU", "data/indeks.sqlite"))
+    # Hibrit eşik ölçümle seçildi (hit@4'ü koruyan en yüksek eşik): olcumler/rag_ozet.md
     rag_esik: float = field(default_factory=lambda: float(_env("YERELIK_RAG_ESIK", "0.40")))
     # Gömme yokken (yalnız anahtar kelime) skor ölçeği farklıdır; ölçüm: olcumler/rag_ozet.md
     rag_esik_anahtar: float = field(default_factory=lambda: float(_env("YERELIK_RAG_ESIK_ANAHTAR", "0.25")))

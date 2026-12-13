@@ -195,9 +195,15 @@ def ozet_uret() -> str:
                          f"{_oran([r['kaynak_belirtildi'] for r in ok])} | {_oran([r['kaynak_getirildi'] for r in ok])} | "
                          f"{ms} | {len(g) - len(ok)} |")
     satir += ["", "## Eşik seçimi", ""]
-    if any(r["mod"] in ("hibrit", "vektor") for r in gr):
-        satir.append("Hibrit/vektör satırlarına göre seçim yapılmalı: hit@4'ü yüksek tutan ve 'cevapsiz' sorularda "
-                     "boş dönmeyi artıran en yüksek eşik. (Seçim gerekçesi ILERLEME.md'de.)")
+    hibrit = [r for r in gr if r["mod"] == "hibrit" and r["tur_etiketi"] == "taban" and r["beklenen_kaynak"]]
+    if hibrit:
+        oran = {e: 100 * sum(int(r["hit4"]) for r in hibrit if r["esik"] == e) / sum(1 for r in hibrit if r["esik"] == e)
+                for e in {r["esik"] for r in hibrit}}
+        secim = max(oran, key=lambda e: (oran[e], float(e)))
+        satir.append("Kural: ölçülen hibrit eşikler içinde hit@4'ü en yüksek tutan EN YÜKSEK eşik. hit@4: "
+                     + ", ".join(f"{e} → %{oran[e]:.1f}" for e in sorted(oran, key=float))
+                     + f". Seçim: **{float(secim):.2f}** (`YERELIK_RAG_ESIK` varsayılanı). 'cevapsiz' sorularda boş dönme "
+                     "bu eşikte yukarıdaki tablodaki gibidir; o soruları modelin İK'ya yönlendirmesi ayrıca (b)'de ölçülür.")
     else:
         satir.append("**Hibrit (bge-m3) eşiği ölçülemedi** (Ollama yok); `YERELIK_RAG_ESIK=0.40` varsayılanı ölçümle "
                      "DOĞRULANMADI. Gömmesiz yedek modun eşiği (`YERELIK_RAG_ESIK_ANAHTAR=0.25`) yukarıdaki taban çizgisi "

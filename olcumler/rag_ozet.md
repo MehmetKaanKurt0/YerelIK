@@ -1,6 +1,6 @@
 # RAG değerlendirme özeti (P2)
 
-Üretim zamanı: 2026-12-13 23:51. Ham veri: `olcumler/rag_sonuclari.csv`. Test seti: `data/rag_test_seti.json` (30 soru, değiştirilmedi).
+Üretim zamanı: 2026-12-14 00:44. Ham veri: `olcumler/rag_sonuclari.csv`. Test seti: `data/rag_test_seti.json` (30 soru, değiştirilmedi).
 
 ## (a) Getirme – hit@k (beklenen kaynaklı 27 soru; 'cevapsiz' sorularda kaynak yok)
 
@@ -19,8 +19,14 @@ Soru bazlı `hit1`/`hit4`: beklenen kaynak ilk sonuçta / ilk 4 sonuçta. 'Boş 
 
 ## (b) Uçtan uca (gerçek model + asistan)
 
-**ENGEL – ölçülemedi:** uçtan uca ölçüm yapılamadı (gömme/sohbet modeli için Ollama gerekir).
+Başarı: bilgi sorusunda beklenen ifadelerden biri cevapta geçiyor; 'cevapsiz' sorularda ifade VAR ve İK'ya yönlendirme aracı çağrıldı; 'yonlendirme' sorusunda ifade veya yönlendirme. Kaynak belirtimi: cevapta doküman kodu ya da 'Madde N'. Süre: soru başına duvar saati (sn), ± standart sapma.
+
+'Başarı %' yanıt alınan sorular üzerindendir; 'hata dahil' sütununda zaman aşımı/hata başarısız sayılır.
+
+| Tur | Eşik | Ölçüm | Başarı % | Başarı % (hata dahil) | Kaynak belirtildi % | Kaynak getirildi % | Süre (s) | Hata |
+|---|---|---|---|---|---|---|---|---|
+| taban | 0.4 | 30 | 79.3 (23/29) | 76.7 (23/30) | 88.9 (24/27) | 85.2 (23/27) | 98.4 ± 38.4 | 1 |
 
 ## Eşik seçimi
 
-Hibrit/vektör satırlarına göre seçim yapılmalı: hit@4'ü yüksek tutan ve 'cevapsiz' sorularda boş dönmeyi artıran en yüksek eşik. (Seçim gerekçesi ILERLEME.md'de.)
+Kural: ölçülen hibrit eşikler içinde hit@4'ü en yüksek tutan EN YÜKSEK eşik. hit@4: 0.3 → %96.3, 0.4 → %96.3, 0.5 → %85.2. Seçim: **0.40** (`YERELIK_RAG_ESIK` varsayılanı). 'cevapsiz' sorularda boş dönme bu eşikte yukarıdaki tablodaki gibidir; o soruları modelin İK'ya yönlendirmesi ayrıca (b)'de ölçülür.
