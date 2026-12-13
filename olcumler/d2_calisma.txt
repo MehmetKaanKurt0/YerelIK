@@ -1,0 +1,6 @@
+$ python -m scripts.d2_gorusme_dene --tekrar 3   # 2026-12-14 01:40:02
+koşu 1: basarili=True deneme=1 sure=132.4s
+koşu 2: basarili=True deneme=1 sure=96.1s
+koşu 3: basarili=True deneme=1 sure=184.2s
+Yazıldı: C:\Users\User\Desktop\Tasarım\olcumler\d2_ornek_gorusme.md
+cikis=0 bitis 2026-12-14 01:47:45
