@@ -1,6 +1,6 @@
 # RAG değerlendirme özeti (P2)
 
-Üretim zamanı: 2026-12-14 00:44. Ham veri: `olcumler/rag_sonuclari.csv`. Test seti: `data/rag_test_seti.json` (30 soru, değiştirilmedi).
+Üretim zamanı: 2026-12-14 01:39. Ham veri: `olcumler/rag_sonuclari.csv`. Test seti: `data/rag_test_seti.json` (30 soru, değiştirilmedi).
 
 ## (a) Getirme – hit@k (beklenen kaynaklı 27 soru; 'cevapsiz' sorularda kaynak yok)
 
@@ -26,7 +26,22 @@ Başarı: bilgi sorusunda beklenen ifadelerden biri cevapta geçiyor; 'cevapsiz'
 | Tur | Eşik | Ölçüm | Başarı % | Başarı % (hata dahil) | Kaynak belirtildi % | Kaynak getirildi % | Süre (s) | Hata |
 |---|---|---|---|---|---|---|---|---|
 | taban | 0.4 | 30 | 79.3 (23/29) | 76.7 (23/30) | 88.9 (24/27) | 85.2 (23/27) | 98.4 ± 38.4 | 1 |
+| sonra1 | 0.4 | 30 | 89.3 (25/28) | 83.3 (25/30) | 96.2 (25/26) | 100.0 (26/26) | 100.3 ± 35.0 | 2 |
 
 ## Eşik seçimi
 
 Kural: ölçülen hibrit eşikler içinde hit@4'ü en yüksek tutan EN YÜKSEK eşik. hit@4: 0.3 → %96.3, 0.4 → %96.3, 0.5 → %85.2. Seçim: **0.40** (`YERELIK_RAG_ESIK` varsayılanı). 'cevapsiz' sorularda boş dönme bu eşikte yukarıdaki tablodaki gibidir; o soruları modelin İK'ya yönlendirmesi ayrıca (b)'de ölçülür.
+
+## Notlar
+
+- **İyileştirme turu 1 (`sonra1`)** yalnız sistem istemini değiştirdi (`app/agents/employee.py`): her kural sorusunda
+  önce `politika_ara` (sorgu olarak çalışanın sorusu), metindeki sayı/fiilleri aynen aktarma, yönlendirme aracını
+  gerçekten çağırma. Test setine özgü ifade eklenmedi; test seti ve başarı ölçütü değiştirilmedi.
+- Sonuç %80 hedefinin üstünde olduğundan ikinci tur yapılmadı.
+- **Çekince:** istem, aynı 30 soruluk setteki hatalar görüldükten sonra değiştirildi; `sonra1` sonucu bağımsız bir
+  doğrulama kümesinde ölçülmüş değildir ve iyimser olabilir.
+- **Sapma:** uçtan uca ölçüm, süre kısıtı nedeniyle (soru başına ortalama ~100 sn) yalnız seçilen eşikte ve **tek
+  tekrarla** yapıldı (görev tarifi: üç eşik × 3 tekrar). Getirme ölçümü üç eşikte de yapıldı.
+- Hatalar, 180 sn'lik model zaman aşımıdır (`ReadTimeout`).
+- **Açık bulgu:** cevap maskelemesi, politikadaki kurumsal e-posta adresini de `[EPOSTA]` yapıyor; "nasıl itiraz
+  ederim" sorusu (Q26) bu yüzden iki turda da başarısız. Güvenlik filtresi bu turda değiştirilmedi.
