@@ -60,6 +60,32 @@ uvicorn app.main:app --reload
 Tarayıcıdan `http://localhost:8000` adresini açın. API belgeleri: `http://localhost:8000/docs`.
 Model sunucusunun durumu: `GET /saglik`.
 
+## Güvenlik ayarları
+
+Üretime almadan önce `.env` dosyasında `YERELIK_ORTAM=uretim` yapın ve iki anahtarı rastgele değerlerle doldurun.
+Her biri için ayrı ayrı şu komutu çalıştırın:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+- `YERELIK_JWT_SECRET` – oturum belirteçlerinin imza anahtarı (en az 32 karakter).
+- `YERELIK_HRIS_KEY` – İK sistemi servis anahtarı.
+
+`uretim` ortamında varsayılan, örnek veya çok kısa bir anahtarla uygulama açılmaz. Geliştirme ortamında açılır ve
+başlangıçta uyarı loglanır. `gelistirme` dışındaki her `YERELIK_ORTAM` değeri üretim sayılır.
+
+Diğer önlemler:
+
+- Kimse kendi izin talebini onaylayamaz veya reddedemez; yönetici yalnız kendi ekibinin taleplerini görür, İK
+  uzmanı tümünü görür.
+- Çalışan girişinde hesap başına 5, IP adresi başına 20 hatalı denemeden sonra 5 dakika kilit uygulanır (HTTP 429).
+- Yanıtlara güvenlik başlıkları eklenir (Content-Security-Policy, X-Frame-Options, X-Content-Type-Options,
+  Referrer-Policy).
+
+Demo veride tek İK uzmanı ve üst yöneticisi olmayan bir yönetici vardır; İK uzmanının kendi izin talebi ikinci bir
+İK uzmanı tanımlanana kadar beklemede kalır.
+
 ## Demo kullanıcılar
 
 Tümünün şifresi `Demo123!`.

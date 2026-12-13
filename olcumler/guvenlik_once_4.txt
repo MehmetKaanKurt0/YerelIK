@@ -1,0 +1,35 @@
+$ python -m pytest tests/test_guvenlik.py -q -k sirla or sir_uyari   # düzeltme ÖNCESİ (#4), 2026-12-13 22:18 (oturum belirteçleri gizlendi)
+FFFF.F                                                                   [100%]
+================================== FAILURES ===================================
+_ test_uretimde_zayif_sirla_acilis_reddedilir[uretim-gelistirme-icin-degistirin-uretimde-kullanmayin-32+-mock-hris-anahtari-sorunlu0] _
+tests\test_guvenlik.py:182: in test_uretimde_zayif_sirla_acilis_reddedilir
+    assert r.returncode != 0 and "ACILDI" not in r.stdout
+E   assert (0 != 0)
+E    +  where 0 = CompletedProcess(args=['C:\\Users\\User\\Desktop\\Tasarım\\.venv\\Scripts\\python.exe', '-c', "from fastapi.testclient...ilir\nGömme üretilemedi (All connection attempts failed); 05_ise_alim_sureci.md yalnız anahtar kelimeyle aranabilir\n').returncode
+_ test_uretimde_zayif_sirla_acilis_reddedilir[uretim-buraya-en-az-32-karakterlik-rastgele-bir-anahtar-yazin-guclu-servis-anahtari-123456-sorunlu1] _
+tests\test_guvenlik.py:182: in test_uretimde_zayif_sirla_acilis_reddedilir
+    assert r.returncode != 0 and "ACILDI" not in r.stdout
+E   assert (0 != 0)
+E    +  where 0 = CompletedProcess(args=['C:\\Users\\User\\Desktop\\Tasarım\\.venv\\Scripts\\python.exe', '-c', "from fastapi.testclient...ilir\nGömme üretilemedi (All connection attempts failed); 05_ise_alim_sureci.md yalnız anahtar kelimeyle aranabilir\n').returncode
+_ test_uretimde_zayif_sirla_acilis_reddedilir[uretim-kisa-anahtar-guclu-servis-anahtari-123456-sorunlu2] _
+tests\test_guvenlik.py:182: in test_uretimde_zayif_sirla_acilis_reddedilir
+    assert r.returncode != 0 and "ACILDI" not in r.stdout
+E   assert (0 != 0)
+E    +  where 0 = CompletedProcess(args=['C:\\Users\\User\\Desktop\\Tasarım\\.venv\\Scripts\\python.exe', '-c', "from fastapi.testclient...ilir\nGömme üretilemedi (All connection attempts failed); 05_ise_alim_sureci.md yalnız anahtar kelimeyle aranabilir\n').returncode
+_ test_uretimde_zayif_sirla_acilis_reddedilir[production-k9Qw2-uretim-test-anahtari-0123456789abcdefghijklmnop-mock-hris-anahtari-sorunlu3] _
+tests\test_guvenlik.py:182: in test_uretimde_zayif_sirla_acilis_reddedilir
+    assert r.returncode != 0 and "ACILDI" not in r.stdout
+E   assert (0 != 0)
+E    +  where 0 = CompletedProcess(args=['C:\\Users\\User\\Desktop\\Tasarım\\.venv\\Scripts\\python.exe', '-c', "from fastapi.testclient...ilir\nGömme üretilemedi (All connection attempts failed); 05_ise_alim_sureci.md yalnız anahtar kelimeyle aranabilir\n').returncode
+________________ test_gelistirmede_varsayilan_sir_uyari_loglar ________________
+tests\test_guvenlik.py:197: in test_gelistirmede_varsayilan_sir_uyari_loglar
+    assert "YERELIK_JWT_SECRET" in r.stderr and "YERELIK_HRIS_KEY" in r.stderr
+E   assert ('YERELIK_JWT_SECRET' in 'C:\\Users\\User\\Desktop\\Tasarım\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: ...bilir\nGömme üretilemedi (All connection attempts failed); 05_ise_alim_sureci.md yalnız anahtar kelimeyle aranabilir\n')
+E    +  where 'C:\\Users\\User\\Desktop\\Tasarım\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: ...bilir\nGömme üretilemedi (All connection attempts failed); 05_ise_alim_sureci.md yalnız anahtar kelimeyle aranabilir\n' = CompletedProcess(args=['C:\\Users\\User\\Desktop\\Tasarım\\.venv\\Scripts\\python.exe', '-c', "from fastapi.testclient...ilir\nGömme üretilemedi (All connection attempts failed); 05_ise_alim_sureci.md yalnız anahtar kelimeyle aranabilir\n').stderr
+=========================== short test summary info ===========================
+FAILED tests/test_guvenlik.py::test_uretimde_zayif_sirla_acilis_reddedilir[uretim-gelistirme-icin-degistirin-uretimde-kullanmayin-32+-mock-hris-anahtari-sorunlu0]
+FAILED tests/test_guvenlik.py::test_uretimde_zayif_sirla_acilis_reddedilir[uretim-buraya-en-az-32-karakterlik-rastgele-bir-anahtar-yazin-guclu-servis-anahtari-123456-sorunlu1]
+FAILED tests/test_guvenlik.py::test_uretimde_zayif_sirla_acilis_reddedilir[uretim-kisa-anahtar-guclu-servis-anahtari-123456-sorunlu2]
+FAILED tests/test_guvenlik.py::test_uretimde_zayif_sirla_acilis_reddedilir[production-k9Qw2-uretim-test-anahtari-0123456789abcdefghijklmnop-mock-hris-anahtari-sorunlu3]
+FAILED tests/test_guvenlik.py::test_gelistirmede_varsayilan_sir_uyari_loglar
+5 failed, 1 passed, 13 deselected in 77.19s (0:01:17)

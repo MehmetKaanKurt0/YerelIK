@@ -17,7 +17,7 @@ from .agents.employee import CalisanAsistani
 from .aday_api import router as aday_router
 from .agents.candidate import AdayGorusmeAsistani
 from .auth import aktif_kullanici, rol_gerekli, sifre_dogrula, token_uret
-from .config import settings
+from .config import ANAHTAR_URETME_KOMUTU, settings, sir_sorunlari
 from .db import Calisan, DenetimKaydi, IkYonlendirme, SessionLocal, get_db, init_db
 from .hris.adapter import HRISHatasi, RestHRISAdapter
 from .hris.mock_api import router as hris_router
@@ -33,8 +33,20 @@ def hris_adaptoru_olustur(app: FastAPI) -> RestHRISAdapter:
     return RestHRISAdapter()
 
 
+def _sirlari_denetle() -> None:
+    """Üretimde zayıf sırla açılış reddedilir; geliştirmede uyarı loglanır."""
+    sorunlar = sir_sorunlari(settings)
+    if not sorunlar:
+        return
+    ileti = f"{'; '.join(sorunlar)}. Anahtar üretmek için: {ANAHTAR_URETME_KOMUTU}"
+    if settings.ortam != "gelistirme":
+        raise RuntimeError(f"YERELIK_ORTAM={settings.ortam}: açılış reddedildi. {ileti}")
+    log.warning("UYARI (yalnız geliştirme ortamında izin verilir): %s", ileti)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    _sirlari_denetle()
     init_db()
     with SessionLocal() as db:
         seed.yukle(db)

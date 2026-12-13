@@ -1,5 +1,11 @@
 """Güvenlik düzeltmelerinin regresyon testleri (GENEL_RAPOR §4)."""
+import os
+import subprocess
+import sys
 from datetime import date, timedelta
+from pathlib import Path
+
+import pytest
 
 from app.db import Calisan, DenetimKaydi, IzinTalebi, SessionLocal
 from tests.conftest import giris_yap
@@ -147,3 +153,46 @@ def test_eszamanli_denemeler_siniri_asamaz():
         sonuc = list(h.map(lambda _: giris_siniri.dene("a@ornek.com.tr", "10.0.0.1"), range(100)))
     assert sum(1 for s in sonuc if s is not None) == giris_siniri.HESAP_LIMIT
     giris_siniri.sifirla()
+
+
+# ---------------- #4 fail-secure sırlar ----------------
+_VARSAYILAN_JWT = "gelistirme-icin-degistirin-uretimde-kullanmayin-32+"
+_GUCLU_JWT = "k9Qw2-uretim-test-anahtari-0123456789abcdefghijklmnop"
+
+
+def _ac(tmp_path, ortam, jwt_anahtari, hris_anahtari):
+    """Uygulamayı AYRI süreçte, verilen ortam değerleriyle gerçekten açmayı dener."""
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8", "YERELIK_ORTAM": ortam, "YERELIK_JWT_SECRET": jwt_anahtari,
+           "YERELIK_HRIS_KEY": hris_anahtari, "YERELIK_DB_URL": f"sqlite:///{(tmp_path / 'a.db').as_posix()}",
+           "YERELIK_INDEKS_YOLU": str(tmp_path / "i.sqlite"), "YERELIK_OLLAMA_URL": "http://127.0.0.1:1",
+           "YERELIK_POLITIKA_DIZINI": str(tmp_path / "politika_yok")}  # indeksleme testin konusu değil
+    kod = "from fastapi.testclient import TestClient\nfrom app.main import app\nwith TestClient(app):\n    print('ACILDI')"
+    return subprocess.run([sys.executable, "-c", kod], env=env, capture_output=True, encoding="utf-8",
+                          cwd=Path(__file__).resolve().parent.parent, timeout=120)
+
+
+@pytest.mark.parametrize("ortam, jwt_anahtari, hris_anahtari, sorunlu", [
+    ("uretim", _VARSAYILAN_JWT, "mock-hris-anahtari", ["YERELIK_JWT_SECRET", "YERELIK_HRIS_KEY"]),
+    ("uretim", "buraya-en-az-32-karakterlik-rastgele-bir-anahtar-yazin", "guclu-servis-anahtari-123456",
+     ["YERELIK_JWT_SECRET"]),
+    ("uretim", "kisa-anahtar", "guclu-servis-anahtari-123456", ["YERELIK_JWT_SECRET"]),
+    ("production", _GUCLU_JWT, "mock-hris-anahtari", ["YERELIK_HRIS_KEY"]),  # tanınmayan ad = üretim
+])
+def test_uretimde_zayif_sirla_acilis_reddedilir(tmp_path, ortam, jwt_anahtari, hris_anahtari, sorunlu):
+    r = _ac(tmp_path, ortam, jwt_anahtari, hris_anahtari)
+    assert r.returncode != 0 and "ACILDI" not in r.stdout
+    assert "açılış reddedildi" in r.stderr
+    for ad in sorunlu:
+        assert ad in r.stderr
+    assert jwt_anahtari not in r.stderr  # hata iletisi sırrın kendisini yazdırmaz
+
+
+def test_uretimde_guclu_sirla_acilir(tmp_path):
+    r = _ac(tmp_path, "uretim", _GUCLU_JWT, "guclu-servis-anahtari-123456")
+    assert r.returncode == 0 and "ACILDI" in r.stdout, r.stderr[-800:]
+
+
+def test_gelistirmede_varsayilan_sir_uyari_loglar(tmp_path):
+    r = _ac(tmp_path, "gelistirme", _VARSAYILAN_JWT, "mock-hris-anahtari")
+    assert r.returncode == 0 and "ACILDI" in r.stdout
+    assert "YERELIK_JWT_SECRET" in r.stderr and "YERELIK_HRIS_KEY" in r.stderr

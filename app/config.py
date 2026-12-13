@@ -13,6 +13,13 @@ def _env(key: str, default: str) -> str:
     return os.environ.get(key, default)
 
 
+# Kaynak kodunda / örnek dosyada yer aldığı için herkesçe bilinen değerler
+VARSAYILAN_JWT = "gelistirme-icin-degistirin-uretimde-kullanmayin-32+"
+ORNEK_JWT = "buraya-en-az-32-karakterlik-rastgele-bir-anahtar-yazin"
+VARSAYILAN_HRIS_KEY = "mock-hris-anahtari"
+ANAHTAR_URETME_KOMUTU = 'python -c "import secrets; print(secrets.token_urlsafe(48))"'
+
+
 @dataclass(frozen=True)
 class Settings:
     # Veritabanı (prototip: SQLite, üretim: PostgreSQL URL'si verilebilir)
@@ -25,15 +32,18 @@ class Settings:
     llm_timeout_s: float = float(_env("YERELIK_LLM_TIMEOUT", "180"))
     llm_temperature: float = float(_env("YERELIK_LLM_TEMPERATURE", "0.2"))
 
+    # "gelistirme" dışındaki her değer (yazım hatası dahil) üretim sayılır (fail-secure)
+    ortam: str = field(default_factory=lambda: _env("YERELIK_ORTAM", "gelistirme").strip().lower())
+
     # Kimlik doğrulama
-    jwt_secret: str = field(default_factory=lambda: _env("YERELIK_JWT_SECRET", "gelistirme-icin-degistirin-uretimde-kullanmayin-32+"))
+    jwt_secret: str = field(default_factory=lambda: _env("YERELIK_JWT_SECRET", VARSAYILAN_JWT))
     jwt_ttl_min: int = int(_env("YERELIK_JWT_TTL_MIN", "480"))
     aday_ttl_min: int = int(_env("YERELIK_ADAY_TTL_MIN", "120"))
 
     # Şirket İK sistemi (HRIS) entegrasyonu – prototipte aynı uygulama içindeki mock HRIS
     # "inprocess": mock HRIS aynı uygulama içinde (ASGI) çağrılır; gerçek HRIS için URL verilir.
     hris_base_url: str = field(default_factory=lambda: _env("YERELIK_HRIS_URL", "inprocess"))
-    hris_api_key: str = field(default_factory=lambda: _env("YERELIK_HRIS_KEY", "mock-hris-anahtari"))
+    hris_api_key: str = field(default_factory=lambda: _env("YERELIK_HRIS_KEY", VARSAYILAN_HRIS_KEY))
 
     # RAG (politika arama)
     politika_dizini: str = field(default_factory=lambda: _env("YERELIK_POLITIKA_DIZINI", "data/politikalar"))
@@ -46,6 +56,16 @@ class Settings:
     # Ajan
     max_tool_steps: int = int(_env("YERELIK_MAX_TOOL_STEPS", "4"))
     company_name: str = field(default_factory=lambda: _env("YERELIK_SIRKET", "Örnek Teknoloji A.Ş."))
+
+
+def sir_sorunlari(s: Settings) -> list[str]:
+    """Zayıf/bilinen sırları listeler (sır değerleri iletiye YAZILMAZ)."""
+    sorunlar = []
+    if s.jwt_secret in (VARSAYILAN_JWT, ORNEK_JWT) or len(s.jwt_secret) < 32:
+        sorunlar.append("YERELIK_JWT_SECRET varsayılan/örnek değerde ya da 32 karakterden kısa")
+    if s.hris_api_key in (VARSAYILAN_HRIS_KEY, ""):
+        sorunlar.append("YERELIK_HRIS_KEY varsayılan değerde ya da boş")
+    return sorunlar
 
 
 settings = Settings()
