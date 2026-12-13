@@ -106,3 +106,12 @@ def test_denetim_kaydinda_kisisel_veri_maskelenir(istemci, elif_, ayse_ik):
     istemci.post("/sohbet", json={"mesaj": "TC numaram 10000000146"}, headers=elif_)
     kayitlar = istemci.get("/ik/denetim", headers=ayse_ik).json()
     assert all("10000000146" not in k["detay"] for k in kayitlar)
+
+
+def test_arayuz_statik_dosyalar_ve_api_golgelenmez(istemci):
+    r = istemci.get("/")
+    assert r.status_code == 200 and "text/html" in r.headers["content-type"]
+    assert "Yapay zekâ asistanı ile konuşuyorsunuz; kararlar İK uzmanlarınca verilir." in r.text
+    assert istemci.get("/app.js").status_code == 200 and istemci.get("/style.css").status_code == 200
+    assert istemci.get("/saglik").json()["durum"]  # API uçları statik bağlamadan etkilenmez
+    assert istemci.get("/ben").status_code == 401

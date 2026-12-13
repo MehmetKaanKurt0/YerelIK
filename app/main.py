@@ -7,6 +7,7 @@ from pathlib import Path
 
 import httpx
 from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -198,3 +199,7 @@ async def ik_dokuman_yukle(g: DokumanGirdi, request: Request, k: Calisan = Depen
         raise HTTPException(503, f"İndeks yenilenemedi: {type(e).__name__}")
     audit.kaydet(db, "dokuman_yuklendi", k.id, dosya=g.dosya_adi, boyut=len(g.icerik), indeks=ozet)
     return {"dosya": g.dosya_adi, "indeks": ozet}
+
+
+# Arayüz: tüm API uçlarından SONRA bağlanır (aksi halde "/" diğer yolları gölgeler)
+app.mount("/", StaticFiles(directory=Path(__file__).parent / "static", html=True), name="arayuz")
