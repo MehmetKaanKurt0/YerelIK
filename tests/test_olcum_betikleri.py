@@ -5,6 +5,7 @@ from datetime import date, datetime, timedelta
 import httpx
 
 from scripts import guc
+from scripts.d2_gorusme_dene import oranlar
 from scripts.model_karsilastir import (degerlendir, model_sec, modelleri_bosalt, olc, sonraki_gun,
                                       sorulari_olustur)
 
@@ -107,3 +108,14 @@ def test_modeller_olcum_oncesi_bosaltilir():
         modelleri_bosalt(c, "http://x", bekle_s=1)
     assert yuklu == []
     assert ("/api/generate", "m:1b", 0) in istekler and ("/api/embed", "gomme:latest", 0) in istekler
+
+
+def test_d2_oranlari():
+    kosular = [
+        {"basarili": True, "deneme": 1, "kanitlar": [("alıntı", True), ("uydurma", False), ("", False), ("alıntı 2", True)]},
+        {"basarili": True, "deneme": 2, "kanitlar": [("alıntı", True)] * 4},
+        {"basarili": False, "deneme": 3, "kanitlar": []},  # şemaya hiç uymadı: kanıt sayısına girmez
+    ]
+    o = oranlar(kosular)
+    assert (o["kosu"], o["ilk_denemede"], o["sonunda"]) == (3, 1, 2)
+    assert (o["kriter"], o["dogrulanan"], o["bos_kanit"]) == (8, 6, 1)
