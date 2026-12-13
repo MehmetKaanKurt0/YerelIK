@@ -14,6 +14,8 @@ from sqlalchemy.orm import Session
 
 from . import audit, seed
 from .agents.employee import CalisanAsistani
+from .aday_api import router as aday_router
+from .agents.candidate import AdayGorusmeAsistani
 from .auth import aktif_kullanici, rol_gerekli, sifre_dogrula, token_uret
 from .config import settings
 from .db import Calisan, DenetimKaydi, IkYonlendirme, SessionLocal, get_db, init_db
@@ -36,6 +38,7 @@ async def lifespan(app: FastAPI):
     init_db()
     with SessionLocal() as db:
         seed.yukle(db)
+        seed.aday_yukle(db)
     if not hasattr(app.state, "asistan"):
         app.state.hris = hris_adaptoru_olustur(app)
         indeks = PolitikaIndeksi(OllamaGomme())
@@ -45,11 +48,13 @@ async def lifespan(app: FastAPI):
             log.warning("Politika indeksi hazırlanamadı: %s", e)
         app.state.indeks = indeks
         app.state.asistan = CalisanAsistani(OllamaLLM(), app.state.hris, indeks)
+        app.state.aday_asistani = AdayGorusmeAsistani(OllamaLLM())
     yield
 
 
 app = FastAPI(title="YerelİK – Yerel LLM Tabanlı İK Asistanı", version="0.1.0", lifespan=lifespan)
 app.include_router(hris_router)
+app.include_router(aday_router)
 
 
 class GirisGirdi(BaseModel):

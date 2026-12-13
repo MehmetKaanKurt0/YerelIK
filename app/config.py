@@ -28,6 +28,7 @@ class Settings:
     # Kimlik doğrulama
     jwt_secret: str = field(default_factory=lambda: _env("YERELIK_JWT_SECRET", "gelistirme-icin-degistirin-uretimde-kullanmayin-32+"))
     jwt_ttl_min: int = int(_env("YERELIK_JWT_TTL_MIN", "480"))
+    aday_ttl_min: int = int(_env("YERELIK_ADAY_TTL_MIN", "120"))
 
     # Şirket İK sistemi (HRIS) entegrasyonu – prototipte aynı uygulama içindeki mock HRIS
     # "inprocess": mock HRIS aynı uygulama içinde (ASGI) çağrılır; gerçek HRIS için URL verilir.

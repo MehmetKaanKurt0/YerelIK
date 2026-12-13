@@ -10,6 +10,8 @@ from app.main import app, hris_adaptoru_olustur
 from app.agents.employee import CalisanAsistani
 from app.llm import SahteLLM, LLMYanit
 from app.rag import PolitikaIndeksi
+from app.agents.candidate import AdayGorusmeAsistani
+import json
 
 port = int(sys.argv[1]); sahte = "--sahte" in sys.argv
 if sahte:
@@ -28,4 +30,10 @@ if sahte:
         LLMYanit(icerik="Kıdeme göre 14, 20 veya 26 gün (IK-POL-01 Madde 3)."),
     ]
     app.state.asistan = CalisanAsistani(SahteLLM(S), app.state.hris, indeks)
+    KR = ["Teknik bilgi", "Problem çözme", "İletişim", "Ekip çalışması"]
+    kanit = {"Teknik bilgi": "sözlükte sayarım", "Problem çözme": "bu cümle adayın cevabında yoktur"}
+    PUAN = json.dumps({"ozet": "Aday temel kavramları anlıyor ve çözümünü gerekçelendiriyor.", "puanlar": [
+        {"kriter": k, "puan": 4, "kanit": kanit.get(k, ""), "gerekce": "Cevaba dayalı kısa gerekçe."} for k in KR]}, ensure_ascii=False)
+    app.state.aday_asistani = AdayGorusmeAsistani(SahteLLM([
+        LLMYanit(icerik="Hangi durumda başka bir yöntem seçerdiniz?"), LLMYanit(icerik=PUAN)]))
 uvicorn.run(app, host="127.0.0.1", port=port, log_level="warning")

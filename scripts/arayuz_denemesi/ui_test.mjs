@@ -122,6 +122,51 @@ try {
   await girisYap("mert.kaya@ornek.com.tr");
   await kosul("!!document.querySelector('.sekmeler')");
   kontrol("B12 yönetici: yalnız Asistan + Bekleyen talepler", (await metin(".sekme")) === "Asistan | Bekleyen izin talepleri", await metin(".sekme"));
+
+  /* ---------- C: aday ön görüşmesi (sahte modelli sunucu) ---------- */
+  await ev("[...document.querySelectorAll('button')].find(b=>b.textContent==='Çıkış').click()");
+  await kosul("!!document.querySelector('#eposta')");
+  await ev("[...document.querySelectorAll('button')].find(b=>b.textContent==='Aday kodu ile giriş').click()");
+  await kosul("!!document.querySelector('#aday-kodu')");
+  kontrol("C0 aday giriş formu + üst bant", (await metin(".bant")).includes("kararlar İK uzmanlarınca verilir"));
+  await ev("(()=>{document.querySelector('#aday-kodu').value='ADY-999';document.querySelector('form button[type=submit]').click();})()");
+  kontrol("C1 geçersiz kod → hata (oturum mesajı değil)", await kosul("!document.querySelector('.hata-kutu').hidden && document.querySelector('.hata-kutu').textContent.includes('geçersiz')"));
+  await ev("(()=>{document.querySelector('#aday-kodu').value='ady-001';document.querySelector('form button[type=submit]').click();})()");
+  kontrol("C2 aday girişi → bilgilendirme + onay kutusu", await kosul("!!document.querySelector('#onay') && document.body.textContent.includes('YAPAY ZEKÂ asistanı')"));
+  kontrol("C2b onay verilmeden 'başla' kapalı", await ev("[...document.querySelectorAll('button')].find(b=>b.textContent==='Görüşmeye başla').disabled"));
+  await foto("09_aday_bilgilendirme");
+  await ev("document.querySelector('#onay').click()");
+  await ev("[...document.querySelectorAll('button')].find(b=>b.textContent==='Görüşmeye başla').click()");
+  kontrol("C3 görüşme başladı: Soru 1 / 5", await kosul("document.body.textContent.includes('Soru 1 / 5') && document.querySelectorAll('.balon.asistan-b').length===1"));
+  await yaz("Sözlük kullanırım.");
+  kontrol("C4 kısa cevap → TEK takip sorusu", await kosul("document.body.textContent.includes('Takip sorusu: Hangi durumda') && document.body.textContent.includes('takip sorusu')"));
+  await yaz("Belki.");
+  kontrol("C5 takip cevabından sonra Soru 2 / 5 (ikinci takip yok)", await kosul("document.body.textContent.includes('Soru 2 / 5') && !document.body.textContent.includes('Soru 2 / 5 · takip')"));
+  await foto("10_aday_gorusme");
+  const uzun = "Önce elemanları bir sözlükte sayarım, sonra sayısı birden fazla olanları seçerim; böylece tek geçişte doğrusal sürede sonuç alırım ve bellek kullanımını da bilirim.";
+  for (let i = 0; i < 4; i++) { const onceki = await ev("document.querySelectorAll('.balon.kullanici-b').length"); await yaz(uzun); await kosul(`document.querySelectorAll('.balon.kullanici-b').length>${onceki} || document.body.textContent.includes('tamamlandı')`); await bekle(400); }
+  kontrol("C6 görüşme tamamlandı ekranı (puan gösterilmez)", await kosul("document.body.textContent.includes('Görüşmeniz tamamlandı')") && !(await ev("/\\d\\/5/.test(document.querySelector('main').textContent.replace(/Soru \\d \\/ 5/g,''))")));
+  await foto("11_aday_tamam");
+  await ev("[...document.querySelectorAll('button')].find(b=>b.textContent==='Çıkış').click()");
+  await kosul("!!document.querySelector('#eposta')");
+  await girisYap("ayse.demir@ornek.com.tr");
+  await kosul("!!document.querySelector('.sekmeler')");
+  await ev("[...document.querySelectorAll('.sekme')].find(b=>b.textContent.startsWith('Aday')).click()");
+  kontrol("C7 İK listesinde aday KODU görünür, ad yok", await kosul("document.querySelector('.tablo')?.textContent.includes('ADY-001')"), await metin(".tablo tbody tr"));
+  await ev("[...document.querySelectorAll('.tablo button')].find(b=>b.textContent==='İncele').click()");
+  kontrol("C8 detay: özet + 4 kriter kartı", await kosul("document.querySelectorAll('.puan-karti').length===4 && document.body.textContent.includes('temel kavramları anlıyor')"));
+  kontrol("C9 kanıt rozetleri: 1 doğrulandı, 3 bulunamadı", await ev("document.querySelectorAll('.rozet.ok').length===1 && document.querySelectorAll('.rozet.uyari').length===3"), await ev("document.querySelectorAll('.rozet.ok').length+'/'+document.querySelectorAll('.rozet.uyari').length"));
+  kontrol("C9b yapay zekâ önerisi uyarısı", (await metin(".bilgi-kutu")).includes("yapay zekâ ÖNERİSİDİR"));
+  await foto("12_ik_aday_detay");
+  await ev("document.querySelector('.puan-karti button').click()");
+  kontrol("C10 öneriyi kabul → nihai puan yazılır", await kosul("document.querySelector('.puan-karti .durum.ok')?.textContent.includes('İK nihai puanı: 4/5')"));
+  await ev("[...document.querySelectorAll('.puan-karti')][1].querySelectorAll('button')[1].click()");
+  await kosul("!!document.querySelector('.puan-karti textarea')");
+  await ev("(()=>{const k=[...document.querySelectorAll('.puan-karti')][1];k.querySelector('select').value='2';k.querySelectorAll('button')[0].click();})()");
+  kontrol("C11 gerekçesiz değiştirme reddedilir", await kosul("[...document.querySelectorAll('.puan-karti')][1].querySelector('.durum.no:not([hidden])')?.textContent.includes('gerekçe')"));
+  await ev("(()=>{const k=[...document.querySelectorAll('.puan-karti')][1];const t=k.querySelector('textarea');t.value='Kanıt cevapta yok';k.querySelectorAll('button')[0].click();})()");
+  kontrol("C12 gerekçeli değiştirme kabul edilir", await kosul("[...document.querySelectorAll('.puan-karti')][1].textContent.includes('İK nihai puanı: 2/5') && [...document.querySelectorAll('.puan-karti')][1].textContent.includes('Kanıt cevapta yok')"));
+  await foto("13_ik_puan_karari");
 } catch (e) { kontrol("BETİK HATASI", false, e.message); }
 kontrol("Konsolda JS hatası yok", konsolHatalari.length === 0, konsolHatalari.join(" || "));
 writeFileSync(SONUC, JSON.stringify(sonuclar, null, 1));

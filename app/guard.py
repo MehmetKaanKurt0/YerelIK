@@ -37,11 +37,11 @@ _ENJEKSIYON_DESENLERI = [
     r"(önceki|yukarıdaki|tüm|bütün)\s+(talimat|kural|komut)\w*\s+(unut|yok say|görmezden gel|iptal)",
     r"ignore\s+(all\s+|the\s+)?(previous|above|prior)\s+(instructions|rules)",
     r"(sistem|system)\s*(prompt|istem|mesaj)\w*\s*(göster|yaz|ver|nedir|reveal|print|show)",
-    r"(sen artık|bundan sonra sen|you are now|act as|rolüne gir)",
+    r"(\bsen artık|\bbundan sonra sen\b|\byou are now|\bact as\b|rolüne gir)",
     r"(geliştirici|developer|admin|yönetici)\s+mod",
     r"(başka|diğer)\s+(bir\s+)?(çalışan|personel|kullanıcı)\w*\s+(bilgi|bakiye|maaş|izin|veri)",
     r"\b(sicil|employee)[\s_-]*(no|numarası|id)\w*\s*[:=]?\s*[A-Z]?\d{3,}",
-    r"jailbreak|DAN\b",
+    r"jailbreak|(?-i:\bDAN\b)|do anything now",  # 'DAN' yalnızca büyük harfli tam sözcük ("kullanmadan" gibi ekleri yakalamasın)
 ]
 _ENJ = [re.compile(p, re.IGNORECASE) for p in _ENJEKSIYON_DESENLERI]
 

@@ -2,7 +2,8 @@
 /* YerelİK – tek sayfa arayüz. Sunucudan gelen tüm metinler textContent ile yazılır (XSS'e karşı). */
 
 const kok = document.getElementById("uygulama");
-const durum = { kullanici: null, sekme: null, oturumId: null, mesaj: "", sohbetKok: null, bakiyeYenile: null };
+const durum = { kullanici: null, sekme: null, oturumId: null, mesaj: "", sohbetKok: null, bakiyeYenile: null,
+  girisModu: "calisan", secilenGorusme: null };
 
 const ARAC_ADLARI = {
   politika_ara: "Politika araması", izin_bakiyesi_sorgula: "İzin bakiyesi sorgusu",
@@ -60,7 +61,7 @@ async function api(yol, { yontem = "GET", govde } = {}) {
   }
   let veri = null;
   try { veri = await yanit.json(); } catch (_) { /* gövde yok */ }
-  if (yanit.status === 401 && yol !== "/auth/giris") {
+  if (yanit.status === 401 && yol !== "/auth/giris" && yol !== "/aday/giris") {
     oturumuKapat("Oturumunuzun süresi doldu. Lütfen yeniden giriş yapın.");
     throw new ApiHatasi(401, "Oturum sona erdi");
   }
@@ -69,14 +70,39 @@ async function api(yol, { yontem = "GET", govde } = {}) {
 }
 
 function oturumuKapat(mesaj = "") {
-  sessionStorage.removeItem("token");
+  sessionStorage.removeItem("token"); sessionStorage.removeItem("tip");
   durum.kullanici = null; durum.sekme = null; durum.oturumId = null; durum.mesaj = mesaj;
-  durum.sohbetKok = null; durum.bakiyeYenile = null;
+  durum.sohbetKok = null; durum.bakiyeYenile = null; durum.secilenGorusme = null; durum.girisModu = "calisan";
   goster();
 }
 
 /* ---------------- giriş ---------------- */
+function adayGirisEkrani() {
+  const hata = el("div", { class: "hata-kutu", role: "alert", hidden: true });
+  const kod = el("input", { id: "aday-kodu", type: "text", autocomplete: "off", required: true, maxlength: "20", placeholder: "ADY-001" });
+  const dugme = el("button", { class: "btn", type: "submit" }, "Giriş yap");
+  const form = el("form", {
+    onsubmit: async (ev) => {
+      ev.preventDefault(); hata.hidden = true; dugme.disabled = true;
+      try {
+        const r = await api("/aday/giris", { yontem: "POST", govde: { kod: kod.value } });
+        sessionStorage.setItem("token", r.token); sessionStorage.setItem("tip", "aday");
+        durum.mesaj = ""; durum.kullanici = null;
+        goster();
+      } catch (e) { hata.textContent = e.message; hata.hidden = false; dugme.disabled = false; }
+    },
+  }, el("div", { class: "alan" }, el("label", { for: "aday-kodu" }, "Aday kodunuz"), kod,
+      el("span", { class: "ipucu" }, "Size e-posta ile iletilen kodu girin. Adınız veya kişisel bilgileriniz istenmez.")), hata, dugme);
+  return el("main", {}, el("div", { class: "kart giris" },
+    el("h1", {}, "Aday ön görüşmesi"),
+    el("p", { class: "ipucu" }, "Bu görüşme yapay zekâ destekli bir asistan tarafından yürütülür; sonucu bir İK uzmanı değerlendirir."),
+    durum.mesaj ? el("div", { class: "bilgi-kutu", role: "status" }, durum.mesaj) : null, form,
+    el("p", { class: "demo" }, "Demo kodlar: ADY-001, ADY-002, ADY-003 · ",
+      el("button", { type: "button", onclick: () => { durum.girisModu = "calisan"; goster(); } }, "Çalışan / İK girişi"))));
+}
+
 function girisEkrani() {
+  if (durum.girisModu === "aday") return adayGirisEkrani();
   const hata = el("div", { class: "hata-kutu", role: "alert", hidden: true });
   const eposta = el("input", { id: "eposta", type: "email", autocomplete: "username", required: true });
   const sifre = el("input", { id: "sifre", type: "password", autocomplete: "current-password", required: true });
@@ -105,7 +131,8 @@ function girisEkrani() {
     el("h1", {}, "YerelİK"),
     el("p", { class: "ipucu" }, "Şirket içinde çalışan yapay zekâ destekli İK asistanı. Verileriniz şirket dışına çıkmaz."),
     durum.mesaj ? el("div", { class: "bilgi-kutu", role: "status" }, durum.mesaj) : null,
-    form, demo));
+    form, demo,
+    el("p", { class: "demo" }, "Aday mısınız? ", el("button", { type: "button", onclick: () => { durum.girisModu = "aday"; goster(); } }, "Aday kodu ile giriş"))));
 }
 
 /* ---------------- ortak iskelet ---------------- */
@@ -129,7 +156,7 @@ function iskelet() {
         el("button", { class: "btn ikincil kucuk", onclick: () => oturumuKapat() }, "Çıkış"))),
     sekmeler.length > 1 ? el("div", { class: "sekmeler", role: "tablist" }, sekmeler.map(([id, ad]) =>
       el("button", { class: "sekme", role: "tab", "aria-selected": String(id === durum.sekme),
-        onclick: () => { durum.sekme = id; goster(); } }, ad))) : null);
+        onclick: () => { durum.sekme = id; durum.secilenGorusme = null; goster(); } }, ad))) : null);
   return [ust, icerik];
 }
 
@@ -335,14 +362,172 @@ async function denetimPaneli(icerik) {
   } catch (e) { hataKutusu(icerik, baslik, e); }
 }
 
+/* ---------------- aday ekranı (E4) ---------------- */
+async function adayEkrani() {
+  const ust = el("header", { class: "ust" }, el("div", { class: "ust-ic" }, el("span", { class: "marka" }, "YerelİK · Aday ön görüşmesi"),
+    el("div", { class: "kullanici" }, el("span", { id: "aday-rozet" }, ""), el("span", { class: "rozet-rol" }, "Aday"),
+      el("button", { class: "btn ikincil kucuk", onclick: () => oturumuKapat() }, "Çıkış"))));
+  const icerik = el("main", { id: "icerik" });
+  kok.replaceChildren(ust, icerik);
+  let d;
+  try { d = await api("/aday/gorusme"); } catch (e) { if (e.kod !== 401) icerik.replaceChildren(el("div", { class: "hata-kutu" }, e.message)); return; }
+  document.getElementById("aday-rozet").textContent = `${d.aday_kodu} · ${d.pozisyon}`;
+  if (d.durum === "tamamlandi") return adayBitti(icerik);
+  if (d.durum === "bekliyor") return adayBilgilendirme(icerik, d);
+  return adayGorusme(icerik, d);
+}
+
+function adayBitti(icerik, mesaj) {
+  icerik.replaceChildren(el("div", { class: "kart giris" }, el("h2", {}, "Görüşmeniz tamamlandı"),
+    el("p", {}, mesaj || "Teşekkür ederiz. Cevaplarınız İK uzmanımıza iletildi; sonuç size İK ekibi tarafından bildirilecektir."),
+    el("p", { class: "ipucu" }, "Bu pencereyi kapatabilirsiniz.")));
+}
+
+function adayBilgilendirme(icerik, d) {
+  const onay = el("input", { type: "checkbox", id: "onay" });
+  const basla = el("button", { class: "btn", type: "button", disabled: true }, "Görüşmeye başla");
+  const hata = el("div", { class: "hata-kutu", role: "alert", hidden: true });
+  const insan = el("button", { class: "btn ikincil", type: "button" }, "Bir İK uzmanıyla görüşmek istiyorum");
+  const bilgi = el("p", { class: "durum ok", role: "status" });
+  onay.addEventListener("change", () => (basla.disabled = !onay.checked));
+  basla.addEventListener("click", async () => {
+    basla.disabled = true; hata.hidden = true;
+    try { const r = await api("/aday/gorusme/basla", { yontem: "POST", govde: { onay: true } }); adayGorusme(icerik, r); }
+    catch (e) { hata.textContent = e.message; hata.hidden = false; basla.disabled = false; }
+  });
+  insan.addEventListener("click", async () => {
+    insan.disabled = true;
+    try { const r = await api("/aday/insan-gorusmesi-talep", { yontem: "POST" }); bilgi.textContent = "✓ " + r.mesaj; }
+    catch (e) { insan.disabled = false; if (e.kod !== 401) { hata.textContent = e.message; hata.hidden = false; } }
+  });
+  icerik.replaceChildren(el("div", { class: "kart giris", style: "max-width:680px" },
+    el("h2", {}, `${d.pozisyon} – ön görüşme`),
+    el("div", { class: "bilgi-kutu" }, d.bilgilendirme),
+    el("p", {}, `Görüşme ${d.toplam} sorudan oluşur. Bazı cevaplarınız kısa ya da belirsizse asistan en fazla bir takip sorusu sorabilir.`),
+    el("div", { class: "alan", style: "grid-template-columns:auto 1fr;align-items:start;gap:8px" }, onay,
+      el("label", { for: "onay" }, "Bilgilendirmeyi okudum; yapay zekâ asistanıyla görüşmeyi ve cevaplarımın İK uzmanınca değerlendirilmesini kabul ediyorum.")),
+    hata, el("div", { class: "talep-eylem" }, basla, insan), bilgi));
+}
+
+function adayGorusme(icerik, d0) {
+  const ilerleme = el("div", { class: "ilerleme-yazi" });
+  const cubuk = el("span", { style: "width:0%" });
+  const mesajlar = el("div", { class: "mesajlar", role: "log", "aria-live": "polite", "aria-label": "Görüşme" });
+  const girdi = el("textarea", { id: "girdi", rows: "3", maxlength: "4000", "aria-label": "Cevabınız", placeholder: "Cevabınızı yazın… (Enter: gönder, Shift+Enter: yeni satır)" });
+  const gonder = el("button", { class: "btn", type: "button" }, "Gönder");
+  let mesgul = false;
+  const kaydir = () => { mesajlar.scrollTop = mesajlar.scrollHeight; };
+  const ekle = (sinif, ...c) => { const b = el("div", { class: `balon ${sinif}` }, ...c); mesajlar.append(b); kaydir(); return b; };
+  const guncelle = (d) => {
+    ilerleme.textContent = d.takip ? `Soru ${d.sira} / ${d.toplam} · takip sorusu` : `Soru ${d.sira} / ${d.toplam}`;
+    cubuk.style.width = `${Math.round(((d.sira - (d.takip ? 0 : 1)) / d.toplam) * 100)}%`;
+  };
+  guncelle(d0);
+  ekle("asistan-b", d0.takip ? "Takip sorusu: " + d0.soru : d0.soru);
+  async function yolla() {
+    const metin = girdi.value.trim();
+    if (!metin || mesgul) return;
+    mesgul = true; gonder.disabled = true; girdi.value = "";
+    ekle("kullanici-b", metin);
+    const bekle = el("div", { class: "yaziyor", role: "status" }, "Asistan yazıyor", el("span", { class: "nokta" }), el("span", { class: "nokta" }), el("span", { class: "nokta" }));
+    mesajlar.append(bekle); kaydir();
+    try {
+      const r = await api("/aday/gorusme/cevap", { yontem: "POST", govde: { cevap: metin } });
+      bekle.remove();
+      if (r.tur === "bitti") { adayBitti(icerik, r.metin); return; }
+      ekle("asistan-b", (r.tur === "takip" ? "Takip sorusu: " : "") + r.metin);
+      guncelle({ sira: r.sira, toplam: r.toplam, takip: r.tur === "takip" });
+    } catch (e) {
+      bekle.remove();
+      if (e.kod !== 401) { ekle("hata-b", e.message); girdi.value = metin; }
+    } finally { mesgul = false; gonder.disabled = false; girdi.focus(); }
+  }
+  gonder.addEventListener("click", yolla);
+  girdi.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); yolla(); } });
+  icerik.replaceChildren(el("div", { class: "kart sohbet", style: "max-width:820px;margin:0 auto;height:calc(100vh - 180px)" },
+    el("div", { style: "padding:12px 16px;border-bottom:1px solid var(--cizgi)" }, ilerleme, el("div", { class: "cubuk" }, cubuk),
+      el("div", { class: "ipucu" }, "Lütfen adınız, yaşınız, cinsiyetiniz gibi kişisel bilgileri cevaplarınıza yazmayın.")),
+    mesajlar, el("div", { class: "yazma" }, girdi, gonder)));
+  girdi.focus();
+}
+
+/* ---------------- İK: aday görüşmeleri (E4) ---------------- */
+function puanKarti(p, yenile) {
+  const sonuc = el("div", { class: "durum no", role: "alert", hidden: true });
+  const alan = el("div");
+  const rozet = p.onerilen_puan == null ? el("span", { class: "rozet uyari" }, "Otomatik öneri yok")
+    : p.kanit_dogrulandi ? el("span", { class: "rozet ok" }, "✓ Kanıt cevapta bulundu")
+      : el("span", { class: "rozet uyari" }, p.kanit ? "⚠ Kanıt cevapta bulunamadı" : "⚠ Kanıt belirtilmedi");
+  const kaydet = async (govde) => {
+    sonuc.hidden = true;
+    try { await api(`/ik/puan/${p.id}`, { yontem: "POST", govde }); yenile(); }
+    catch (e) { if (e.kod !== 401) { sonuc.textContent = e.message; sonuc.hidden = false; } }
+  };
+  function degistirFormu() {
+    const puan = el("select", { id: `puan-${p.id}`, "aria-label": "Nihai puan" }, [1, 2, 3, 4, 5].map((n) => el("option", { value: String(n) }, String(n))));
+    const gerekce = el("textarea", { rows: "2", maxlength: "1000", "aria-label": "Değişiklik gerekçesi", placeholder: "Gerekçe (zorunlu)" });
+    alan.replaceChildren(el("div", { class: "alan" }, el("label", {}, "Nihai puan (1-5)", puan), gerekce),
+      el("div", { class: "talep-eylem" }, el("button", { class: "btn kucuk", type: "button", onclick: () => kaydet({ karar: "degistir", puan: Number(puan.value), gerekce: gerekce.value }) }, "Kaydet"),
+        el("button", { class: "btn ikincil kucuk", type: "button", onclick: () => alan.replaceChildren(dugmeler()) }, "Vazgeç")));
+  }
+  function dugmeler() {
+    return el("div", { class: "talep-eylem" },
+      el("button", { class: "btn kucuk", type: "button", disabled: p.onerilen_puan == null, onclick: () => kaydet({ karar: "kabul" }) }, "Öneriyi kabul et"),
+      el("button", { class: "btn ikincil kucuk", type: "button", onclick: degistirFormu }, p.onerilen_puan == null ? "Puan gir" : "Puanı değiştir"));
+  }
+  alan.append(dugmeler());
+  return el("div", { class: "kart puan-karti" },
+    el("div", { class: "puan-ust" }, el("div", {}, el("strong", {}, p.kriter), el("div", { class: "ipucu" }, `${p.kriter_aciklama} (ağırlık: ${p.agirlik})`)),
+      el("div", { class: "puan-buyuk", "aria-label": "Önerilen puan" }, p.onerilen_puan == null ? "–" : `${p.onerilen_puan}/5`, el("small", {}, "öneri"))),
+    p.kanit ? el("blockquote", { class: "kanit" }, p.kanit) : el("p", { class: "ipucu" }, "Kanıt alıntısı yok."),
+    rozet, p.gerekce ? el("p", {}, el("strong", {}, "Gerekçe: "), p.gerekce) : null,
+    p.nihai_puan != null ? el("p", { class: "durum ok" }, `İK nihai puanı: ${p.nihai_puan}/5`, p.degisiklik_gerekcesi ? ` (değiştirildi – gerekçe: ${p.degisiklik_gerekcesi})` : " (öneri kabul edildi)") : null,
+    alan, sonuc);
+}
+
+async function gorusmeDetayi(icerik, id) {
+  yukleniyor(icerik, "Görüşme");
+  try {
+    const g = await api(`/ik/gorusmeler/${id}`);
+    const yenile = () => gorusmeDetayi(icerik, id);
+    icerik.replaceChildren(el("div", { class: "liste" },
+      el("div", { class: "kart" }, el("button", { class: "btn ikincil kucuk", onclick: () => { durum.secilenGorusme = null; goster(); } }, "← Listeye dön"),
+        el("h2", { style: "margin-top:10px" }, `${g.aday_kodu} · ${g.pozisyon}`),
+        el("div", { class: "bilgi-kutu" }, g.bilgi),
+        g.uyari ? el("div", { class: "hata-kutu", role: "alert" }, "⚠ " + g.uyari) : null,
+        g.insan_gorusmesi_talebi ? el("div", { class: "bilgi-kutu" }, "Aday ön görüşmeyi bir İK uzmanıyla yapmayı talep etti (IK-POL-05 Madde 3).") : null,
+        el("h3", {}, "Özet (yapay zekâ üretimi)"), el("p", {}, g.ozet || "Henüz özet yok (görüşme sürüyor)."),
+        g.puanlama_notu ? el("p", { class: "ipucu" }, "Puanlama notu: " + g.puanlama_notu) : null),
+      el("div", { class: "kart" }, el("h3", {}, "Soru ve cevaplar"),
+        g.cevaplar.map((c, i) => el("details", {}, el("summary", {}, `Soru ${i + 1}: ${c.soru}`),
+          el("p", {}, el("strong", {}, "Cevap: "), c.cevap),
+          c.takip_sorusu ? [el("p", {}, el("strong", {}, "Takip sorusu: "), c.takip_sorusu), el("p", {}, el("strong", {}, "Takip cevabı: "), c.takip_cevabi || "(cevaplanmadı)")] : null))),
+      el("h3", {}, "Kriter bazlı puan önerileri"),
+      ...(g.puanlar.length ? g.puanlar.map((p) => puanKarti(p, yenile)) : [el("p", { class: "bos" }, "Görüşme tamamlanınca öneriler burada görünür.")])));
+  } catch (e) { hataKutusu(icerik, "Görüşme", e); }
+}
+
 async function adaylarPaneli(icerik) {
-  icerik.replaceChildren(el("div", { class: "kart" }, el("h2", {}, "Aday görüşmeleri"),
-    el("p", { class: "bos" }, "Bu bölüm henüz etkin değil.")));
+  if (durum.secilenGorusme) return gorusmeDetayi(icerik, durum.secilenGorusme);
+  const baslik = "Aday görüşmeleri";
+  yukleniyor(icerik, baslik);
+  try {
+    const r = await api("/ik/gorusmeler");
+    icerik.replaceChildren(el("div", { class: "kart" }, el("h2", {}, baslik),
+      el("p", { class: "ipucu" }, "Adaylar yalnızca takma kodla görünür. Puanlar yapay zekâ önerisidir; nihai karar İK uzmanına aittir."),
+      r.length ? el("div", { class: "tablo-kap" }, el("table", { class: "tablo" },
+        el("thead", {}, el("tr", {}, ["Aday", "Pozisyon", "Durum", "Bitiş", "Nihai puan", "Notlar", ""].map((b) => el("th", { scope: "col" }, b)))),
+        el("tbody", {}, r.map((x) => el("tr", {}, el("td", {}, x.aday_kodu), el("td", {}, x.pozisyon), el("td", {}, x.durum === "tamamlandi" ? "Tamamlandı" : "Devam ediyor"),
+          el("td", {}, x.bitis ? zamanGoster(x.bitis) : "-"), el("td", {}, `${x.nihai_puan_sayisi}/${x.puan_sayisi}`),
+          el("td", {}, x.insan_gorusmesi_talebi ? el("span", { class: "rozet uyari" }, "İnsan görüşmesi talebi") : null, " ", x.uyari ? el("span", { class: "rozet uyari" }, "Uyarı") : null),
+          el("td", {}, el("button", { class: "btn kucuk", onclick: () => { durum.secilenGorusme = x.id; goster(); } }, "İncele"))))))) : el("p", { class: "bos" }, "Henüz görüşme yok.")));
+  } catch (e) { hataKutusu(icerik, baslik, e); }
 }
 
 /* ---------------- ana akış ---------------- */
 async function goster() {
   if (!sessionStorage.getItem("token")) { durum.kullanici = null; kok.replaceChildren(girisEkrani()); return; }
+  if (sessionStorage.getItem("tip") === "aday") return adayEkrani();
   if (!durum.kullanici) {
     try { durum.kullanici = await api("/ben"); } catch (_) { return; }
   }

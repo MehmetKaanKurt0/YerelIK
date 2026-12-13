@@ -5,7 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .auth import sifre_hashle
-from .db import Calisan, IzinBakiyesi
+from .db import Aday, Calisan, GorusmeSorusu, IzinBakiyesi, Pozisyon, RubrikKriteri
 
 DEMO_SIFRE = "Demo123!"
 
@@ -50,5 +50,40 @@ def yukle(db: Session) -> bool:
             db.add(IzinBakiyesi(calisan_id=c.id, yil=yil, tur="yillik", hak_gun=yillik_hak(c.ise_giris, yil),
                                 kullanilan_gun=kullanilan.get(sicil, 0) if yil == buyil else 0))
             db.add(IzinBakiyesi(calisan_id=c.id, yil=yil, tur="mazeret", hak_gun=3, kullanilan_gun=0))
+    db.commit()
+    return True
+
+
+# ---- Aday ön görüşme (D2) ----
+POZISYON_ADI = "Junior Yazılım Geliştirici"
+_KRITERLER = [
+    ("Teknik bilgi", "Programlama temelleri ve temel kavramları doğru ve anlaşılır biçimde açıklayabilme.", 0.30),
+    ("Problem çözme", "Bir sorunu parçalara ayırma, yöntem seçme ve çözümü gerekçelendirme.", 0.30),
+    ("İletişim", "Düşünceyi açık, düzenli ve karşısındakinin seviyesine uygun anlatabilme.", 0.20),
+    ("Ekip çalışması", "İşbirliği, fikir ayrılıklarını yapıcı yönetme ve geri bildirime açıklık.", 0.20),
+]
+_SORULAR = [
+    "Seçtiğiniz bir programlama dilinde değişken, döngü ve fonksiyon kavramlarını yeni başlayan birine nasıl anlatırdınız?",
+    "Daha önce karşılaştığınız zor bir hatayı (bug) nasıl bulup çözdüğünüzü adım adım anlatır mısınız?",
+    "Bir liste içindeki tekrar eden elemanları bulmak için nasıl bir yaklaşım izlerdiniz? Neden bu yaklaşımı seçerdiniz?",
+    "Yazdığınız bir yazılımın ne işe yaradığını teknik bilgisi olmayan birine nasıl anlatırdınız?",
+    "Ekipte bir arkadaşınızla fikir ayrılığı yaşadığınız bir durumu ve nasıl çözdüğünüzü anlatır mısınız?",
+]
+ADAY_KODLARI = ("ADY-001", "ADY-002", "ADY-003")
+
+
+def aday_yukle(db: Session) -> bool:
+    """Pozisyon, rubrik, sorular ve takma kodlu adaylar (idempotent). Aday adı/yaşı/cinsiyeti HİÇ tutulmaz."""
+    if db.scalar(select(Pozisyon).limit(1)):
+        return False
+    poz = Pozisyon(ad=POZISYON_ADI)
+    db.add(poz)
+    db.flush()
+    for ad, aciklama, agirlik in _KRITERLER:
+        db.add(RubrikKriteri(pozisyon_id=poz.id, ad=ad, aciklama=aciklama, agirlik=agirlik))
+    for sira, metin in enumerate(_SORULAR, 1):
+        db.add(GorusmeSorusu(pozisyon_id=poz.id, metin=metin, sira=sira))
+    for kod in ADAY_KODLARI:
+        db.add(Aday(aday_kodu=kod, pozisyon_id=poz.id))
     db.commit()
     return True

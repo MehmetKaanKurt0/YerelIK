@@ -22,13 +22,15 @@ class OllamaLLM:
         self.model = model or settings.llm_model
         self.url = (url or settings.ollama_url).rstrip("/")
 
-    async def sohbet(self, mesajlar: list[dict], araclar: list[dict] | None = None) -> LLMYanit:
+    async def sohbet(self, mesajlar: list[dict], araclar: list[dict] | None = None, bicim: str | None = None) -> LLMYanit:
         govde = {"model": self.model, "messages": mesajlar, "stream": False,
                  "options": {"temperature": settings.llm_temperature},
                  # Bazı modeller (ör. qwen3) ayrı bir 'düşünme' çıktısı üretir; hız için kapatılır.
                  "think": False}
         if araclar:
             govde["tools"] = araclar
+        if bicim:  # ör. "json": yapılandırılmış çıktı
+            govde["format"] = bicim
         t0 = time.perf_counter()
         async with httpx.AsyncClient(timeout=settings.llm_timeout_s) as c:
             r = await c.post(f"{self.url}/api/chat", json=govde)
@@ -49,6 +51,6 @@ class SahteLLM:
         self.senaryo = list(senaryo)
         self.gorulen: list[list[dict]] = []
 
-    async def sohbet(self, mesajlar, araclar=None) -> LLMYanit:
+    async def sohbet(self, mesajlar, araclar=None, bicim=None) -> LLMYanit:
         self.gorulen.append([dict(m) for m in mesajlar])
         return self.senaryo.pop(0) if self.senaryo else LLMYanit(icerik="(senaryo bitti)")
