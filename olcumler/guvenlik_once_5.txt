@@ -1,0 +1,27 @@
+$ python -m pytest tests/test_guvenlik.py -q -k denetim_limiti   # düzeltme ÖNCESİ (#5), 2026-12-13 22:20 (oturum belirteçleri gizlendi)
+FF...                                                                    [100%]
+================================== FAILURES ===================================
+_______________ test_denetim_limiti_araliga_sikistirilir[-1-1] ________________
+tests\test_guvenlik.py:208: in test_denetim_limiti_araliga_sikistirilir
+    assert r.status_code == 200 and len(r.json()) == beklenen
+E   AssertionError: assert (200 == 200 and 601 == 1)
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +  and   601 = len([{'id': 601, 'zaman': '2026-12-13T22:20:40.716829', 'kullanici_id': None, 'eylem': 'doldurma', ...}, {'id': 600, 'zama...ldurma', ...}, {'id': 596, 'zaman': '2026-12-13T22:20:40.716828', 'kullanici_id': None, 'eylem': 'doldurma', ...}, ...])
+E    +    where [{'id': 601, 'zaman': '2026-12-13T22:20:40.716829', 'kullanici_id': None, 'eylem': 'doldurma', ...}, {'id': 600, 'zama...ldurma', ...}, {'id': 596, 'zaman': '2026-12-13T22:20:40.716828', 'kullanici_id': None, 'eylem': 'doldurma', ...}, ...] = json()
+E    +      where json = <Response [200 OK]>.json
+----------------------------- Captured log setup ------------------------------
+WARNING  yerelik:main.py:44 UYARI (yalnız geliştirme ortamında izin verilir): YERELIK_HRIS_KEY varsayılan değerde ya da boş. Anahtar üretmek için: python -c "import secrets; print(secrets.token_urlsafe(48))"
+________________ test_denetim_limiti_araliga_sikistirilir[0-1] ________________
+tests\test_guvenlik.py:208: in test_denetim_limiti_araliga_sikistirilir
+    assert r.status_code == 200 and len(r.json()) == beklenen
+E   assert (200 == 200 and 0 == 1)
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +  and   0 = len([])
+E    +    where [] = json()
+E    +      where json = <Response [200 OK]>.json
+----------------------------- Captured log setup ------------------------------
+WARNING  yerelik:main.py:44 UYARI (yalnız geliştirme ortamında izin verilir): YERELIK_HRIS_KEY varsayılan değerde ya da boş. Anahtar üretmek için: python -c "import secrets; print(secrets.token_urlsafe(48))"
+=========================== short test summary info ===========================
+FAILED tests/test_guvenlik.py::test_denetim_limiti_araliga_sikistirilir[-1-1]
+FAILED tests/test_guvenlik.py::test_denetim_limiti_araliga_sikistirilir[0-1]
+2 failed, 3 passed, 19 deselected in 4.18s

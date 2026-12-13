@@ -196,3 +196,13 @@ def test_gelistirmede_varsayilan_sir_uyari_loglar(tmp_path):
     r = _ac(tmp_path, "gelistirme", _VARSAYILAN_JWT, "mock-hris-anahtari")
     assert r.returncode == 0 and "ACILDI" in r.stdout
     assert "YERELIK_JWT_SECRET" in r.stderr and "YERELIK_HRIS_KEY" in r.stderr
+
+
+# ---------------- #5 denetim kaydı limiti ----------------
+@pytest.mark.parametrize("limit, beklenen", [(-1, 1), (0, 1), (3, 3), (500, 500), (10_000, 500)])
+def test_denetim_limiti_araliga_sikistirilir(istemci, ayse_ik, limit, beklenen):
+    with SessionLocal() as db:
+        db.add_all(DenetimKaydi(eylem="doldurma", detay="{}") for _ in range(600))
+        db.commit()
+    r = istemci.get("/ik/denetim", params={"limit": limit}, headers=ayse_ik)
+    assert r.status_code == 200 and len(r.json()) == beklenen

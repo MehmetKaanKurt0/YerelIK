@@ -187,7 +187,7 @@ def ik_yonlendirmeler(k: Calisan = Depends(rol_gerekli("ik")), db: Session = Dep
 
 @app.get("/ik/denetim")
 def ik_denetim(limit: int = 100, k: Calisan = Depends(rol_gerekli("ik")), db: Session = Depends(get_db)):
-    rows = db.scalars(select(DenetimKaydi).order_by(DenetimKaydi.id.desc()).limit(min(limit, 500))).all()
+    rows = db.scalars(select(DenetimKaydi).order_by(DenetimKaydi.id.desc()).limit(max(1, min(limit, 500)))).all()
     return [{"id": r.id, "zaman": r.zaman.isoformat(), "kullanici_id": r.kullanici_id, "eylem": r.eylem,
              "detay": r.detay} for r in rows]
 
