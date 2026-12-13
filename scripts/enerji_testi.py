@@ -4,8 +4,8 @@
     python -m scripts.enerji_testi --yalniz-ozet
 
 Ölçülen: ortalama W ve Wh (minimum / boşta / aktif / maksimum). YALNIZCA GPU gücü ölçülür (nvidia-smi power.draw);
-CPU/RAM/ekran dâhil tüm sistem gücü ölçülemez. Boşta fazı model yüklüyken ölçülür (Ollama varsayılan 5 dk sonra
-boşaltabilir; maks. VRAM sütunu modelin bellekte kalıp kalmadığını gösterir).
+CPU/RAM/ekran dâhil tüm sistem gücü ölçülemez. Boşta fazı model yüklüyken ölçülür (ısınmadan sonra keep_alive=30m
+verilir; maks. VRAM sütunu modelin bellekte olduğunu gösterir).
 Çıktılar: olcumler/guc_enerji.csv, olcumler/enerji_fazlar.json, olcumler/enerji_ozet.md.
 """
 import argparse
@@ -18,6 +18,7 @@ from pathlib import Path
 
 import httpx
 
+from app.config import settings
 from scripts import guc
 from scripts.yuk_testi import _giris, model_hazir, sunucu_baslat, surekli_yuk
 
@@ -86,6 +87,9 @@ def main(argv=None) -> int:
                     async with httpx.AsyncClient(base_url=adres, timeout=600) as c:
                         await c.post("/sohbet", json={"mesaj": "Merhaba"}, headers=await _giris(c, "elif.sahin"))
                 asyncio.run(isin())  # modeli belleğe al
+                # Ollama varsayılan 5 dk sonra boşaltır; boşta fazı boyunca model bellekte kalsın
+                httpx.post(f"{settings.ollama_url}/api/generate",
+                           json={"model": settings.llm_model, "keep_alive": "30m"}, timeout=600).raise_for_status()
                 faz = {}
                 with guc.GucKaydedici(OLCUM / "guc_enerji.csv"):
                     bas = datetime.now()
