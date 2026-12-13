@@ -17,29 +17,37 @@ class LLMYanit:
     ham: dict | None = None
 
 
+def _dusunmesiz(metin: str) -> str:
+    """İçeriğe karışmış <think> bloğunu (açılışı eksik olsa da) atar."""
+    return metin.rsplit("</think>", 1)[-1].strip() if "</think>" in metin else metin
+
+
 class OllamaLLM:
-    def __init__(self, model: str | None = None, url: str | None = None):
+    def __init__(self, model: str | None = None, url: str | None = None,
+                 transport: httpx.AsyncBaseTransport | None = None):
         self.model = model or settings.llm_model
         self.url = (url or settings.ollama_url).rstrip("/")
+        self.transport = transport  # testlerde sahte taşıma
 
     async def sohbet(self, mesajlar: list[dict], araclar: list[dict] | None = None, bicim: str | None = None) -> LLMYanit:
         govde = {"model": self.model, "messages": mesajlar, "stream": False,
-                 "options": {"temperature": settings.llm_temperature},
-                 # Bazı modeller (ör. qwen3) ayrı bir 'düşünme' çıktısı üretir; hız için kapatılır.
-                 "think": False}
+                 "options": {"temperature": settings.llm_temperature}}
         if araclar:
             govde["tools"] = araclar
-        if bicim:  # ör. "json": yapılandırılmış çıktı
+        # 'think' sohbette GÖNDERİLMEZ: Ollama düşünme çıktısını ayrı alana koyar ve burada yok sayılır. Yalnız-düşünen
+        # modellerde think=false düşünmeyi kapatmaz, akıl yürütmeyi cevabın içine taşır (sistem istemi sızabilir).
+        if bicim:  # ör. "json": biçim kısıtı çıktıyı doğrudan JSON'a zorlar, düşünme istenmez
             govde["format"] = bicim
+            govde["think"] = False
         t0 = time.perf_counter()
-        async with httpx.AsyncClient(timeout=settings.llm_timeout_s) as c:
+        async with httpx.AsyncClient(timeout=settings.llm_timeout_s, transport=self.transport) as c:
             r = await c.post(f"{self.url}/api/chat", json=govde)
             r.raise_for_status()
             veri = r.json()
         msg = veri.get("message", {})
         cagrilar = [{"name": tc["function"]["name"], "arguments": tc["function"].get("arguments") or {}}
                     for tc in msg.get("tool_calls") or []]
-        return LLMYanit(icerik=msg.get("content", "") or "", arac_cagrilari=cagrilar,
+        return LLMYanit(icerik=_dusunmesiz(msg.get("content", "") or ""), arac_cagrilari=cagrilar,
                         sure_s=time.perf_counter() - t0, uretilen_token=veri.get("eval_count", 0),
                         girdi_token=veri.get("prompt_eval_count", 0), ham=veri)
 
