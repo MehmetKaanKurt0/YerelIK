@@ -11,7 +11,7 @@ const profil = mkdtempSync(join(tmpdir(), "edge-"));
 const edge = spawn(EDGE, ["--headless=new", "--remote-debugging-port=9333", `--user-data-dir=${profil}`,
   "--window-size=1280,900", "--no-first-run", "--disable-gpu", "about:blank"], { stdio: "ignore" });
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
-const sonuclar = []; const konsolHatalari = [];
+const sonuclar = []; const konsolHatalari = []; const cspIhlalleri = [];
 const kontrol = (ad, ok, ayrinti = "") => { sonuclar.push({ ad, ok: !!ok, ayrinti: String(ayrinti) }); console.log(ok ? "PASS" : "FAIL", ad, ayrinti); };
 
 let ws, id = 0; const bekleyen = new Map();
@@ -29,6 +29,7 @@ async function baglan() {
     const d = JSON.parse(m.data);
     if (d.id && bekleyen.has(d.id)) { bekleyen.get(d.id)(d); bekleyen.delete(d.id); }
     else if (d.method === "Runtime.exceptionThrown") konsolHatalari.push(d.params.exceptionDetails.text + " " + (d.params.exceptionDetails.exception?.description || ""));
+    else if (d.method === "Log.entryAdded" && d.params.entry.text.includes("Content Security Policy")) cspIhlalleri.push(d.params.entry.text);
     else if (d.method === "Runtime.consoleAPICalled" && d.params.type === "error") konsolHatalari.push(d.params.args.map((a) => a.value ?? a.description).join(" "));
   };
 }
@@ -49,7 +50,7 @@ async function girisYap(eposta, sifre = "Demo123!") {
 const metin = (sel) => ev(`[...document.querySelectorAll(${JSON.stringify(sel)})].map(e=>e.textContent).join(' | ')`);
 
 await baglan();
-await cdp("Page.enable"); await cdp("Runtime.enable");
+await cdp("Page.enable"); await cdp("Runtime.enable"); await cdp("Log.enable");
 
 try {
   /* ---------- A: model kapalı sunucu ---------- */
@@ -86,6 +87,8 @@ try {
   await kosul("!!document.querySelector('.oneri')");
   await ev("document.querySelector('.oneri').click()");
   kontrol("B1 bakiye sorusu → cevap + araç etiketi", await kosul("document.body.textContent.includes('sağ paneldeki') && document.body.textContent.includes('İzin bakiyesi sorgusu')"));
+  const oran = "(()=>{const k=[...document.querySelectorAll('.bakiye')].find(b=>b.textContent.startsWith('Yıllık'));return k?k.querySelector('.kul').getBoundingClientRect().width/k.querySelector('.cubuk').getBoundingClientRect().width:0})()";
+  kontrol("B1b yıllık bakiye çubuğu 6/14 oranında dolu (CSP altında)", await kosul(`Math.abs(${oran} - 6/14) < 0.02`), await ev(`(${oran}).toFixed(3)`));
   await yaz("Gelecek pazartesiden itibaren 2 gün izin almak istiyorum");
   kontrol("B2 taslak talep özet kartı + Onayla/Vazgeç", await kosul("!!document.querySelector('.talep-karti') && [...document.querySelectorAll('.talep-karti button')].map(b=>b.textContent).join()==='Onayla,Vazgeç'"), await metin(".talep-karti dd"));
   await foto("05_taslak_karti");
@@ -169,5 +172,11 @@ try {
   await foto("13_ik_puan_karari");
 } catch (e) { kontrol("BETİK HATASI", false, e.message); }
 kontrol("Konsolda JS hatası yok", konsolHatalari.length === 0, konsolHatalari.join(" || "));
+kontrol("CSP ihlali yok", cspIhlalleri.length === 0, cspIhlalleri.join(" || "));
+// denetleyicinin kendisi çalışıyor mu: bilerek ihlal üretilir, yakalanmalı
+await git("http://127.0.0.1:8766/");
+await ev("document.body.setAttribute('style','color:red')");
+await bekle(500);
+kontrol("CSP gerçekten uygulanıyor (bilerek üretilen ihlal yakalandı)", cspIhlalleri.length > 0 && await ev("getComputedStyle(document.body).color !== 'rgb(255, 0, 0)'"));
 writeFileSync(SONUC, JSON.stringify(sonuclar, null, 1));
 edge.kill(); process.exit(0);

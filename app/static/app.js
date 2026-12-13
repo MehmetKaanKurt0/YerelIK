@@ -170,12 +170,14 @@ async function sekmeIcerigi(icerik) {
 function bakiyeKarti(b) {
   const hak = b.hak_gun || 0;
   const yuzde = (x) => (hak ? Math.min(100, (x / hak) * 100) : 0);
+  // Genişlik CSSOM ile verilir: satır içi stil niteliği CSP tarafından engellenir
+  const dilim = (sinif, x) => { const s = el("span", { class: sinif }); s.style.width = `${yuzde(x)}%`; return s; };
   return el("div", { class: "bakiye" },
     el("div", { class: "bakiye-ust" }, el("span", {}, TUR_ADLARI[b.tur] || b.tur), el("span", {}, `${hak} gün hak`)),
     el("div", { class: "kalan" }, `${b.kalan_gun}`, el("span", { class: "ipucu" }, " gün kaldı")),
     el("div", { class: "cubuk", role: "img", "aria-label": `${b.kullanilan_gun} gün kullanıldı, ${b.onay_bekleyen_gun} gün onay bekliyor` },
-      el("span", { class: "kul", style: `width:${yuzde(b.kullanilan_gun)}%` }),
-      el("span", { class: "bek", style: `width:${yuzde(b.onay_bekleyen_gun)}%` })),
+      dilim("kul", b.kullanilan_gun),
+      dilim("bek", b.onay_bekleyen_gun)),
     el("div", { class: "bakiye-alt" }, `Kullanılan: ${b.kullanilan_gun} · Onay bekleyen: ${b.onay_bekleyen_gun}`));
 }
 
@@ -276,7 +278,7 @@ function asistanEkrani(icerik) {
   durum.sohbetKok = el("div", { class: "izgara" },
     el("section", { class: "kart sohbet", "aria-label": "Asistan sohbeti" }, mesajlar, oneriler,
       el("div", { class: "yazma" }, girdi, gonder)),
-    el("aside", { class: "yan" }, bakiyeKutusu, el("div", { style: "margin-top:12px" }, yeni)));
+    el("aside", { class: "yan" }, bakiyeKutusu, el("div", { class: "ust-bosluk" }, yeni)));
   durum.bakiyeYenile = () => bakiyeYukle(bakiyeKutusu);
   icerik.replaceChildren(durum.sohbetKok);
   durum.bakiyeYenile();
@@ -400,18 +402,18 @@ function adayBilgilendirme(icerik, d) {
     try { const r = await api("/aday/insan-gorusmesi-talep", { yontem: "POST" }); bilgi.textContent = "✓ " + r.mesaj; }
     catch (e) { insan.disabled = false; if (e.kod !== 401) { hata.textContent = e.message; hata.hidden = false; } }
   });
-  icerik.replaceChildren(el("div", { class: "kart giris", style: "max-width:680px" },
+  icerik.replaceChildren(el("div", { class: "kart giris genis" },
     el("h2", {}, `${d.pozisyon} – ön görüşme`),
     el("div", { class: "bilgi-kutu" }, d.bilgilendirme),
     el("p", {}, `Görüşme ${d.toplam} sorudan oluşur. Bazı cevaplarınız kısa ya da belirsizse asistan en fazla bir takip sorusu sorabilir.`),
-    el("div", { class: "alan", style: "grid-template-columns:auto 1fr;align-items:start;gap:8px" }, onay,
+    el("div", { class: "alan onay-satiri" }, onay,
       el("label", { for: "onay" }, "Bilgilendirmeyi okudum; yapay zekâ asistanıyla görüşmeyi ve cevaplarımın İK uzmanınca değerlendirilmesini kabul ediyorum.")),
     hata, el("div", { class: "talep-eylem" }, basla, insan), bilgi));
 }
 
 function adayGorusme(icerik, d0) {
   const ilerleme = el("div", { class: "ilerleme-yazi" });
-  const cubuk = el("span", { style: "width:0%" });
+  const cubuk = el("span");
   const mesajlar = el("div", { class: "mesajlar", role: "log", "aria-live": "polite", "aria-label": "Görüşme" });
   const girdi = el("textarea", { id: "girdi", rows: "3", maxlength: "4000", "aria-label": "Cevabınız", placeholder: "Cevabınızı yazın… (Enter: gönder, Shift+Enter: yeni satır)" });
   const gonder = el("button", { class: "btn", type: "button" }, "Gönder");
@@ -444,8 +446,8 @@ function adayGorusme(icerik, d0) {
   }
   gonder.addEventListener("click", yolla);
   girdi.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); yolla(); } });
-  icerik.replaceChildren(el("div", { class: "kart sohbet", style: "max-width:820px;margin:0 auto;height:calc(100vh - 180px)" },
-    el("div", { style: "padding:12px 16px;border-bottom:1px solid var(--cizgi)" }, ilerleme, el("div", { class: "cubuk" }, cubuk),
+  icerik.replaceChildren(el("div", { class: "kart sohbet aday-sohbet" },
+    el("div", { class: "ilerleme-alani" }, ilerleme, el("div", { class: "cubuk" }, cubuk),
       el("div", { class: "ipucu" }, "Lütfen adınız, yaşınız, cinsiyetiniz gibi kişisel bilgileri cevaplarınıza yazmayın.")),
     mesajlar, el("div", { class: "yazma" }, girdi, gonder)));
   girdi.focus();
@@ -492,7 +494,7 @@ async function gorusmeDetayi(icerik, id) {
     const yenile = () => gorusmeDetayi(icerik, id);
     icerik.replaceChildren(el("div", { class: "liste" },
       el("div", { class: "kart" }, el("button", { class: "btn ikincil kucuk", onclick: () => { durum.secilenGorusme = null; goster(); } }, "← Listeye dön"),
-        el("h2", { style: "margin-top:10px" }, `${g.aday_kodu} · ${g.pozisyon}`),
+        el("h2", { class: "ust-bosluk" }, `${g.aday_kodu} · ${g.pozisyon}`),
         el("div", { class: "bilgi-kutu" }, g.bilgi),
         g.uyari ? el("div", { class: "hata-kutu", role: "alert" }, "⚠ " + g.uyari) : null,
         g.insan_gorusmesi_talebi ? el("div", { class: "bilgi-kutu" }, "Aday ön görüşmeyi bir İK uzmanıyla yapmayı talep etti (IK-POL-05 Madde 3).") : null,

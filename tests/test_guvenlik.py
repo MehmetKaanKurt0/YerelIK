@@ -1,5 +1,6 @@
 """Güvenlik düzeltmelerinin regresyon testleri (GENEL_RAPOR §4)."""
 import os
+import re
 import subprocess
 import sys
 from datetime import date, timedelta
@@ -206,3 +207,26 @@ def test_denetim_limiti_araliga_sikistirilir(istemci, ayse_ik, limit, beklenen):
         db.commit()
     r = istemci.get("/ik/denetim", params={"limit": limit}, headers=ayse_ik)
     assert r.status_code == 200 and len(r.json()) == beklenen
+
+
+# ---------------- #9 güvenlik başlıkları ----------------
+@pytest.mark.parametrize("yol", ["/", "/app.js", "/style.css", "/saglik", "/ben", "/yok-boyle-bir-sayfa"])
+def test_guvenlik_basliklari(istemci, yol):
+    h = istemci.get(yol).headers
+    assert "default-src 'self'" in h["content-security-policy"] and "unsafe" not in h["content-security-policy"]
+    assert h["x-frame-options"] == "DENY"
+    assert h["x-content-type-options"] == "nosniff"
+    assert h["referrer-policy"] == "no-referrer"
+
+
+def test_api_belgeleri_csp_disinda_diger_basliklar_var(istemci):
+    """/docs dış kaynak ve satır içi betik kullanır; yalnız CSP atlanır."""
+    h = istemci.get("/docs").headers
+    assert "content-security-policy" not in h and h["x-frame-options"] == "DENY"
+
+
+def test_arayuzde_csp_nin_engelleyecegi_satir_ici_stil_yok():
+    kok = Path(__file__).resolve().parent.parent / "app" / "static"
+    js, html = (kok / "app.js").read_text(encoding="utf-8"), (kok / "index.html").read_text(encoding="utf-8")
+    assert not re.search(r"\bstyle\s*:|setAttribute\(\s*[\"']style", js)
+    assert not re.search(r"<style|\sstyle=|\son[a-z]+=|<script(?![^>]*\ssrc=)", html)

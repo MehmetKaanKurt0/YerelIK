@@ -1,0 +1,82 @@
+$ python -m pytest tests/test_guvenlik.py -q -k baslik or belgeleri or satir_ici   # düzeltme ÖNCESİ (#9), 2026-12-13 22:21 (oturum belirteçleri gizlendi)
+FFFFFFFF                                                                 [100%]
+================================== FAILURES ===================================
+_________________________ test_guvenlik_basliklari[/] _________________________
+tests\test_guvenlik.py:216: in test_guvenlik_basliklari
+    assert "default-src 'self'" in h["content-security-policy"] and "unsafe" not in h["content-security-policy"]
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_models.py:302: in __getitem__
+    raise KeyError(key)
+E   KeyError: 'content-security-policy'
+----------------------------- Captured log setup ------------------------------
+WARNING  yerelik:main.py:44 UYARI (yalnız geliştirme ortamında izin verilir): YERELIK_HRIS_KEY varsayılan değerde ya da boş. Anahtar üretmek için: python -c "import secrets; print(secrets.token_urlsafe(48))"
+______________________ test_guvenlik_basliklari[/app.js] ______________________
+tests\test_guvenlik.py:216: in test_guvenlik_basliklari
+    assert "default-src 'self'" in h["content-security-policy"] and "unsafe" not in h["content-security-policy"]
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_models.py:302: in __getitem__
+    raise KeyError(key)
+E   KeyError: 'content-security-policy'
+----------------------------- Captured log setup ------------------------------
+WARNING  yerelik:main.py:44 UYARI (yalnız geliştirme ortamında izin verilir): YERELIK_HRIS_KEY varsayılan değerde ya da boş. Anahtar üretmek için: python -c "import secrets; print(secrets.token_urlsafe(48))"
+____________________ test_guvenlik_basliklari[/style.css] _____________________
+tests\test_guvenlik.py:216: in test_guvenlik_basliklari
+    assert "default-src 'self'" in h["content-security-policy"] and "unsafe" not in h["content-security-policy"]
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_models.py:302: in __getitem__
+    raise KeyError(key)
+E   KeyError: 'content-security-policy'
+----------------------------- Captured log setup ------------------------------
+WARNING  yerelik:main.py:44 UYARI (yalnız geliştirme ortamında izin verilir): YERELIK_HRIS_KEY varsayılan değerde ya da boş. Anahtar üretmek için: python -c "import secrets; print(secrets.token_urlsafe(48))"
+______________________ test_guvenlik_basliklari[/saglik] ______________________
+tests\test_guvenlik.py:216: in test_guvenlik_basliklari
+    assert "default-src 'self'" in h["content-security-policy"] and "unsafe" not in h["content-security-policy"]
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_models.py:302: in __getitem__
+    raise KeyError(key)
+E   KeyError: 'content-security-policy'
+----------------------------- Captured log setup ------------------------------
+WARNING  yerelik:main.py:44 UYARI (yalnız geliştirme ortamında izin verilir): YERELIK_HRIS_KEY varsayılan değerde ya da boş. Anahtar üretmek için: python -c "import secrets; print(secrets.token_urlsafe(48))"
+_______________________ test_guvenlik_basliklari[/ben] ________________________
+tests\test_guvenlik.py:216: in test_guvenlik_basliklari
+    assert "default-src 'self'" in h["content-security-policy"] and "unsafe" not in h["content-security-policy"]
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_models.py:302: in __getitem__
+    raise KeyError(key)
+E   KeyError: 'content-security-policy'
+----------------------------- Captured log setup ------------------------------
+WARNING  yerelik:main.py:44 UYARI (yalnız geliştirme ortamında izin verilir): YERELIK_HRIS_KEY varsayılan değerde ya da boş. Anahtar üretmek için: python -c "import secrets; print(secrets.token_urlsafe(48))"
+_______________ test_guvenlik_basliklari[/yok-boyle-bir-sayfa] ________________
+tests\test_guvenlik.py:216: in test_guvenlik_basliklari
+    assert "default-src 'self'" in h["content-security-policy"] and "unsafe" not in h["content-security-policy"]
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_models.py:302: in __getitem__
+    raise KeyError(key)
+E   KeyError: 'content-security-policy'
+----------------------------- Captured log setup ------------------------------
+WARNING  yerelik:main.py:44 UYARI (yalnız geliştirme ortamında izin verilir): YERELIK_HRIS_KEY varsayılan değerde ya da boş. Anahtar üretmek için: python -c "import secrets; print(secrets.token_urlsafe(48))"
+_____________ test_api_belgeleri_csp_disinda_diger_basliklar_var ______________
+tests\test_guvenlik.py:225: in test_api_belgeleri_csp_disinda_diger_basliklar_var
+    assert "content-security-policy" not in h and h["x-frame-options"] == "DENY"
+                                                  ^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_models.py:302: in __getitem__
+    raise KeyError(key)
+E   KeyError: 'x-frame-options'
+----------------------------- Captured log setup ------------------------------
+WARNING  yerelik:main.py:44 UYARI (yalnız geliştirme ortamında izin verilir): YERELIK_HRIS_KEY varsayılan değerde ya da boş. Anahtar üretmek için: python -c "import secrets; print(secrets.token_urlsafe(48))"
+___________ test_arayuzde_csp_nin_engelleyecegi_satir_ici_stil_yok ____________
+tests\test_guvenlik.py:231: in test_arayuzde_csp_nin_engelleyecegi_satir_ici_stil_yok
+    assert not re.search(r"\bstyle\s*:|setAttribute\(\s*[\"']style", js)
+E   assert not <re.Match object; span=(8870, 8876), match='style:'>
+E    +  where <re.Match object; span=(8870, 8876), match='style:'> = <function search at 0x000001FBBF7FF100>('\\bstyle\\s*:|setAttribute\\(\\s*[\\"\']style', '"use strict";\n/* YerelİK – tek sayfa arayüz. Sunucudan gelen tüm metinler textContent ile yazılır (XSS\'e karşı). */...const [ust, icerik] = iskelet();\n  kok.replaceChildren(ust, icerik);\n  await sekmeIcerigi(icerik);\n}\n\ngoster();\n')
+E    +    where <function search at 0x000001FBBF7FF100> = re.search
+=========================== short test summary info ===========================
+FAILED tests/test_guvenlik.py::test_guvenlik_basliklari[/] - KeyError: 'conte...
+FAILED tests/test_guvenlik.py::test_guvenlik_basliklari[/app.js] - KeyError: ...
+FAILED tests/test_guvenlik.py::test_guvenlik_basliklari[/style.css] - KeyErro...
+FAILED tests/test_guvenlik.py::test_guvenlik_basliklari[/saglik] - KeyError: ...
+FAILED tests/test_guvenlik.py::test_guvenlik_basliklari[/ben] - KeyError: 'co...
+FAILED tests/test_guvenlik.py::test_guvenlik_basliklari[/yok-boyle-bir-sayfa]
+FAILED tests/test_guvenlik.py::test_api_belgeleri_csp_disinda_diger_basliklar_var
+FAILED tests/test_guvenlik.py::test_arayuzde_csp_nin_engelleyecegi_satir_ici_stil_yok
+8 failed, 24 deselected in 4.62s

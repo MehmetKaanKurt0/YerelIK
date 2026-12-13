@@ -5,6 +5,8 @@ from datetime import date, timedelta
 os.environ["YERELIK_DB_URL"] = "sqlite:///" + tempfile.mkdtemp().replace("\\", "/") + "/ui.db"
 os.environ["YERELIK_INDEKS_YOLU"] = tempfile.mkdtemp().replace("\\", "/") + "/i.sqlite"
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
+if "--sahte" not in sys.argv:  # 'model kapalı' yolu: Ollama çalışsa bile kapalı bir porta bağlanılır
+    os.environ["YERELIK_OLLAMA_URL"] = "http://127.0.0.1:1"
 import uvicorn
 from app.main import app, hris_adaptoru_olustur
 from app.agents.employee import CalisanAsistani

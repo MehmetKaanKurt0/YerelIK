@@ -68,6 +68,20 @@ app = FastAPI(title="YerelİK – Yerel LLM Tabanlı İK Asistanı", version="0.
 app.include_router(hris_router)
 app.include_router(aday_router)
 
+_GUVENLIK_BASLIKLARI = {"X-Frame-Options": "DENY", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer"}
+_CSP = "default-src 'self'"
+_CSP_DISI = {"/docs", "/redoc", "/docs/oauth2-redirect"}  # API belgeleri dış kaynak ve satır içi betik kullanır
+
+
+@app.middleware("http")
+async def guvenlik_basliklari(request: Request, call_next):
+    yanit = await call_next(request)
+    for ad, deger in _GUVENLIK_BASLIKLARI.items():
+        yanit.headers[ad] = deger
+    if request.url.path not in _CSP_DISI:
+        yanit.headers["Content-Security-Policy"] = _CSP
+    return yanit
+
 
 class GirisGirdi(BaseModel):
     eposta: str

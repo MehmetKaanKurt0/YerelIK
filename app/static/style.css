@@ -126,3 +126,11 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0 0; font-size
 .puan-buyuk small { display: block; font-size: 11px; color: var(--soluk); font-weight: 400; }
 blockquote.kanit { margin: 10px 0 6px; padding: 8px 12px; border-left: 3px solid #b9d6ea; background: #f6f8fb; font-style: italic; overflow-wrap: anywhere; }
 select { border: 1px solid #9aa5b4; border-radius: 8px; padding: 6px 8px; background: #fff; margin-left: 8px; }
+
+/* Satır içi stil yerine kullanılan sınıflar (CSP) */
+.ust-bosluk { margin-top: 12px; }
+.kart h2.ust-bosluk { margin-top: 10px; }
+.giris.genis { max-width: 680px; }
+.alan.onay-satiri { grid-template-columns: auto 1fr; align-items: start; gap: 8px; }
+.sohbet.aday-sohbet { max-width: 820px; margin: 0 auto; height: calc(100vh - 180px); }
+.ilerleme-alani { padding: 12px 16px; border-bottom: 1px solid var(--cizgi); }
