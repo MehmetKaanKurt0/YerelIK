@@ -9,7 +9,16 @@ RAM: 15.8 GB
 Disk C: bos=143.1 GB, kullanilan=787.3 GB
 OS: Microsoft Windows 11 Home Single Language
 
-## Ollama
-ollama --version : ollama komutu bulunamadi (kurulu degil)
-ollama list      : calistirilamadi (kurulu degil)
-http://localhost:11434/api/version : yanit yok (servis calismiyor)
+## Ollama (2026-12-13 22:57; ilk kayıt sırasında kurulu değildi)
+ollama version is 0.40.22
+
+ollama list:
+NAME             ID              SIZE      MODIFIED       
+qwen3:8b         500a1f067a9f    5.2 GB    18 seconds ago    
+llama3.2:3b      a80c4f17acd5    2.0 GB    15 minutes ago    
+bge-m3:latest    790764642607    1.2 GB    21 minutes ago    
+qwen3:4b         359d7dd4bcda    2.5 GB    24 minutes ago    
+
+## Ölçüm koşulları
+Güç kaynağı: priz (Win32_Battery BatteryStatus=2, %100). Güç planı: Yüksek performans; prizde uyku: kapalı.
+Ölçüm öncesi GPU'da hesaplama süreci yok (nvidia-smi --query-compute-apps boş).
