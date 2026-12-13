@@ -1,6 +1,9 @@
 """YerelİK – FastAPI uygulaması (API geçidi)."""
+import logging
+import re
 import uuid
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 import httpx
 from fastapi import Depends, FastAPI, HTTPException, Request
@@ -16,6 +19,9 @@ from .db import Calisan, DenetimKaydi, IkYonlendirme, SessionLocal, get_db, init
 from .hris.adapter import HRISHatasi, RestHRISAdapter
 from .hris.mock_api import router as hris_router
 from .llm import OllamaLLM
+from .rag import OllamaGomme, PolitikaIndeksi, doc_gecerli
+
+log = logging.getLogger("yerelik")
 
 
 def hris_adaptoru_olustur(app: FastAPI) -> RestHRISAdapter:
@@ -31,7 +37,13 @@ async def lifespan(app: FastAPI):
         seed.yukle(db)
     if not hasattr(app.state, "asistan"):
         app.state.hris = hris_adaptoru_olustur(app)
-        app.state.asistan = CalisanAsistani(OllamaLLM(), app.state.hris)
+        indeks = PolitikaIndeksi(OllamaGomme())
+        try:
+            await indeks.indeksle()
+        except Exception as e:  # indeks hazırlanamasa da uygulama açılmalı
+            log.warning("Politika indeksi hazırlanamadı: %s", e)
+        app.state.indeks = indeks
+        app.state.asistan = CalisanAsistani(OllamaLLM(), app.state.hris, indeks)
     yield
 
 
@@ -148,3 +160,41 @@ def ik_denetim(limit: int = 100, k: Calisan = Depends(rol_gerekli("ik")), db: Se
     rows = db.scalars(select(DenetimKaydi).order_by(DenetimKaydi.id.desc()).limit(min(limit, 500))).all()
     return [{"id": r.id, "zaman": r.zaman.isoformat(), "kullanici_id": r.kullanici_id, "eylem": r.eylem,
              "detay": r.detay} for r in rows]
+
+
+# ---- Politika dokümanları (C2) ----
+_DOSYA_ADI = re.compile(r"^[\w\-. ]{1,80}\.md$")
+
+
+class DokumanGirdi(BaseModel):
+    dosya_adi: str
+    icerik: str
+
+
+@app.post("/ik/dokumanlar")
+async def ik_dokuman_yukle(g: DokumanGirdi, request: Request, k: Calisan = Depends(rol_gerekli("ik")),
+                           db: Session = Depends(get_db)):
+    """İK, politika dokümanını (markdown) yükler; doküman kaydedilir ve arama indeksi yenilenir."""
+    indeks = getattr(request.app.state, "indeks", None)
+    if indeks is None:
+        raise HTTPException(503, "Politika indeksi hazır değil")
+    if not _DOSYA_ADI.match(g.dosya_adi) or ".." in g.dosya_adi:
+        raise HTTPException(422, "Geçersiz dosya adı (yalnızca .md uzantılı, klasör içermeyen bir ad)")
+    if len(g.icerik.encode("utf-8")) > 200_000:
+        raise HTTPException(422, "Doküman çok büyük (en fazla 200 KB)")
+    if not doc_gecerli(g.icerik):
+        raise HTTPException(422, "Doküman 'Doküman kodu:' satırı ve '## Madde N – Başlık' bölümleri içermeli")
+    yol = Path(indeks.klasor) / g.dosya_adi
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    eski = yol.read_bytes() if yol.exists() else None
+    yol.write_text(g.icerik, encoding="utf-8")
+    try:
+        ozet = await indeks.indeksle()
+    except Exception as e:  # indeksleme başarısızsa dosya eski haline döner
+        if eski is None:
+            yol.unlink(missing_ok=True)
+        else:
+            yol.write_bytes(eski)
+        raise HTTPException(503, f"İndeks yenilenemedi: {type(e).__name__}")
+    audit.kaydet(db, "dokuman_yuklendi", k.id, dosya=g.dosya_adi, boyut=len(g.icerik), indeks=ozet)
+    return {"dosya": g.dosya_adi, "indeks": ozet}

@@ -34,6 +34,14 @@ class Settings:
     hris_base_url: str = field(default_factory=lambda: _env("YERELIK_HRIS_URL", "inprocess"))
     hris_api_key: str = field(default_factory=lambda: _env("YERELIK_HRIS_KEY", "mock-hris-anahtari"))
 
+    # RAG (politika arama)
+    politika_dizini: str = field(default_factory=lambda: _env("YERELIK_POLITIKA_DIZINI", "data/politikalar"))
+    indeks_yolu: str = field(default_factory=lambda: _env("YERELIK_INDEKS_YOLU", "data/indeks.sqlite"))
+    rag_esik: float = field(default_factory=lambda: float(_env("YERELIK_RAG_ESIK", "0.40")))
+    # Gömme yokken (yalnız anahtar kelime) skor ölçeği farklıdır; ölçüm: olcumler/rag_ozet.md
+    rag_esik_anahtar: float = field(default_factory=lambda: float(_env("YERELIK_RAG_ESIK_ANAHTAR", "0.25")))
+    rag_k: int = field(default_factory=lambda: int(_env("YERELIK_RAG_K", "4")))
+
     # Ajan
     max_tool_steps: int = int(_env("YERELIK_MAX_TOOL_STEPS", "4"))
     company_name: str = field(default_factory=lambda: _env("YERELIK_SIRKET", "Örnek Teknoloji A.Ş."))
