@@ -1,0 +1,3 @@
+qwen3:4b: tamamlandı
+llama3.2:3b: tamamlandı
+Özet: olcumler/model_ozet.md

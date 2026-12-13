@@ -1,1 +1,11 @@
-ENGEL – ölçülemedi: Ollama kurulu değil (komut bulunamadı, 11434 yanıt vermiyor); qwen3:4b + bge-m3 birlikte yüklüyken `ollama ps` alınamadı.
+# 2026-12-13 22:58 – uygulama istemcileriyle qwen3:4b (sohbet) + bge-m3 (gömme, num_gpu=0) yüklüyken
+$ ollama ps
+NAME             ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              
+bge-m3:latest    790764642607    1.2 GB    100% CPU           4096       llamacpp    4 minutes from now    
+qwen3:4b         359d7dd4bcda    3.5 GB    34%/66% CPU/GPU    4096       llamacpp    4 minutes from now
+
+$ nvidia-smi --query-gpu=memory.used,memory.total --format=csv
+memory.used [MiB], memory.total [MiB]
+2317 MiB, 4096 MiB
+
+gömme istemcisi notu: num_gpu=0 kabul edildi
