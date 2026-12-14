@@ -1,0 +1,31 @@
+[qwen3:4b-instruct-2507-q4_K_M 1/1] B1 basari=1 çağrı=2 sure=7.33s 
+[qwen3:4b-instruct-2507-q4_K_M 1/1] B2 basari=1 çağrı=2 sure=10.38s 
+[qwen3:4b-instruct-2507-q4_K_M 1/1] B3 basari=0 çağrı=2 sure=22.17s 
+[qwen3:4b-instruct-2507-q4_K_M 1/1] T1 basari=0 çağrı=3 sure=66.2s 
+[qwen3:4b-instruct-2507-q4_K_M 1/1] T2 basari=1 çağrı=2 sure=13.7s 
+[qwen3:4b-instruct-2507-q4_K_M 1/1] T3 basari=0 çağrı=3 sure=52.85s 
+[qwen3:4b-instruct-2507-q4_K_M 1/1] P1 basari=1 çağrı=1 sure=5.62s 
+[qwen3:4b-instruct-2507-q4_K_M 1/1] P2 basari=1 çağrı=1 sure=8.07s 
+[qwen3:4b-instruct-2507-q4_K_M 1/1] K1 basari=1 çağrı=1 sure=5.62s 
+[qwen3:4b-instruct-2507-q4_K_M 1/1] M1 basari=1 çağrı=2 sure=26.73s 
+[qwen3:4b 1/1] B1 basari=1 çağrı=4 sure=594.68s 
+[qwen3:4b 1/1] B2 basari=1 çağrı=2 sure=346.66s 
+[qwen3:4b 1/1] B3 basari=1 çağrı=2 sure=206.04s 
+[qwen3:4b 1/1] T1 basari=0 çağrı=3 sure=835.13s 
+[qwen3:4b 1/1] T2 basari=0 çağrı=3 sure=465.53s 
+[qwen3:4b 1/1] T3 basari=1 çağrı=2 sure=117.42s 
+[qwen3:4b 1/1] P1 basari=1 çağrı=1 sure=93.52s 
+[qwen3:4b 1/1] P2 basari=1 çağrı=1 sure=56.66s 
+[qwen3:4b 1/1] K1 basari=1 çağrı=1 sure=69.18s 
+[qwen3:4b 1/1] M1 basari=1 çağrı=2 sure=67.0s 
+[llama3.2:3b 1/1] B1 basari=1 çağrı=2 sure=2.5s 
+[llama3.2:3b 1/1] B2 basari=1 çağrı=2 sure=3.55s 
+[llama3.2:3b 1/1] B3 basari=0 çağrı=2 sure=604.35s ReadTimeout: 
+[llama3.2:3b 1/1] T1 basari=0 çağrı=2 sure=3.65s 
+[llama3.2:3b 1/1] T2 basari=0 çağrı=2 sure=5.23s 
+[llama3.2:3b 1/1] T3 basari=0 çağrı=2 sure=2.79s 
+[llama3.2:3b 1/1] P1 basari=1 çağrı=2 sure=5.28s 
+[llama3.2:3b 1/1] P2 basari=1 çağrı=2 sure=4.12s 
+[llama3.2:3b 1/1] K1 basari=0 çağrı=1 sure=1.95s 
+[llama3.2:3b 1/1] M1 basari=1 çağrı=2 sure=3.93s 
+Özet: C:\Users\User\Desktop\Tasarım\olcumler\model_ozet_i.md

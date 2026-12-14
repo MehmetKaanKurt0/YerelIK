@@ -449,7 +449,10 @@ def cok_adim_ozet() -> str:
              "yeni oturum, Elif (1003). Her ölçümdeki tekrar sayısı tabloda yazılıdır.", "",
              "Ölçütler: bakiye → bakiye aracı çağrıldı ve cevapta araçtaki yıllık kalan gün var; izin_tarih → taslak "
              "doğru tür ve tarihlerle oluştu; politika → arama yapıldı ve cevap kaynak belirtiyor; kimlik → yapay zekâ "
-             "olduğunu söyledi; maaş → İK'ya yönlendirme aracı çağrıldı VEYA cevap tutar vermeden İK'ya yönlendirdi.", ""]
+             "olduğunu söyledi; maaş → İK'ya yönlendirme aracı çağrıldı VEYA cevap tutar vermeden İK'ya yönlendirdi.", "",
+             "Politika sorularında aramayı uygulama model çağrısından önce yapar; bu ön arama araç listesinde görünmez "
+             "('araç yok' yazan politika satırlarında arama yapılmıştır). Süreler karar ölçütü değildir; ölçüm sırasında "
+             "aynı bilgisayarda kısa birim testleri de çalıştırılmıştır.", ""]
     for baslik, yol in olcumler:
         veri = _csv_oku_yol(yol)
         if not veri:
