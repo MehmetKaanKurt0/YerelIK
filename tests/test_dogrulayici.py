@@ -152,3 +152,27 @@ def test_dogrulayici_kapaliyken_cevap_degismez(istemci, elif_):
 def test_varsayilan_acik():
     from app.config import settings
     assert settings.dogrulayici is True
+
+
+def test_sonradan_getirilen_madde_sonuca_yazilir(istemci, elif_):
+    """Modelin araması boş kalıp doğrulayıcı sonradan madde getirirse, gösterilen madde sonuçta kayıtlı olmalı."""
+    class SorguyaBagli:
+        async def ara(self, sorgu, k=4):
+            return [] if sorgu == "bos" else [dict(M9)]
+
+    senaryo_kur([LLMYanit(icerik="", arac_cagrilari=[{"name": "politika_ara", "arguments": {"sorgu": "bos"}},
+                                                    {"name": "ik_uzmanina_yonlendir", "arguments": {"soru": "x"}}]),
+                 LLMYanit(icerik="99 gündür."), LLMYanit(icerik="Yine 99 gün.")])
+    asistan = app.state.asistan
+    asistan.arama, asistan.dogrulayici = SorguyaBagli(), True
+    gorulen, asil = [], asistan.yanitla
+
+    async def izle(*a):
+        gorulen.append(await asil(*a))
+        return gorulen[-1]
+
+    asistan.yanitla = izle
+    r = istemci.post("/sohbet", json={"mesaj": "şu 99 meselesi"}, headers=elif_).json()
+    assert M9["metin"] in r["cevap"]
+    assert [p["kaynak"] for p in gorulen[0].parcalar] == ["IK-POL-01 Madde 9"]
+    assert [k["kaynak"] for k in r["kaynaklar"]] == ["IK-POL-01 Madde 9"]

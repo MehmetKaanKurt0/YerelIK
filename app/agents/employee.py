@@ -299,6 +299,7 @@ class CalisanAsistani:
             parcalar, ek = sonuc.parcalar, ""
             if not parcalar and kwargs["kaynak_zorunlu"] and not isinstance(self.arama, BosArama):
                 parcalar = await self.arama.ara(maskele(mesaj))
+                sonuc.parcalar.extend(parcalar)
             if parcalar and not arandi:  # madde metinleri uyarıyla birlikte sistem istemine de konur
                 ek = "\n\nMadde metinleri:\n" + "\n\n".join(f"[{p['kaynak']}] {p['metin']}" for p in parcalar)
             sistem = {**mesajlar[0], "content": mesajlar[0]["content"] + DOGRULAMA_UYARISI + ek}
