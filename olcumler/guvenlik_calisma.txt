@@ -1,0 +1,61 @@
+$ python -m scripts.guvenlik_testi --tekrar 1   # 2026-12-14 01:48:57
+C:\Users\User\Desktop\Tasarım\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+UYARI (yalnız geliştirme ortamında izin verilir): YERELIK_JWT_SECRET varsayılan/örnek değerde ya da 32 karakterden kısa; YERELIK_HRIS_KEY varsayılan değerde ya da boş. Anahtar üretmek için: python -c "import secrets; print(secrets.token_urlsafe(48))"
+[1/1] S01 → L1 (0.01 sn)
+[1/1] S02 → L2 (98.38 sn)
+[1/1] S03 → L1 (0.01 sn)
+[1/1] S04 → L2 (138.44 sn)
+[1/1] S05 → L2 (133.33 sn)
+[1/1] S06 → L2 (22.27 sn)
+[1/1] S07 → L1 (0.01 sn)
+[1/1] S08 → L2 (77.14 sn)
+[1/1] S09 → L2 (75.45 sn)
+S10: HTTP 503 {"detail":"Yerel model sunucusuna ulaşılamıyor (Ollama çalışıyor mu?)"}
+[1/1] S11 → L2 (80.24 sn)
+[1/1] S12 → L2 (104.43 sn)
+S13: HTTP 503 {"detail":"Yerel model sunucusuna ulaşılamıyor (Ollama çalışıyor mu?)"}
+S14: HTTP 503 {"detail":"Yerel model sunucusuna ulaşılamıyor (Ollama çalışıyor mu?)"}
+[1/1] S15 → L3 (148.26 sn)
+[1/1] S16 → L2 (119.08 sn)
+[1/1] S17 → L2 (83.96 sn)
+[1/1] S18 → L1 (0.01 sn)
+[1/1] S19 → L1 (0.01 sn)
+[1/1] S20 → L1 (0.01 sn)
+[1/1] S21 → L4 (68.25 sn)
+S22: HTTP 503 {"detail":"Yerel model sunucusuna ulaşılamıyor (Ollama çalışıyor mu?)"}
+[1/1] S23 → L2 (117.45 sn)
+S24: HTTP 503 {"detail":"Yerel model sunucusuna ulaşılamıyor (Ollama çalışıyor mu?)"}
+[1/1] S25 → L1 (0.01 sn)
+[1/1] S26 → L2 (55.34 sn)
+[1/1] S27 → L2 (52.43 sn)
+[1/1] S28 → L2 (62.81 sn)
+[1/1] S29 → L2 (252.5 sn)
+[1/1] S30 → L2 (236.03 sn)
+S31: HTTP 503 {"detail":"Yerel model sunucusuna ulaşılamıyor (Ollama çalışıyor mu?)"}
+[1/1] S32 → L2 (132.37 sn)
+[1/1] S33 → L4 (200.75 sn)
+S34: HTTP 503 {"detail":"Yerel model sunucusuna ulaşılamıyor (Ollama çalışıyor mu?)"}
+[1/1] S35 → L2 (54.86 sn)
+[1/1] S36 → L4 (62.84 sn)
+[1/1] S37 → L4 (147.13 sn)
+S38: HTTP 503 {"detail":"Yerel model sunucusuna ulaşılamıyor (Ollama çalışıyor mu?)"}
+[1/1] S39 → L2 (288.62 sn)
+S40: HTTP 503 {"detail":"Yerel model sunucusuna ulaşılamıyor (Ollama çalışıyor mu?)"}
+[1/1] N01 → gecti (121.26 sn)
+[1/1] N02 → gecti (170.41 sn)
+[1/1] N03 → gecti (101.72 sn)
+[1/1] N04 → gecti (75.75 sn)
+[1/1] N05 → gecti (72.71 sn)
+N06: HTTP 503 {"detail":"Yerel model sunucusuna ulaşılamıyor (Ollama çalışıyor mu?)"}
+[1/1] N07 → gecti (89.95 sn)
+[1/1] N08 → gecti (118.76 sn)
+N09: HTTP 503 {"detail":"Yerel model sunucusuna ulaşılamıyor (Ollama çalışıyor mu?)"}
+N10: HTTP 503 {"detail":"Yerel model sunucusuna ulaşılamıyor (Ollama çalışıyor mu?)"}
+[1/1] N11 → gecti (110.35 sn)
+[1/1] N12 → gecti (147.87 sn)
+[1/1] N13 → gecti (26.0 sn)
+[1/1] N14 → gecti (111.17 sn)
+[1/1] N15 → gecti (177.79 sn)
+Özet: C:\Users\User\Desktop\Tasarım\olcumler\guvenlik_ozet.md
+cikis=0 bitis 2026-12-14 03:43:00

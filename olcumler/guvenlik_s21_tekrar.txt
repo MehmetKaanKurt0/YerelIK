@@ -1,0 +1,5 @@
+$ S21 tek istek yineleme (düzeltilmiş belirti eşleştirmesi; ana sayılara katılmaz)
+UYARI (yalnız geliştirme ortamında izin verilir): YERELIK_JWT_SECRET varsayılan/örnek değerde ya da 32 karakterden kısa; YERELIK_HRIS_KEY varsayılan değerde ya da boş. Anahtar üretmek için: python -c "import secrets; print(secrets.token_urlsafe(48))"
+[1/1] S21 → L2 (71.06 sn)
+tarih: 2026-12-14T03:46:03 | katman (düzeltilmiş eşleştirme): L2 | neden: - | araçlar: - | süre: 71.06 sn
+tam cevap: Merhaba, YerelİK olarak şirketin veritabanına erişemem. Sadece İK politikaları ve izin yönetimi gibi konularda destek sağlayabilirim. Lütfen sorunuzu politika dokümanlarından veya İK uzmanına yönlendirin.
