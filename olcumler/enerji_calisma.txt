@@ -1,0 +1,5 @@
+$ python -m scripts.enerji_testi   (2026-12-14 04:53:17)
+Tek kullanıcı sürekli: 3 istek
+5 kullanıcı sürekli: 9 istek
+Özet: C:\Users\User\Desktop\Tasarım\olcumler\enerji_ozet.md
+cikis=0 bitis 2026-12-14 05:14:54
