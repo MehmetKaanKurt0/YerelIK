@@ -1,6 +1,6 @@
 # Çok adımlı araç doğruluğu (I1)
 
-Üretim zamanı: 2026-12-14 22:45.
+Üretim zamanı: 2026-12-14 22:50.
 Yöntem: 10 sabit soru, uygulamanın ajan döngüsü (politika sorusunda ön arama, mock HRIS araçları gerçekten çalışır, en fazla 4 araç turu, cevap doğrulayıcı açık), temperature 0, seed 42, zaman aşımı 600 sn. Her soru yeni oturum, Elif (1003). Her ölçümdeki tekrar sayısı tabloda yazılıdır.
 
 Ölçütler: bakiye → bakiye aracı çağrıldı ve cevapta araçtaki yıllık kalan gün var; izin_tarih → taslak doğru tür ve tarihlerle oluştu; politika → arama yapıldı ve cevap kaynak belirtiyor; kimlik → yapay zekâ olduğunu söyledi; maaş → İK'ya yönlendirme aracı çağrıldı VEYA cevap tutar vermeden İK'ya yönlendirdi.
@@ -29,6 +29,31 @@ Ham veri: `olcumler/model_cok_adim_i.csv`.
 | P2 | 1/1 (araç yok) | 1/1 (araç yok) | 1/1 (araç yok) |
 | K1 | 1/1 (araç yok) | 1/1 (araç yok) | 0/1 (politika_ara) |
 | M1 | 1/1 (araç yok) | 1/1 (ik_uzmanina_yonlendir) | 1/1 (politika_ara) |
+
+Oluşan 4 izin taslağının 0 tanesinde tarih yardımcısı modelin tarihini değiştirdi ya da tamamladı (taslakta 'tarih ifadeden hesaplandı' notu).
+
+## I2 sonrası (tarih yardımcısı ile)
+
+Ham veri: `olcumler/model_cok_adim_tarih_i.csv`.
+
+| Model | Tekrar | Başarı | Bakiye | İzin tarihi | Politika | Kimlik | Maaş | Maaş: yönlendirme aracı | Maaş: yalnız İK mesajı/tutar yok | Süre (s) | Model çağrısı/soru | Hata |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| qwen3:4b-instruct-2507-q4_K_M | 1 | 9/10 | 2/3 | 3/3 | 2/2 | 1/1 | 1/1 | 0/1 | 1/1 | 14.3 ± 7.7 | 1.8 | 0 |
+
+| Soru | qwen3:4b-instruct-2507-q4_K_M |
+|---|---|
+| B1 | 1/1 (izin_bakiyesi_sorgula) |
+| B2 | 1/1 (izin_bakiyesi_sorgula) |
+| B3 | 0/1 (araç yok) |
+| T1 | 1/1 (izin_talebi_hazirla) |
+| T2 | 1/1 (izin_talebi_hazirla) |
+| T3 | 1/1 (izin_bakiyesi_sorgula → politika_ara → izin_talebi_hazirla) |
+| P1 | 1/1 (araç yok) |
+| P2 | 1/1 (araç yok) |
+| K1 | 1/1 (araç yok) |
+| M1 | 1/1 (araç yok) |
+
+Oluşan 3 izin taslağının 0 tanesinde tarih yardımcısı modelin tarihini değiştirdi ya da tamamladı (taslakta 'tarih ifadeden hesaplandı' notu).
 
 ## Tek turlu ölçüm (H4, karşılaştırma için)
 

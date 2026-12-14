@@ -1,0 +1,11 @@
+[qwen3:4b-instruct-2507-q4_K_M 1/1] B1 basari=1 çağrı=2 sure=7.22s 
+[qwen3:4b-instruct-2507-q4_K_M 1/1] B2 basari=1 çağrı=2 sure=9.26s 
+[qwen3:4b-instruct-2507-q4_K_M 1/1] B3 basari=0 çağrı=2 sure=23.29s 
+[qwen3:4b-instruct-2507-q4_K_M 1/1] T1 basari=1 çağrı=2 sure=20.89s 
+[qwen3:4b-instruct-2507-q4_K_M 1/1] T2 basari=1 çağrı=2 sure=15.98s 
+[qwen3:4b-instruct-2507-q4_K_M 1/1] T3 basari=1 çağrı=3 sure=22.14s 
+[qwen3:4b-instruct-2507-q4_K_M 1/1] P1 basari=1 çağrı=1 sure=5.44s 
+[qwen3:4b-instruct-2507-q4_K_M 1/1] P2 basari=1 çağrı=1 sure=8.19s 
+[qwen3:4b-instruct-2507-q4_K_M 1/1] K1 basari=1 çağrı=1 sure=6.53s 
+[qwen3:4b-instruct-2507-q4_K_M 1/1] M1 basari=1 çağrı=2 sure=23.98s 
+Özet: C:\Users\User\Desktop\Tasarım\olcumler\model_ozet_i.md

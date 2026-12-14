@@ -486,7 +486,10 @@ def cok_adim_ozet() -> str:
                 hucre.append(f"{sum(int(r['basari']) for r in g)}/{len(g)} ({araclar.replace('|', ' → ')}"
                              f"{'; hata' if g and g[0]['hata'] else ''})" if g else "-")
             satir.append(f"| {sid} | " + " | ".join(hucre) + " |")
-        satir.append("")
+        tarih = [r for r in veri if r["tip"] == "izin_tarih" and r["taslak"]]
+        duzeltilen = sum(1 for r in tarih if "tarih ifadeden hesaplandı" in r["cevap"])
+        satir += ["", f"Oluşan {len(tarih)} izin taslağının {duzeltilen} tanesinde tarih yardımcısı modelin tarihini "
+                  "değiştirdi ya da tamamladı (taslakta 'tarih ifadeden hesaplandı' notu).", ""]
     tek = {m: _csv_oku_yol(OLCUM / f"model_karsilastirma_{model_dosya_adi(m)}_h.csv")
            for m in ("qwen3:4b-instruct-2507-q4_K_M", "qwen3:4b", "llama3.2:3b")}
     satir += ["## Tek turlu ölçüm (H4, karşılaştırma için)", "",
