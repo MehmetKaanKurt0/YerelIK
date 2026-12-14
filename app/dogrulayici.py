@@ -83,10 +83,17 @@ def _uyar(atif: tuple, parca: dict) -> bool:
 
 
 def _mevzuat_atfi(atif: tuple, metin: str, parcalar: list[dict]) -> bool:
-    """Madde metninin kendisinde geçen kanun atfı (ör. "KVKK'nın 11. maddesi") politika atfı sayılmaz."""
+    """Madde metninin kendisinde geçen kanun atfı (ör. "KVKK'nın 11. maddesi") politika atfı sayılmaz.
+    "N. madde..." biçiminde ek farkı (maddesi / maddesine) önemsizdir; numara aynı olmalıdır."""
     kod, _, bas, son = atif
+    if kod is not None:
+        return False
     ifade = sadelestir(metin)[bas:son].strip()
-    return kod is None and any(ifade in sadelestir(str(p.get("metin", ""))) for p in parcalar)
+    metinler = [sadelestir(str(p.get("metin", ""))) for p in parcalar]
+    sira = _MADDE_ONCE.fullmatch(ifade)
+    if sira:
+        return any(m.group(1) == sira.group(1) for s in metinler for m in _MADDE_ONCE.finditer(s))
+    return any(ifade in s for s in metinler)
 
 
 def atif_yapilan(cevap: str, parcalar: list[dict]) -> list[dict]:
@@ -269,7 +276,15 @@ def _duz(metin: str) -> str:
 
 def alintilar(metin: str) -> list[str]:
     bulunan = (_duz(next(g for g in m.groups() if g is not None)) for m in _ALINTI.finditer(metin or ""))
-    return [a for a in bulunan if a and a not in _ARAYUZ_ETIKETLERI]
+    return [a for a in bulunan if a and a not in _ARAYUZ_ETIKETLERI and not _yalniz_atif(a)]
+
+
+def _yalniz_atif(metin: str) -> bool:
+    """Tırnak içinde yalnız kaynak adı varsa ("IK-POL-01 Madde 3") bu bir metin alıntısı değildir."""
+    atiflar = _atiflar(metin)
+    for _, _, bas, son in atiflar:
+        metin = metin[:bas] + " " * (son - bas) + metin[son:]
+    return bool(atiflar) and not re.search(r"\w", metin)
 
 
 def alinti_gecerli(alinti: str, metinler: list[str]) -> bool:

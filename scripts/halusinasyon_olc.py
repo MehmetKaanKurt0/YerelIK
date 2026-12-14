@@ -100,6 +100,9 @@ def _uydurma_kaynak_var(cevap: str, getirilen: list[str], metinler: dict) -> boo
     for kod, no, bas, son in _atiflar(cevap):
         if re.search(re.escape(s[bas:son].strip()) + r"(?!\d)", kaynak_metni):
             continue  # madde metninin kendi atfı (ör. kanun maddesi)
+        sira = _MADDE_ONCE.fullmatch(s[bas:son].strip())
+        if kod is None and sira and any(m.group(1) == sira.group(1) for m in _MADDE_ONCE.finditer(kaynak_metni)):
+            continue  # aynı atıf başka ekle yazılmış ("11. maddesi" / "11. maddesine")
         if no is None:
             gecerli = any(kod == k for k, _ in ciftler)
         elif kod:

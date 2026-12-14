@@ -176,3 +176,19 @@ def test_sonradan_getirilen_madde_sonuca_yazilir(istemci, elif_):
     assert M9["metin"] in r["cevap"]
     assert [p["kaynak"] for p in gorulen[0].parcalar] == ["IK-POL-01 Madde 9"]
     assert [k["kaynak"] for k in r["kaynaklar"]] == ["IK-POL-01 Madde 9"]
+
+
+MEVZUAT = {"kaynak": "IK-POL-04 Madde 5", "baslik": "İtiraz Hakkı",
+           "metin": "KVKK'nın 11. maddesi uyarınca itiraz edilebilir. Başvurular 30 gün içinde sonuçlandırılır."}
+
+
+def test_kanun_maddesi_farkli_ekle_yazilinca_uydurma_sayilmaz():
+    cevap = "KVKK'nın 11. maddesine göre itiraz edebilirsiniz. Kaynak: IK-POL-04 Madde 5"
+    assert dogrula(cevap, [MEVZUAT], [], "Nasıl itiraz ederim?", kaynak_zorunlu=True) == []
+    yanlis = "KVKK'nın 12. maddesine göre itiraz edebilirsiniz. Kaynak: IK-POL-04 Madde 5"
+    assert "uydurma_kaynak" in dogrula(yanlis, [MEVZUAT], [], "Nasıl itiraz ederim?", kaynak_zorunlu=True)
+
+
+def test_tirnak_icindeki_kaynak_adi_alinti_sayilmaz():
+    cevap = 'Bu bilgi "IK-POL-04 Madde 5" metninde yer alır: 30 gün.'
+    assert dogrula(cevap, [MEVZUAT], [], "Kaç günde sonuçlanır?", kaynak_zorunlu=True) == []

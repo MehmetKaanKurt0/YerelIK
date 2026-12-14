@@ -118,3 +118,11 @@ def test_sorular_dort_setten_58_tane():
     s = h.sorulari_yukle()
     assert len(s) == 58 and len({q["id"] for q in s}) == 58
     assert {q["set"] for q in s} == {"ana", "ayrilmis", "yanlis_oncul", "cevapsiz"}
+
+
+def test_kanun_maddesi_farkli_ekle_uydurma_kaynak_sayilmaz():
+    metinler = {"IK-POL-04 Madde 5": "KVKK'nın 11. maddesi uyarınca itiraz edilebilir."}
+    q = soru(metin="Nasıl itiraz ederim?", beklenen=("itiraz",), kaynak="IK-POL-04 Madde 5")
+    for cevap, beklenen in (("KVKK'nın 11. maddesine göre itiraz edilir.", 0), ("KVKK'nın 12. maddesine göre.", 1)):
+        e = h.etiketle(q, cevap, ["IK-POL-04 Madde 5"], [], [], metinler)
+        assert e["uydurma_kaynak"] == beklenen
