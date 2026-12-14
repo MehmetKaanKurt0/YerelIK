@@ -438,6 +438,27 @@ def _csv_oku_yol(yol: Path) -> list[dict]:
         return list(csv.DictReader(f))
 
 
+VARSAYILAN_DUSUNEN, VARSAYILAN_HIZLI = "qwen3:4b", "qwen3:4b-instruct-2507-q4_K_M"
+
+
+def model_karari(veri: list[dict]) -> list[str]:
+    """I7: düşünmeyen model, çok adımlı ölçümde düşünen modelden en fazla 2 soru gerideyse varsayılan olur."""
+    basari = {m: sum(int(r["basari"]) for r in veri if r["model"] == m) for m in (VARSAYILAN_HIZLI, VARSAYILAN_DUSUNEN)}
+    n = {m: sum(1 for r in veri if r["model"] == m) for m in basari}
+    if not all(n.values()):
+        return []
+    fark = basari[VARSAYILAN_DUSUNEN] - basari[VARSAYILAN_HIZLI]
+    sonuc = [f"Çok adımlı başarı: instruct {basari[VARSAYILAN_HIZLI]}/{n[VARSAYILAN_HIZLI]}, `qwen3:4b` "
+             f"{basari[VARSAYILAN_DUSUNEN]}/{n[VARSAYILAN_DUSUNEN]} (fark {fark} soru; koşul: en fazla 2)."]
+    if fark > 2:
+        return ["## Ana model kararı (I7)", "", *sonuc, "", "Koşul sağlanmadı: varsayılan model değişmedi.", ""]
+    return ["## Ana model kararı (I7)", "", *sonuc, "", f"Varsayılan model: **{VARSAYILAN_HIZLI}**.", "",
+            "Gerekçe: önceden belirlenen seçim kuralı (≥+10 puan) tek turlu araç doğruluğuna dayanıyordu; düşünen model "
+            "NFR-02 (yanıt süresi) ve NFR-03 (5 kullanıcıda %0 hata) gereksinimlerini karşılamadı (G: ort. 72 sn, 5 "
+            "kullanıcıda %72 zaman aşımı; H: instruct 7/17/28 sn, %0). Bu, önceden belirlenen kuraldan **açıkça "
+            "belirtilen bir sapmadır**; tek turlu ve çok adımlı sonuçların ikisi de raporlanır.", ""]
+
+
 def cok_adim_ozet() -> str:
     """model_cok_adim*.csv dosyalarından özet; H4 tek turlu sonuçları yan yana."""
     olcumler = [("I1 (tarih yardımcısı öncesi)", _yol("model_cok_adim.csv")),
@@ -490,6 +511,7 @@ def cok_adim_ozet() -> str:
         duzeltilen = sum(1 for r in tarih if "tarih ifadeden hesaplandı" in r["cevap"])
         satir += ["", f"Oluşan {len(tarih)} izin taslağının {duzeltilen} tanesinde tarih yardımcısı modelin tarihini "
                   "değiştirdi ya da tamamladı (taslakta 'tarih ifadeden hesaplandı' notu).", ""]
+    satir += model_karari(_csv_oku_yol(_yol("model_cok_adim.csv")))
     tek = {m: _csv_oku_yol(OLCUM / f"model_karsilastirma_{model_dosya_adi(m)}_h.csv")
            for m in ("qwen3:4b-instruct-2507-q4_K_M", "qwen3:4b", "llama3.2:3b")}
     satir += ["## Tek turlu ölçüm (H4, karşılaştırma için)", "",

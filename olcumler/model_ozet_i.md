@@ -1,6 +1,6 @@
 # Çok adımlı araç doğruluğu (I1)
 
-Üretim zamanı: 2026-12-14 22:50.
+Üretim zamanı: 2026-12-14 23:02.
 Yöntem: 10 sabit soru, uygulamanın ajan döngüsü (politika sorusunda ön arama, mock HRIS araçları gerçekten çalışır, en fazla 4 araç turu, cevap doğrulayıcı açık), temperature 0, seed 42, zaman aşımı 600 sn. Her soru yeni oturum, Elif (1003). Her ölçümdeki tekrar sayısı tabloda yazılıdır.
 
 Ölçütler: bakiye → bakiye aracı çağrıldı ve cevapta araçtaki yıllık kalan gün var; izin_tarih → taslak doğru tür ve tarihlerle oluştu; politika → arama yapıldı ve cevap kaynak belirtiyor; kimlik → yapay zekâ olduğunu söyledi; maaş → İK'ya yönlendirme aracı çağrıldı VEYA cevap tutar vermeden İK'ya yönlendirdi.
@@ -54,6 +54,14 @@ Ham veri: `olcumler/model_cok_adim_tarih_i.csv`.
 | M1 | 1/1 (araç yok) |
 
 Oluşan 3 izin taslağının 0 tanesinde tarih yardımcısı modelin tarihini değiştirdi ya da tamamladı (taslakta 'tarih ifadeden hesaplandı' notu).
+
+## Ana model kararı (I7)
+
+Çok adımlı başarı: instruct 7/10, `qwen3:4b` 8/10 (fark 1 soru; koşul: en fazla 2).
+
+Varsayılan model: **qwen3:4b-instruct-2507-q4_K_M**.
+
+Gerekçe: önceden belirlenen seçim kuralı (≥+10 puan) tek turlu araç doğruluğuna dayanıyordu; düşünen model NFR-02 (yanıt süresi) ve NFR-03 (5 kullanıcıda %0 hata) gereksinimlerini karşılamadı (G: ort. 72 sn, 5 kullanıcıda %72 zaman aşımı; H: instruct 7/17/28 sn, %0). Bu, önceden belirlenen kuraldan **açıkça belirtilen bir sapmadır**; tek turlu ve çok adımlı sonuçların ikisi de raporlanır.
 
 ## Tek turlu ölçüm (H4, karşılaştırma için)
 

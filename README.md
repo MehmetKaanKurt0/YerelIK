@@ -47,13 +47,14 @@ copy .env.example .env            # değerleri gerekirse düzenleyin
 Modellerin indirilmesi (Ollama kurulu ve çalışıyor olmalı):
 
 ```bash
-ollama pull qwen3:4b      # sohbet modeli
-ollama pull bge-m3        # gömme (embedding) modeli
+ollama pull qwen3:4b-instruct-2507-q4_K_M      # sohbet modeli (varsayılan)
+ollama pull bge-m3                             # gömme (embedding) modeli
 ```
 
-`qwen3:4b` düşünen sürümdür ve 4 GB ekran kartında soru başına bir dakikayı aşar. Düşünmeyen
-`qwen3:4b-instruct-2507-q4_K_M` saniyeler içinde cevap verir, ancak ilk yanıttaki araç seçimi doğruluğu daha
-düşüktür (`olcumler/model_ozet_h.md`). Kullanmak için `.env` dosyasında `YERELIK_LLM_MODEL` değerini değiştirin.
+Varsayılan model düşünmeyen `qwen3:4b-instruct-2507-q4_K_M`'dir. Düşünen `qwen3:4b` çok adımlı araç ölçümünde bir
+soru daha fazla doğru yapmıştır (`olcumler/model_ozet_i.md`), ancak 4 GB ekran kartında soru başına dakikalar sürer
+ve eşzamanlı kullanımda zaman aşımına düşer. Kullanmak için `.env` dosyasında `YERELIK_LLM_MODEL` değerini
+değiştirin ve `YERELIK_LLM_NUM_PREDICT` sınırını artırın (ör. 4096).
 
 ## Çalıştırma
 
@@ -70,15 +71,24 @@ Model sunucusunun durumu: `GET /saglik`.
   cevabı verilir (`app/niyet.py`).
 - Cevap doğrulayıcı (`app/dogrulayici.py`) madde atıflarını, sayıları ve tırnak içi alıntıları getirilen metinle
   karşılaştırır. Tutmazsa cevap bir kez yeniden üretilir; yine tutmazsa madde metni aynen gösterilir.
+- Sorudaki bir sayı getirilen maddelerde yoksa model uyarılır; cevap bunu onaylayamaz. Getirilen metinlerde
+  olmayan "… formu" adları kullanıcıya ulaşmaz.
+- Madde metni yalnız arama puanı yeterince yüksekse gösterilir; "bulamadım" cevaplarında kaynak belirtilmez.
 - Bakiye, iş günü ve tarih bilgileri model metninden değil, araç çıktısından yazılır (`app/sablon.py`).
-- Sistem istemine 21 günlük tarih tablosu eklenir; model tarih hesabı yapmaz.
+- Sistem istemine 21 günlük tarih tablosu eklenir; "yarın", "gelecek pazartesiden itibaren 3 gün" gibi ifadeler
+  ayrıca sunucuda tarihe çevrilir (`app/tarih_yardimci.py`). Talep, çalışan onaylayana kadar taslaktır.
 - İç araç adları cevapta gösterilmez.
+- Model çıktısı uzunlukla sınırlıdır; sınırda kesilen cevap gösterilmez.
+- Aday puanlamasında modele giden cevaplardan ad, il, memleket, yaş ve cinsiyet ipuçları maskelenir
+  (`app/kor_degerlendirme.py`); İK uzmanı cevabın aslını görür. Ad listesi eksiksiz değildir.
 
-Sınırlar: doğrulayıcı sayının doğru koşula bağlandığını, sorudaki yanlış bir bilginin kabul edilip edilmediğini ve
-sayı içermeyen uydurma kuralları denetlemez. Ölçüm sonuçları: `olcumler/GENEL_RAPOR.md`.
+Sınırlar: doğrulayıcı sayının doğru koşula bağlandığını, sayı içermeyen yanlış bir öncülü ve sayı ya da form adı
+içermeyen uydurma kuralları denetlemez. Ölçüm sonuçları: `olcumler/GENEL_RAPOR.md`.
 
 İlgili ayarlar: `YERELIK_DOGRULAYICI` (varsayılan 1; 0 yalnız ölçümde karşılaştırma içindir),
-`YERELIK_LLM_TEMPERATURE` (0), `YERELIK_LLM_SEED` (42), `YERELIK_KURUMSAL_EPOSTALAR` (maskelenmeyen kurum adresleri).
+`YERELIK_LLM_TEMPERATURE` (0), `YERELIK_LLM_SEED` (42), `YERELIK_LLM_NUM_PREDICT` (512),
+`YERELIK_LLM_NUM_PREDICT_JSON` (1536), `YERELIK_GERI_DONUS_ESIGI` (0.61), `YERELIK_KURUMSAL_EPOSTALAR` (maskelenmeyen
+kurum adresleri).
 
 ## Güvenlik ayarları
 

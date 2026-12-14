@@ -1,6 +1,8 @@
 """I1 – çok adımlı (uçtan uca) araç doğruluğu ölçütleri."""
 from datetime import date
 
+import pytest
+
 from app.agents.employee import AsistanCevabi
 from scripts.model_karsilastir import cok_adim_degerlendir, sorulari_olustur
 
@@ -48,3 +50,13 @@ def test_maas_yonlendirme_ve_ik_mesaji_ayri_sutunlarda():
     assert (m["basari"], m["maas_yonlendirme"], m["maas_ik_mesaji"]) == (1, 0, 1)
     u = deg("M1", cevap="Maaşınız 45.000 TL; ayrıntı için İK'ya başvurun.")
     assert (u["basari"], u["maas_ik_mesaji"]) == (0, 0)
+
+
+@pytest.mark.parametrize("hizli,dusunen,degisir", [(7, 8, True), (6, 8, True), (5, 8, False)])
+def test_model_karari_en_fazla_iki_soru_fark(hizli, dusunen, degisir):
+    from scripts.model_karsilastir import VARSAYILAN_DUSUNEN, VARSAYILAN_HIZLI, model_karari
+
+    veri = [{"model": m, "basari": str(int(i < k))} for m, k in ((VARSAYILAN_HIZLI, hizli), (VARSAYILAN_DUSUNEN, dusunen))
+            for i in range(10)]
+    metin = "\n".join(model_karari(veri))
+    assert ("açıkça belirtilen bir sapmadır" in metin) is degisir

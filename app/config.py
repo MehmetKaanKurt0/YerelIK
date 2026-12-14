@@ -27,7 +27,8 @@ class Settings:
 
     # Yerel model sunucusu (Ollama)
     ollama_url: str = field(default_factory=lambda: _env("YERELIK_OLLAMA_URL", "http://localhost:11434"))
-    llm_model: str = field(default_factory=lambda: _env("YERELIK_LLM_MODEL", "qwen3:4b"))
+    # Düşünmeyen sürüm: yanıt süresi ve eşzamanlı kullanım gereksinimleri (olcumler/model_ozet_i.md)
+    llm_model: str = field(default_factory=lambda: _env("YERELIK_LLM_MODEL", "qwen3:4b-instruct-2507-q4_K_M"))
     embed_model: str = field(default_factory=lambda: _env("YERELIK_EMBED_MODEL", "bge-m3"))
     llm_timeout_s: float = float(_env("YERELIK_LLM_TIMEOUT", "180"))
     # Deterministik üretim: aynı girdi aynı cevabı verir (ölçülebilirlik, uydurmayı azaltma)
