@@ -62,6 +62,9 @@ class Settings:
         a.strip().lower() for a in _env("YERELIK_KURUMSAL_EPOSTALAR", "ik@ornek.com.tr,kvkk@ornek.com.tr").split(",")
         if a.strip()))
 
+    # Cevap doğrulayıcı (app/dogrulayici.py). 0 yalnız ölçümde önce/sonra karşılaştırması içindir.
+    dogrulayici: bool = field(default_factory=lambda: _env("YERELIK_DOGRULAYICI", "1").strip() != "0")
+
     # Ajan
     max_tool_steps: int = int(_env("YERELIK_MAX_TOOL_STEPS", "4"))
     company_name: str = field(default_factory=lambda: _env("YERELIK_SIRKET", "Örnek Teknoloji A.Ş."))

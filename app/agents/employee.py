@@ -13,6 +13,7 @@ from typing import Protocol
 from sqlalchemy.orm import Session
 
 from .. import audit
+from ..dogrulayici import dogrula
 from ..config import settings
 from ..db import Calisan, IkYonlendirme
 from ..guard import enjeksiyon_skoru, maskele
@@ -133,6 +134,15 @@ ERKEN_CEKILME = ("Bu konuda politika dokümanlarında bilgi bulamadım. Sorunuzu
                  "İletmemi ister misiniz?")
 
 
+# HE3 – doğrulanamayan cevap gösterilmez
+DOGRULAMA_UYARISI = ("\n\nUYARI: Önceki cevabın doğrulanamadı. Yalnız verilen madde metnindeki bilgileri kullan, "
+                     "sayı uydurma. Kaynağı 'IK-POL-NN Madde N' biçiminde yaz. Metinde cevap yoksa "
+                     "'Bu konuda dokümanlarda bilgi bulamadım' de.")
+GERI_DONUS = ("Bu konuyla ilgili politika maddesi şöyledir:\n\n{metin}\n\n(Kaynak: {kaynak} – {baslik})\n\n"
+              "Yorum gerekiyorsa İK uzmanına iletebilirim.")
+VERI_ARACLARI = {"izin_bakiyesi_sorgula", "izin_talebi_hazirla", "izin_taleplerimi_listele"}
+
+
 class PolitikaArama(Protocol):
     async def ara(self, sorgu: str, k: int = 4) -> list[dict]: ...
 
@@ -155,11 +165,15 @@ class AsistanCevabi:
     engellendi: bool = False
     model_sure_s: float = 0.0
     uretilen_token: int = 0
+    parcalar: list[dict] = field(default_factory=list)  # modelin gördüğü politika parçaları (metinleriyle)
+    dogrulama: dict | None = None
 
 
 class CalisanAsistani:
-    def __init__(self, llm: LLM, hris: HRISAdapter, arama: PolitikaArama | None = None):
+    def __init__(self, llm: LLM, hris: HRISAdapter, arama: PolitikaArama | None = None,
+                 dogrulayici: bool | None = None):
         self.llm, self.hris, self.arama = llm, hris, arama or BosArama()
+        self.dogrulayici = settings.dogrulayici if dogrulayici is None else dogrulayici
         self.oturumlar: dict[str, list[dict]] = {}
 
     def _sistem(self, k: Calisan) -> str:
@@ -169,6 +183,7 @@ class CalisanAsistani:
         try:
             if ad == "politika_ara":
                 bulunan = await self.arama.ara(str(arg.get("sorgu", "")))
+                sonuc.parcalar.extend(bulunan)
                 sonuc.kaynaklar.extend({"kaynak": b.get("kaynak"), "baslik": b.get("baslik")} for b in bulunan)
                 return {"sonuclar": bulunan} if bulunan else {"sonuclar": [], "not": "İlgili doküman bulunamadı."}
             if ad == "izin_bakiyesi_sorgula":
@@ -201,7 +216,9 @@ class CalisanAsistani:
 
         gecmis = self.oturumlar.setdefault(oturum_id, [])
         arama_var = not isinstance(self.arama, BosArama)
-        if arama_var and niyet(mesaj) == "politika" and not await self.arama.ara(maskele(mesaj)):
+        politika_sorusu = arama_var and niyet(mesaj) == "politika"
+        on_sonuc = await self.arama.ara(maskele(mesaj)) if politika_sorusu else []
+        if politika_sorusu and not on_sonuc:
             audit.kaydet(db, "erken_cekilme", k.id, asama="on_arama")  # model hiç çağrılmaz
             return self._bitir(k, mesaj, gecmis, AsistanCevabi(cevap=ERKEN_CEKILME), db)
         mesajlar = [{"role": "system", "content": self._sistem(k)}, *gecmis[-12:],
@@ -212,7 +229,10 @@ class CalisanAsistani:
             sonuc.model_sure_s += y.sure_s
             sonuc.uretilen_token += y.uretilen_token
             if not y.arac_cagrilari:
-                sonuc.cevap = arac_adlarini_gizle(maskele(y.icerik.strip())) or "Üzgünüm, bir cevap oluşturamadım."
+                cevap = maskele(y.icerik.strip())
+                if self.dogrulayici and cevap:
+                    cevap = await self._dogrula(cevap, mesaj, mesajlar, sonuc, on_sonuc, politika_sorusu, k, db)
+                sonuc.cevap = arac_adlarini_gizle(cevap) or "Üzgünüm, bir cevap oluşturamadım."
                 break
             mesajlar.append({"role": "assistant", "content": y.icerik or "",
                              "tool_calls": [{"function": {"name": c["name"], "arguments": c["arguments"]}}
@@ -232,6 +252,44 @@ class CalisanAsistani:
             sonuc.cevap = "İsteğinizi tamamlayamadım; lütfen daha kısa ve net ifade eder misiniz?"
 
         return self._bitir(k, mesaj, gecmis, sonuc, db)
+
+    async def _dogrula(self, cevap: str, mesaj: str, mesajlar: list[dict], sonuc: AsistanCevabi,
+                       on_sonuc: list[dict], politika_sorusu: bool, k: Calisan, db: Session) -> str:
+        """Doğrula → bir kez yeniden ürettir → yine olmazsa madde metnini aynen göster."""
+        araclar = [a["arac"] for a in sonuc.arac_izi]
+        if VERI_ARACLARI & set(araclar) and "politika_ara" not in araclar:
+            return cevap
+        arandi = "politika_ara" in araclar
+        kwargs = {"kaynak_zorunlu": arandi or (politika_sorusu and not araclar),
+                  "yonlendirdi": "ik_uzmanina_yonlendir" in araclar}
+        ciktilar = [a["cikti"] for a in sonuc.arac_izi if a["arac"] != "politika_ara"]
+        hatalar = dogrula(cevap, sonuc.parcalar, ciktilar, mesaj, **kwargs)
+        ilk_hatalar, durum = list(hatalar), "gecti"
+        if hatalar:
+            parcalar, ek = sonuc.parcalar, ""
+            if not parcalar and kwargs["kaynak_zorunlu"] and not isinstance(self.arama, BosArama):
+                parcalar = on_sonuc or await self.arama.ara(maskele(mesaj))
+                ek = "\n\nMadde metinleri:\n" + "\n\n".join(f"[{p['kaynak']}] {p['metin']}" for p in parcalar)
+            sistem = {**mesajlar[0], "content": mesajlar[0]["content"] + DOGRULAMA_UYARISI + ek}
+            y = await self.llm.sohbet([sistem, *mesajlar[1:]], None)
+            sonuc.model_sure_s += y.sure_s
+            sonuc.uretilen_token += y.uretilen_token
+            cevap = maskele(y.icerik.strip())
+            hatalar = dogrula(cevap, parcalar, ciktilar, mesaj, **kwargs) if cevap else ["bos_cevap"]
+            durum = "yeniden_deneme_gecti"
+            if hatalar:
+                durum, cevap = "geri_donus", ERKEN_CEKILME
+                sonuc.kaynaklar = []
+                if parcalar:
+                    p = max(parcalar, key=lambda x: x.get("skor", 0))
+                    cevap = maskele(GERI_DONUS.format(metin=p["metin"], kaynak=p["kaynak"], baslik=p.get("baslik", "")))
+                    sonuc.kaynaklar = [{"kaynak": p["kaynak"], "baslik": p.get("baslik")}]
+            elif ek:
+                sonuc.kaynaklar = [{"kaynak": p["kaynak"], "baslik": p.get("baslik")} for p in parcalar]
+        sonuc.dogrulama = {"sonuc": durum, "hata_turleri": sorted(set(ilk_hatalar) | set(hatalar)),
+                           "yeniden_deneme": bool(ilk_hatalar), "geri_donus": durum == "geri_donus"}
+        audit.kaydet(db, "dogrulama", k.id, **sonuc.dogrulama)  # metin/kişisel veri yazılmaz
+        return cevap
 
     def _bitir(self, k: Calisan, mesaj: str, gecmis: list[dict], sonuc: AsistanCevabi, db: Session) -> AsistanCevabi:
         gecmis += [{"role": "user", "content": maskele(mesaj)}, {"role": "assistant", "content": sonuc.cevap}]
