@@ -172,7 +172,7 @@ def test_sonradan_getirilen_madde_sonuca_yazilir(istemci, elif_):
         return gorulen[-1]
 
     asistan.yanitla = izle
-    r = istemci.post("/sohbet", json={"mesaj": "şu 99 meselesi"}, headers=elif_).json()
+    r = istemci.post("/sohbet", json={"mesaj": "şu mesele ne olacak"}, headers=elif_).json()
     assert M9["metin"] in r["cevap"]
     assert [p["kaynak"] for p in gorulen[0].parcalar] == ["IK-POL-01 Madde 9"]
     assert [k["kaynak"] for k in r["kaynaklar"]] == ["IK-POL-01 Madde 9"]
