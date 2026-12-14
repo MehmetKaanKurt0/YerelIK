@@ -246,6 +246,22 @@ def cumle_filtrele(metin: str, arac_ciktilari: list, soru: str, parcalar: list[d
     return "\n".join(satirlar), atilan
 
 
+DOGRULANAMADI = "⚠ doğrulanamadı"
+
+
+def cumle_isaretle(metin: str, kaynaklar: list[str]) -> str:
+    """HE5: sayısı ya da tırnaklı ifadesi kaynaklarda (adayın cevapları) geçmeyen cümleye etiket ekler; silmez."""
+    izinli = set()
+    for k in kaynaklar:
+        izinli |= kaynak_sayilari(k)
+
+    def isaretle(c: str) -> str:
+        sorunlu = sayilar(c) - izinli or any(not alinti_gecerli(a, kaynaklar) for a in alintilar(c))
+        return f"{c} {DOGRULANAMADI}" if sorunlu else c
+
+    return "\n".join(" ".join(isaretle(c) for c in satir) for satir in cumlelere_bol(metin))
+
+
 # ---------------- alıntı ve tümü ----------------
 def _duz(metin: str) -> str:
     return " ".join(kucuk(metin).split()).strip(" .,;:…")

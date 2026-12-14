@@ -22,6 +22,7 @@ from sqlalchemy.orm import Session
 
 from .. import audit
 from ..db import Aday, Gorusme, GorusmeCevabi, GorusmeSorusu, PuanOnerisi, RubrikKriteri
+from ..dogrulayici import cumle_isaretle
 from ..guard import enjeksiyon_skoru, maskele
 from ..metin import kucuk, sadelestir
 
@@ -213,7 +214,7 @@ class AdayGorusmeAsistani:
                 continue
             for p in puanlar:
                 p["kanit_dogrulandi"] = kanit_dogrula(p["kanit"], metinler)
-            sonuc.ozet, sonuc.puanlar, sonuc.hata = ozet, puanlar, None
+            sonuc.ozet, sonuc.puanlar, sonuc.hata = cumle_isaretle(ozet, metinler), puanlar, None
             return sonuc
         return sonuc
 
