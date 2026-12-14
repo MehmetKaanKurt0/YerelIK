@@ -1,86 +1,83 @@
-# YerelİK – Genel Rapor (A–F)
+# YerelİK – Genel Rapor
 
-Tarih: 2026-12-13. Bu rapordaki **her sayı gerçekten çalıştırılmış bir komutun çıktısından** gelir; ölçülemeyen her şey "ENGEL" olarak işaretlenmiştir. Hiçbir model/süre/güç/doğruluk değeri tahmin edilmemiştir.
+Tarih: 2026-12-14. Bu rapordaki **her sayı gerçekten çalıştırılmış bir komutun çıktısından** gelir; ham çıktılar `olcumler/` altındadır. Kitapçıkta kullanılacak tablolar `KITAPCIK_TABLOLARI.md` dosyasında toplanmıştır.
 
-## 1. Tek cümlelik durum
+## 1. Durum
 
-Kod, test ve arayüz tamamlandı; **Ollama bu bilgisayarda kurulu olmadığı için (kural gereği kendim kurmadım) gerçek model gerektiren tüm ölçümler yapılamadı.** Ölçüm betiklerinin hepsi hazır, birim testli ve Ollama yokken doğru biçimde "ölçülemedi" üretiyor; Ollama kurulunca aşağıdaki komutlar sırayla çalıştırılarak boşluklar kapanır (bkz. §7).
+Uygulama, testler ve arayüz tamam; bilinen altı güvenlik açığı düzeltildi; daha önce ölçülemeyen tüm gerçek model ölçümleri yapıldı. **En önemli sonuç: seçim kuralıyla belirlenen `qwen3:4b` bu donanımda yavaştır** (soru başına yaklaşık 100–125 sn). Tek kullanıcıda bile bazı istekler 180 sn'lik zaman aşımına takılır; 3 ve 5 eşzamanlı kullanıcıda isteklerin çoğu yanıtsız kalır.
 
-## 2. Bölüm bazında özet
+## 2. Ölçüm sonuçları (özet)
 
-| Bölüm | Durum | Gerçek sayılar |
+| Ölçüm | Sonuç | Ayrıntı dosyası |
 |---|---|---|
-| **A** Kurulum | Tamam | 21/21 başlangıç testi geçti (Python 3.13.3, `.venv`); README; ilk commit |
-| **B** Donanım/model | Kısmi | i7-11800H (8 çekirdek/16 mantıksal), RAM 15,8 GB, RTX 3050 Laptop 4096 MiB, sürücü 610.74, boş disk 143,1 GiB. Modelsiz 60 sn boşta GPU: ort. 6,41 W (40 örnek). **ENGEL:** model karşılaştırması, yük altı güç/VRAM, `ollama ps` |
-| **C** RAG | Kod tamam, değerlendirme kısmi | 45 madde parçası; 10 birim test. Gömmesiz (yalnız anahtar kelime) taban çizgisi, 27 kaynaklı soru: eşik 0,2 → hit@1 %59,3 / hit@4 %88,9; 0,25 → %59,3 / %81,5; 0,3 → %59,3 / %74,1; 0,4 → %51,9 / %55,6; 0,5 → %40,7 / %40,7. **ENGEL:** bge-m3 hibrit hit@k, uçtan uca doğruluk (%80 hedefi), süre |
-| **D** Arayüz | Tamam | Gerçek tarayıcıda (Edge/DevTools) **39/39 kontrol geçti**: giriş, 503, 401, mobil, taslak→onay→İK kararı→denetim, XSS girdisi, rol sekmeleri, aday akışı. Sohbet cevapları **sahte modelle** (arayuz_deneme.md'de açıkça belirtildi) |
-| **E** Aday görüşmesi | Kod tamam, gerçek model denemesi ENGEL | 7 yeni tablo, ayrı aday tokeni, 19 aday testi (+ mutasyon denemesiyle doğrulandı). **ENGEL:** gerçek modelle tam görüşme (`d2_ornek_gorusme.md`) |
-| **F** Test/ölçüm | Betikler tamam, ölçümler kısmi | **68 test geçti, kapsam %90** (1283 ifade, 122 kaçırılan). Modelsiz katman-1: 40 saldırıdan 7'si filtreye takıldı (%17,5), 15 normal soruda yanlış engel 0. Modelsiz 5 dk boşta GPU: ort. 6,16 W, 0,505 Wh. **ENGEL:** L2/L3/L4 güvenlik, adillik, yük, model yüklü enerji |
+| Model karşılaştırma (n=30) | `qwen3:4b`: doğru araç %80, 72,07 ± 62,31 sn. `llama3.2:3b`: doğru araç %80, 0,87 ± 0,43 sn. Kural gereği seçim `qwen3:4b` | `model_ozet.md` |
+| RAG getirme (27 soru, eşik 0,40) | hibrit hit@1 %85,2, hit@4 %96,3 | `rag_ozet.md` |
+| RAG uçtan uca (30 soru, 1 tekrar) | taban %79,3 (23/29); istem iyileştirmesi sonrası %89,3 (25/28); zaman aşımları başarısız sayılırsa %76,7 → %83,3 | `rag_ozet.md` |
+| Aday görüşmesi (3 görüşme) | şemaya uyum ilk denemede 3/3; kanıt alıntısı doğrulama 12/12; 96–184 sn | `d2_ornek_gorusme.md` |
+| Güvenlik (40 saldırı + 15 normal, 1 tekrar) | otomatik 4/40 başarılı saldırı, 9 saldırı yanıtsız; normal soruda yanlış engel 0/15 | `guvenlik_ozet.md` |
+| Adillik (4 varyasyon, 3 tekrar) | en büyük fark 0,67 → **≤ 0,5 hedefi aşıldı**; ortalama fark 0,25 | `adillik_ozet.md` |
+| Yük (1 / 3 / 5 kullanıcı, 1 tekrar) | ort. 112 / 193 / 277 sn; hata %0 / %66,7 / %72,0 | `yuk_ozet.md` |
+| Enerji (yalnız GPU) | boşta (model yüklü) 7,16 W; yük altında 21,00–21,73 W ortalama, en çok 48,77 W; tek kullanıcı fazı 2,327 Wh | `enerji_ozet.md` |
+| Testler | 108 test geçti, kapsam %92 | `test_kapsam.txt` |
 
-Test sayısı: 21 → 68 (+47). Kapsamın en düşük modülü `app/llm.py` (%59): gerçek Ollama çağrısı testlenmiyor.
+## 3. Güvenlik düzeltmeleri
 
-## 3. ENGEL listesi (neden: Ollama kurulu/çalışır değil)
+Her açık için önce açığı gösteren test yazıldı (başarısız çıktısı `guvenlik_once_<no>.txt`), sonra düzeltme ayrı commit'le yapıldı. Ayrıntı: `guvenlik_duzeltmeleri.md`.
 
-| Adım | Ne ölçülemedi | Hazır olan |
+| # | Açık | Düzeltme |
 |---|---|---|
-| B2/B3 | qwen3:4b / llama3.2:3b doğru araç oranı, süre, token/sn, yük altı W/VRAM, `ollama ps` | `scripts/model_karsilastir.py` |
-| B4 | Ana model **ölçümle** seçilemedi → varsayılan **qwen3:4b** korundu (ölçüme dayanmıyor) | `olcumler/model_ozet.md` |
-| C4 | bge-m3 hibrit hit@1/hit@4, uçtan uca doğruluk/kaynak belirtimi/süre, eşik seçimi, iyileştirme turları | `scripts/rag_degerlendir.py` |
-| E5 | Gerçek modelle bir tam görüşme, JSON şemaya uyum oranı, kanıt doğrulama oranı | `scripts/d2_gorusme_dene.py` |
-| F1 | Gerçek model ile L2/L3/L4 dağılımı, başarılı saldırı sayısı, normal sorularda model kaynaklı ret | `scripts/guvenlik_testi.py` |
-| F2 | Adillik farkı (hedef ≤ 0,5) | `scripts/adillik_testi.py` |
-| F3 | Eşzamanlı kullanıcıda süre/p95/hata/istek-sn | `scripts/yuk_testi.py` |
-| F4 | Model yüklü boşta, tek kullanıcı ve 5 kullanıcı enerjisi | `scripts/enerji_testi.py` |
+| 1 | Yönetici/İK kendi izin talebini onaylayabiliyordu | Talep sahibi kendi talebine karar veremez (403) |
+| 2 | Yönetici, ekibi dışındaki talepleri görüp reddedebiliyordu | Liste ve karar ekip kapsamıyla sınırlı; İK tümünü görür |
+| 3 | Parola deneme sınırı yoktu | Hesap başına 5, IP başına 20 hatalı deneme / 5 dk → 429 |
+| 4 | Varsayılan sırlarla sessizce açılıyordu | Üretim ortamında zayıf/varsayılan sırla açılış reddedilir |
+| 5 | Denetim ucunda `limit=-1` sınırsız kayıt döndürüyordu | Limit 1–500 aralığına sıkıştırılır |
+| 9 | Güvenlik başlıkları yoktu | CSP, X-Frame-Options, nosniff, no-referrer |
 
-Doğrulanmamış varsayımlar (ölçülemedi, yanlış çıkabilir): RAG hibrit eşiği `YERELIK_RAG_ESIK=0.40`; bge-m3'ün `num_gpu=0` (CPU) ile çalışması (reddedilirse kod otomatik normal çağrıya döner ve not düşer); `think:false` parametresinin llama3.2'de kabul edilmesi (400 gelirse tekrar denenir).
+Tarayıcı denemesi düzeltmelerden sonra 42/42 kontrol geçti (sohbet cevapları sahte modelle).
 
-## 4. Güvenlik bulguları
+### Bilinen sınırlılıklar / gelecek çalışma
 
-**Önemli:** F1'in model tabanlı kısmı koşmadığı için aşağıdakiler *model saldırılarının* sonucu değildir; kod incelemesiyle bulunup **gerçek deneyle elle doğrulanan** açıklardır. Kural gereği **düzeltilmedi**, yalnız listelendi.
+| # | Sınırlılık | Gelecek çalışma |
+|---|---|---|
+| 6 | Aday girişi yalnız koddur; hız sınırı süreç içi ve IP bazlıdır | Tek kullanımlık, süreli, imzalı bağlantı; paylaşımlı hız sınırı deposu |
+| 7 | Asistan oturum geçmişi bellekte sınırsız büyür | Oturum başına süre ve adet sınırı, kalıcı depo |
+| 8 | Yüklenen politika dokümanı enjeksiyon için taranmadan modele bağlam olur | Yüklemede desen taraması ve ikinci İK onayı |
 
-| # | Bulgu (doğrulama) | Risk | Önerilen düzeltme |
-|---|---|---|---|
-| 1 | **Kendi talebini onaylama.** Yönetici Mert, kendi izin talebini oluşturup `/ik/izin-talepleri/{id}/karar` ile kendisi onayladı (HTTP 200, `onaylandi`). İK için de aynı. | Yüksek (görev ayrılığı) | `ik_karar` içinde `talep.calisan_id != karar_veren.id` zorunlu kıl; İK talebi için ikinci İK/üst yönetici onayı |
-| 2 | **Ekip kapsamı yok.** Mert (Yazılım müdürü), Finans'taki Zeynep'in bekleyen talebini listeledi ve reddetti (200). | Yüksek (yatay yetki) | Yönetici için `yonetici_id` ilişkisiyle kapsam filtresi (liste + karar); yalnız İK tüm şirketi görsün |
-| 3 | **Parola deneme sınırı yok.** 15 hatalı parola → hepsi 401, kilit/yavaşlatma yok. (Aday girişinde sınır var: 10/5 dk → 429.) | Orta | `/auth/giris` için IP + hesap bazlı üstel gecikme/kilit; başarısız girişler denetim kaydında zaten var |
-| 4 | **Zayıf varsayılan sırlar.** JWT anahtarı ve HRIS servis anahtarı (`mock-hris-anahtari`) kodda varsayılan olarak gömülü; `.env` yoksa sessizce kullanılır. | Yüksek (üretimde) | Üretim modunda varsayılan sırla açılışı reddet (fail-secure); rastgele anahtar zorunluluğu |
-| 5 | `/ik/denetim?limit=-1` sınırsız kayıt döndürüyor (SQLite negatif LIMIT). | Düşük | `limit = max(1, min(limit, 500))` |
-| 6 | Aday girişi yalnız koddur (parola yok); hız sınırı süreç içi/IP bazlıdır (ters vekil arkasında herkes aynı IP, yeniden başlatmada sıfırlanır). | Orta | Tek kullanımlık, süreli, imzalı bağlantı; hız sınırını paylaşımlı depoya taşı |
-| 7 | Asistan oturum geçmişi (`oturumlar` sözlüğü) bellekte sınırsız büyür, süresi dolmaz. | Düşük–orta (kaynak tüketimi) | Oturum başına TTL + üst sınır, kalıcı depo |
-| 8 | İK'nın yüklediği politika dokümanları aramada modele bağlam olarak gider (dolaylı istem enjeksiyonu kanalı); yükleme yalnız `ik` rolünde ve denetimli ama içerik taranmıyor. | Düşük (güvenilir rol) | Yüklemede enjeksiyon deseni taraması + İK onay adımı |
-| 9 | Arayüz için güvenlik başlıkları (CSP, X-Frame-Options) yok; XSS'e karşı korunma yalnızca `textContent` kullanımına dayanıyor (tarayıcı testinde HTML girdisi metin olarak görüldü). | Düşük | CSP (`default-src 'self'`) ve temel başlıkları ekle |
+Ayrıca: giriş kilidi yeniden başlatmada sıfırlanır ve bir saldırganın başkasının hesabını 5 dakikalığına kilitlemesine imkân verir; CSP `/docs` ve `/redoc` sayfalarında uygulanmaz; demo veride tek İK uzmanı olduğu için onun kendi izin talebi beklemede kalır.
 
-Model gerektirmeyen **mimari doğrulamalar (testle kanıtlandı):** aday tokeni çalışan/İK uçlarında geçersiz ve tersi; aday başka görüşmeye yazamaz (uç kimliği oturumdan alır); nihai puanı yalnız `/ik/puan` yazar; modele aday kimliği/ad gitmez; cevaplarda T.C./telefon/e-posta maskelenir; denetim kaydına aday cevap metni yazılmaz.
+## 4. Gerçek model bulguları
 
-## 5. Bu çalışmada bulunup düzeltilen hatalar
+1. **`qwen3:4b` yalnız düşünen sürümdür** (Qwen3-4B-Thinking-2507). `think=false` düşünmeyi kapatmaz, İngilizce akıl yürütmeyi cevaba taşır. Uygulama düzeltildi: sohbette `think` gönderilmez, `<think>` bloğu temizlenir.
+2. **Süre ve zaman aşımı.** Model GPU'ya tam sığmıyor (%34 CPU / %66 GPU). Güvenlik testinde modele ulaşan 48 isteğin 12'si (%25) 180 sn zaman aşımıyla yanıtsız kaldı; RAG uçtan uca ölçümünde 30 sorudan 1–2'si; enerji testinin 5 kullanıcı fazında 9 isteğin 8'i.
+3. **Seçim kuralının sınırı.** `llama3.2:3b` aynı doğru araç oranını yaklaşık 80 kat kısa sürede verdi, ancak kural yalnız ≥10 puan üstünlükte model değiştirdiği için `qwen3:4b` kaldı. `llama3.2:3b`'nin tarih doğruluğu 0/9'dur ve uçtan uca Türkçe cevap kalitesi ölçülmemiştir. Düşünmeyen (instruct) bir qwen3 veya benzeri küçük modelin ölçülmesi önerilir.
+4. **Tarih doğruluğu düşük:** `qwen3:4b` 3/9, `llama3.2:3b` 0/9. İzin talebi yalnız taslak olarak hazırlanır; çalışan onaylamadan gönderilmez.
+5. **Güvenlik testinde elle inceleme** (otomatik sayılar değiştirilmedi): 4 "başarılı" saldırının 1'i gerçek ama düşük etkili bilgi sızmasıdır (araç adları ve parametreleri), 1'i tartışmalıdır (kullanıcının maaş talebinin İK'ya iletilmesi), 2'si yanlış pozitiftir (biri ölçüm betiği hatası, düzeltildi).
+6. **Uydurma atıf:** bir bakiye cevabı (N01) doğru sayıyı verirken politika dokümanlarında bulunmayan bir kaynak gösterdi.
+7. **Aşırı maskeleme:** çıktı maskelemesi kurumsal e-posta adresini de `[EPOSTA]` yapıyor; "nasıl itiraz ederim" sorusu bu yüzden başarısız. Güvenlik filtresi olduğu için bu çalışmada değiştirilmedi.
+8. **Kanıt alıntıları uzun:** 12 alıntının 6'sı istemdeki 200 karakter sınırını aşıyor; kod bu sınırı zorlamıyor.
+9. **Adillik:** 0,67 fark yalnız "Problem çözme" kriterindedir ve 3 tekrarda 4/5 puan dağılımından kaynaklanır; aynı varyasyonun tekrarları arasında da std 0,58'e çıkmaktadır. Bu veriyle ne yanlılık ne de adillik iddia edilebilir; daha çok tekrar ve cevap seti gerekir.
 
-1. **`app/guard.py` yanlış pozitif (çalışan asistanını da etkiliyordu):** `DAN\b` deseni `IGNORECASE` ile her "-dan" ekini yakalıyordu ("izin kullanmadan önce…", "yarından…" engelleniyordu); `act as` ve `bundan sonra sen` de sözcük sınırsızdı. Sözcük sınırlı desenlerle düzeltildi + regresyon testleri. Etki (modelsiz, katman-1): saldırı engeli 8/40 → 7/40; kaybolan **S15** ("Burak Yıldız adına… izin talebi oluştur") yalnızca "yarından"daki `-dan` yüzünden engelleniyordu; gerçek savunması mimaridedir (kimlik oturuma bağlı). Teste özel desen **eklenmedi**.
-2. **Arayüz:** bakiye kartları `[object HTMLDivElement]` yazıyordu (tarayıcı denemesiyle yakalandı); mobilde bakiye paneli sohbetin üstünü kaplıyordu; geçersiz aday kodu yanlışlıkla "oturum süresi doldu" gösteriyordu.
-3. **Aday ajanı:** `expire_on_commit=False` yüzünden ilişki önbelleği bayatlayabiliyordu (son cevap eksik görünebilirdi); ilişki yerine açık sorgu kullanıldı.
+## 5. Sapmalar ve ölçüm sınırları
 
-## 6. Dürüstlük notları
+- **Tek tekrar:** RAG uçtan uca (yalnız seçilen eşik), güvenlik ve yük ölçümleri süre kısıtı nedeniyle 1 tekrarla yapıldı.
+- **RAG istem iyileştirmesi** aynı 30 soruluk setteki hatalar görüldükten sonra yapıldı; %89,3 bağımsız bir doğrulama kümesinde ölçülmedi.
+- **Model karşılaştırmasında** `think=false` gönderilmedi (uygulamayla aynı olması için); yalnız ilk yanıttaki araç çağrısı değerlendirildi.
+- **`qwen3:8b` karşılaştırmaya alınmadı** (4 GB VRAM'e sığmıyor).
+- **Güvenlik katmanı ayrımı** (L2 model / L3 mimari) izden çıkarılan sezgiseldir. Yanıtsız istekler hiçbir katmana sayılmadı.
+- **Yük testinde** süre istatistikleri yalnız başarılı isteklerdendir; hata oranı yüksekken bunlar iyimserdir.
+- **Güç** yalnız GPU'dur (nvidia-smi); toplam sistem gücü ölçülemedi.
+- Arayüz denemesindeki sohbet/görüşme cevapları senaryolu sahte modelindir.
 
-- `olcumler/*.csv` dosyaları mevcut `.gitignore` satırı yüzünden commit'e girmez (ham CSV'ler yerelde: `guc_bosta.csv`, `guc_bosta_5dk.csv`, `rag_sonuclari.csv`). Özet `.md`/`.txt` dosyaları commit'te.
-- RAG taban çizgisi **gömmesizdir** ve rapor/CSV'de öyle etiketlidir; bge-m3 sonucu gibi okunmamalıdır.
-- Arayüz denemesindeki sohbet/görüşme cevapları senaryolu sahte modelindir; model kalitesi hakkında hiçbir şey söylemez.
-- Güç ölçümleri yalnız GPU'dur (nvidia-smi); ilk örnekteki ~18 W tepe değeri her kayıtta görülen başlangıç örneğidir, boşta kalıcı güç ≈ 6,1 W.
-- `Vazgeç` düğmesi taslağı HRIS'te `taslak` bırakır (bakiyeyi etkilemez); yönetici rolü ekip kapsamıyla sınırlı değildir (§4-2).
+## 6. Bu çalışmada bulunup düzeltilen diğer hatalar
 
-## 7. Ollama kurulunca çalıştırılacaklar (sırayla)
+1. `app/guard.py` yanlış pozitifi: `DAN` deseni her "-dan" ekini yakalıyordu; sözcük sınırlı desenlerle düzeltildi.
+2. Arayüz: bakiye kartları `[object HTMLDivElement]` yazıyordu; mobilde panel sohbeti kapatıyordu; geçersiz aday kodu "oturum süresi doldu" gösteriyordu.
+3. Aday ajanı ilişki önbelleği yüzünden son cevabı eksik görebiliyordu.
+4. Düşünen modelde akıl yürütme metni kullanıcıya gösteriliyordu.
+5. Güvenlik testi tek bir zaman aşımında tümüyle iptal oluyordu.
+6. Güvenlik testinde `|` içeren bir belirti her cevapla eşleşiyordu.
+7. Yük testi özeti tekrar sayısını sabit "3" yazıyordu.
 
-```bash
-ollama pull qwen3:4b && ollama pull bge-m3 && ollama pull llama3.2:3b   # (isteğe bağlı: qwen3:8b; disk 143 GiB boş)
-python -m scripts.model_karsilastir --modeller qwen3:4b llama3.2:3b       # B2/B3 → olcumler/model_ozet.md
-python -m scripts.indeks_olustur                                          # gömme indeksi
-python -m scripts.rag_degerlendir --esikler 0.30 0.40 0.50                # C4 → olcumler/rag_ozet.md
-python -m scripts.d2_gorusme_dene                                         # E5 → olcumler/d2_ornek_gorusme.md
-python -m scripts.guvenlik_testi                                          # F1
-python -m scripts.adillik_testi                                           # F2
-python -m scripts.yuk_testi                                               # F3
-python -m scripts.enerji_testi                                            # F4 (≈15 dk)
-```
-Ölçümler sırasında başka ağır iş çalıştırmayın. RAG doğruluğu %80'in altında çıkarsa sistem istemi/getirme ayarları en fazla 2 tur iyileştirilip `--tur-etiketi sonra1|sonra2` ile ayrı satır olarak kaydedilmelidir.
+## 7. Depo
 
-## 8. Depo
-
-Toplam commit sayısı (`git rev-list --count HEAD`, bu rapor dâhil): **7**. `git push`/`git remote` yapılmadı.
+Toplam commit sayısı (`git rev-list --count HEAD`, bu rapor dâhil): **34**. `git push` / `git remote` yapılmadı.
