@@ -1,0 +1,16 @@
+$ python -m scripts.yuk_testi --tekrar 1   (2026-12-14 04:00:36)
+seviye 1 tekrar 1: 5 istek, 562.1 sn
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı
+seviye 3 tekrar 1: 15 istek, 1236.9 sn
+seviye 5 tekrar 1: 25 istek, 1294.5 sn
+Özet: C:\Users\User\Desktop\Tasarım\olcumler\yuk_ozet.md
+cikis=0 bitis 2026-12-14 04:53:06
