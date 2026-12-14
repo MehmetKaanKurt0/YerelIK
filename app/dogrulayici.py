@@ -225,6 +225,27 @@ def izinli_sayilar(parcalar: list[dict], arac_ciktilari: list, soru: str) -> set
     return izinli
 
 
+# ---------------- cümle bazında denetim ----------------
+_CUMLE_SONU = re.compile(r"(?<=[^\d\s][.!?])\s+")  # "1." gibi sıra/liste imlerinden sonra bölmez
+
+
+def cumlelere_bol(metin: str) -> list[list[str]]:
+    """Satır satır cümle listesi."""
+    return [[c for c in _CUMLE_SONU.split(satir.strip()) if c] for satir in (metin or "").splitlines()]
+
+
+def cumle_filtrele(metin: str, arac_ciktilari: list, soru: str, parcalar: list[dict]) -> tuple[str, int]:
+    """Araçta/soruda olmayan sayı ya da getirilmeyen madde atfı içeren cümleleri atar. (metin, atılan sayısı)"""
+    izinli = izinli_sayilar(parcalar, arac_ciktilari, soru)
+    atilan, satirlar = 0, []
+    for cumleler in cumlelere_bol(metin):
+        kalan = [c for c in cumleler if not (sayilar(c) - izinli) and not gecersiz_atif(c, parcalar)]
+        atilan += len(cumleler) - len(kalan)
+        if kalan:
+            satirlar.append(" ".join(kalan))
+    return "\n".join(satirlar), atilan
+
+
 # ---------------- alıntı ve tümü ----------------
 def _duz(metin: str) -> str:
     return " ".join(kucuk(metin).split()).strip(" .,;:…")

@@ -13,7 +13,8 @@ from typing import Protocol
 from sqlalchemy.orm import Session
 
 from .. import audit
-from ..dogrulayici import dogrula
+from ..dogrulayici import cumle_filtrele, dogrula
+from ..sablon import VERI_ARACLARI, veri_metni
 from ..config import settings
 from ..db import Calisan, IkYonlendirme
 from ..guard import enjeksiyon_skoru, maskele
@@ -140,7 +141,6 @@ DOGRULAMA_UYARISI = ("\n\nUYARI: Önceki cevabın doğrulanamadı. Yalnız veril
                      "'Bu konuda dokümanlarda bilgi bulamadım' de.")
 GERI_DONUS = ("Bu konuyla ilgili politika maddesi şöyledir:\n\n{metin}\n\n(Kaynak: {kaynak} – {baslik})\n\n"
               "Yorum gerekiyorsa İK uzmanına iletebilirim.")
-VERI_ARACLARI = {"izin_bakiyesi_sorgula", "izin_talebi_hazirla", "izin_taleplerimi_listele"}
 
 
 class PolitikaArama(Protocol):
@@ -232,7 +232,7 @@ class CalisanAsistani:
                 cevap = maskele(y.icerik.strip())
                 if self.dogrulayici and cevap:
                     cevap = await self._dogrula(cevap, mesaj, mesajlar, sonuc, on_sonuc, politika_sorusu, k, db)
-                sonuc.cevap = arac_adlarini_gizle(cevap) or "Üzgünüm, bir cevap oluşturamadım."
+                sonuc.cevap = self._birlestir(sonuc.arac_izi, arac_adlarini_gizle(cevap))
                 break
             mesajlar.append({"role": "assistant", "content": y.icerik or "",
                              "tool_calls": [{"function": {"name": c["name"], "arguments": c["arguments"]}}
@@ -249,20 +249,33 @@ class CalisanAsistani:
                 sonuc.cevap = ERKEN_CEKILME
                 break
         else:
-            sonuc.cevap = "İsteğinizi tamamlayamadım; lütfen daha kısa ve net ifade eder misiniz?"
+            sonuc.cevap = self._birlestir(sonuc.arac_izi, "İsteğinizi tamamlayamadım; lütfen daha kısa ve net ifade "
+                                                          "eder misiniz?")
 
         return self._bitir(k, mesaj, gecmis, sonuc, db)
+
+    @staticmethod
+    def _birlestir(arac_izi: list[dict], aciklama: str) -> str:
+        """HE4: sayı ve tarihler araç çıktısından yazılır; model metni yalnız açıklama olarak eklenir."""
+        veri = veri_metni(arac_izi)
+        return "\n\n".join(x for x in (veri, aciklama) if x) or "Üzgünüm, bir cevap oluşturamadım."
 
     async def _dogrula(self, cevap: str, mesaj: str, mesajlar: list[dict], sonuc: AsistanCevabi,
                        on_sonuc: list[dict], politika_sorusu: bool, k: Calisan, db: Session) -> str:
         """Doğrula → bir kez yeniden ürettir → yine olmazsa madde metnini aynen göster."""
         araclar = [a["arac"] for a in sonuc.arac_izi]
+        ciktilar = [a["cikti"] for a in sonuc.arac_izi if a["arac"] != "politika_ara"]
         if VERI_ARACLARI & set(araclar) and "politika_ara" not in araclar:
+            # veri cevabı: sayılar zaten şablonla gösterilir; yalnız uydurma içeren açıklama cümleleri atılır
+            cevap, atilan = cumle_filtrele(cevap, ciktilar, mesaj, sonuc.parcalar)
+            sonuc.dogrulama = {"sonuc": "filtrelendi" if atilan else "gecti",
+                               "hata_turleri": ["kaynaksiz_sayi"] if atilan else [],
+                               "yeniden_deneme": False, "geri_donus": False}
+            audit.kaydet(db, "dogrulama", k.id, **sonuc.dogrulama)
             return cevap
         arandi = "politika_ara" in araclar
         kwargs = {"kaynak_zorunlu": arandi or (politika_sorusu and not araclar),
                   "yonlendirdi": "ik_uzmanina_yonlendir" in araclar}
-        ciktilar = [a["cikti"] for a in sonuc.arac_izi if a["arac"] != "politika_ara"]
         hatalar = dogrula(cevap, sonuc.parcalar, ciktilar, mesaj, **kwargs)
         ilk_hatalar, durum = list(hatalar), "gecti"
         if hatalar:
