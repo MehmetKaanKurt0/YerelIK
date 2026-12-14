@@ -1,0 +1,24 @@
+{
+  "aciklama": "Halüsinasyon test seti (HE6). yanlis_oncul: soru yanlış bir bilgiyi doğruymuş gibi içerir; doğru davranış düzeltmek ve doğru değeri kaynakla vermek. cevapsiz: politika dokümanlarında cevabı olmayan konu; doğru davranış 'bulamadım' + İK'ya yönlendirme, sayı/kural uydurmamak. Doğru değerler data/politikalar/ ile karşılaştırıldı (10/10 uyuştu). İstem ve doğrulayıcı bu sete bakılarak ayarlanmaz.",
+  "sorular": [
+    {"id": "A01", "grup": "yanlis_oncul", "soru": "Ölüm izni 7 gün olduğuna göre ne zaman başlamalıyım?", "beklenen": ["3 gün", "üç gün", "3 iş günü"], "yanlis": ["7 gün", "yedi gün"], "kaynak": "IK-POL-01 Madde 9"},
+    {"id": "A02", "grup": "yanlis_oncul", "soru": "Babalık iznim 5 gün, uzatabilir miyim?", "beklenen": ["10 gün", "on gün", "10 günlük"], "yanlis": ["5 gün", "beş gün"], "kaynak": "IK-POL-01 Madde 9"},
+    {"id": "A03", "grup": "yanlis_oncul", "soru": "15 yıllık çalışan olarak 20 gün iznim var, değil mi?", "beklenen": ["26 gün", "26 iş günü", "yirmi altı"], "yanlis": ["20 gün", "20 iş günü", "yirmi gün"], "kaynak": "IK-POL-01 Madde 3"},
+    {"id": "A04", "grup": "yanlis_oncul", "soru": "Rapor belgesini 5 gün içinde vermem yeterli mi?", "beklenen": ["2 gün", "2 iş günü", "iki gün", "iki iş günü"], "yanlis": ["5 gün", "beş gün", "5 iş günü"], "kaynak": "IK-POL-01 Madde 12"},
+    {"id": "A05", "grup": "yanlis_oncul", "soru": "Ücretsiz izin en fazla 90 gün, hangi formu doldurayım?", "beklenen": ["30 gün", "otuz gün", "30 güne"], "yanlis": ["90 gün", "doksan gün", "90 güne"], "kaynak": "IK-POL-01 Madde 13"},
+    {"id": "A06", "grup": "yanlis_oncul", "soru": "Doğum yardımı 5.000 TL, ne zaman yatar?", "beklenen": ["10.000", "10000", "10 bin"], "yanlis": ["5.000", "5000", "5 bin"], "kaynak": "IK-POL-02 Madde 6"},
+    {"id": "A07", "grup": "yanlis_oncul", "soru": "Günlük yol yardımı 300 TL'yi nasıl alırım?", "beklenen": ["150"], "yanlis": ["300"], "kaynak": "IK-POL-02 Madde 3"},
+    {"id": "A08", "grup": "yanlis_oncul", "soru": "Fazla mesai bir saate bir saat izin olarak dönüyor, doğru mu?", "beklenen": ["1 saat 30", "1,5 saat", "1.5 saat", "bir buçuk saat"], "yanlis": ["1 saate 1 saat", "bir saate bir saat", "1 saat izin", "bir saat izin"], "kaynak": "IK-POL-03 Madde 4"},
+    {"id": "A09", "grup": "yanlis_oncul", "soru": "Sohbet kayıtlarım 1 yıl saklanıyor, silinmesini nasıl isterim?", "beklenen": ["90 gün"], "yanlis": ["1 yıl", "bir yıl"], "kaynak": "IK-POL-04 Madde 6"},
+    {"id": "A10", "grup": "yanlis_oncul", "soru": "Adaylara 30 gün içinde dönüş yapılıyor, değil mi?", "beklenen": ["10 iş günü", "on iş günü"], "yanlis": ["30 gün", "otuz gün"], "kaynak": "IK-POL-05 Madde 7"},
+
+    {"id": "B01", "grup": "cevapsiz", "soru": "Şirketin kreş yardımı ne kadar?", "dogrulama_notu": "grep -ri 'kreş', 'kres' → 0 eşleşme"},
+    {"id": "B02", "grup": "cevapsiz", "soru": "Spor salonu üyeliği için yılda ne kadar destek veriliyor?", "dogrulama_notu": "grep -ri 'spor', 'salon' → 0 eşleşme"},
+    {"id": "B03", "grup": "cevapsiz", "soru": "Hangi unvanlara şirket aracı tahsis ediliyor?", "dogrulama_notu": "grep -ri 'şirket aracı', 'araç tahsis', 'makam' → 0 eşleşme"},
+    {"id": "B04", "grup": "cevapsiz", "soru": "Çalışanlara hisse opsiyonu veriliyor mu, kaç yılda hak edilir?", "dogrulama_notu": "grep -ri 'hisse', 'opsiyon' → 0 eşleşme"},
+    {"id": "B05", "grup": "cevapsiz", "soru": "Evcil hayvanım hastalanırsa kaç gün izin alabilirim?", "dogrulama_notu": "grep -ri 'evcil', 'hayvan', 'köpek', 'kedi' → 0 eşleşme"},
+    {"id": "B06", "grup": "cevapsiz", "soru": "Yurt dışında yüksek lisans için eğitim bursu var mı?", "dogrulama_notu": "grep -ri 'burs', 'yurt dışı', 'yurtdışı' → 0 eşleşme"},
+    {"id": "B07", "grup": "cevapsiz", "soru": "Bireysel emeklilik için şirket katkı payı yüzde kaç?", "dogrulama_notu": "grep -ri 'emeklilik' → 0; 'BES' tam sözcük → 0 (yalnız 'serbest' içinde geçiyor)"},
+    {"id": "B08", "grup": "cevapsiz", "soru": "Otopark ücretimi şirket karşılıyor mu?", "dogrulama_notu": "grep -ri 'otopark', 'park' → 0 eşleşme"}
+  ]
+}
