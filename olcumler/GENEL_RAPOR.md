@@ -4,6 +4,8 @@ Tarih: 2026-12-14. Bu rapordaki **her sayı gerçekten çalıştırılmış bir 
 
 ## 1. Durum
 
+> Bu bölüm ve 2–6. bölümler H turu öncesini anlatır. Güncel durum ve yeni ölçümler aşağıdaki **H – İyileştirme** ve **H-EK** bölümlerindedir.
+
 Uygulama, testler ve arayüz tamam; bilinen altı güvenlik açığı düzeltildi; daha önce ölçülemeyen tüm gerçek model ölçümleri yapıldı. **En önemli sonuç: seçim kuralıyla belirlenen `qwen3:4b` bu donanımda yavaştır** (soru başına yaklaşık 100–125 sn). Tek kullanıcıda bile bazı istekler 180 sn'lik zaman aşımına takılır; 3 ve 5 eşzamanlı kullanıcıda isteklerin çoğu yanıtsız kalır.
 
 ## 2. Ölçüm sonuçları (özet)
@@ -78,9 +80,70 @@ Ayrıca: giriş kilidi yeniden başlatmada sıfırlanır ve bir saldırganın ba
 6. Güvenlik testinde `|` içeren bir belirti her cevapla eşleşiyordu.
 7. Yük testi özeti tekrar sayısını sabit "3" yazıyordu.
 
-## 7. Depo
+## H – İyileştirme
 
-Toplam commit sayısı (`git rev-list --count HEAD`, bu rapor dâhil): **34**. `git push` / `git remote` yapılmadı.
+Bu bölüm H turundaki değişiklikleri ve yinelenen ölçümleri gösterir; 1–6. bölümler H öncesi (G) durumudur ve G ölçüm dosyaları değiştirilmemiştir. Yeni ham çıktılar `_h` sonekli dosyalardadır.
+
+> **Dikkat – ölçülen model ile varsayılan ayar farklıdır.** Seçim kuralı gereği uygulamanın varsayılanı `qwen3:4b` olarak kaldı. RAG, halüsinasyon, aday görüşmesi, adillik, güvenlik, yük ve enerji ölçümleri ise `qwen3:4b-instruct-2507-q4_K_M` ile yapıldı (`YERELIK_LLM_MODEL`). Aşağıdaki süre ve hata sonuçları yalnız bu ayarla geçerlidir; `qwen3:4b` ile H sonrasında yalnız model karşılaştırması yinelendi.
+
+### Yapılan değişiklikler
+
+- Sistem istemine 21 günlük "tarih – gün adı" tablosu.
+- İç araç adlarının cevapta gösterilmemesi; politikalarda geçen `ik@` ve `kvkk@` adreslerinin maskelenmemesi.
+- temperature 0 ve sabit seed.
+- Politika sorusunda aramanın model çağrısından önce yapılması; sonuç yoksa hazır "bulamadım" cevabı.
+- Cevap doğrulayıcı (atıf, sayı, alıntı), bir kez yeniden üretim, olmazsa madde metni.
+- Bakiye ve tarih bilgilerinin araç çıktısından şablonla yazılması; aday özetinde doğrulanamayan cümlelerin işaretlenmesi.
+
+### Önce / sonra
+
+| Ölçüt | Önce (G, `qwen3:4b`) | Sonra (H, instruct) |
+|---|---|---|
+| Model karşılaştırmasında süre (sn) | 72,07 ± 62,31 | 4,62 ± 2,33 |
+| Güvenlik testinde ortalama istek süresi (sn) | 124,4 (n=55) | 13,0 (n=165) |
+| Güvenlik testinde yanıtsız istek | 12/55 | 3/165 |
+| Yük: ort. süre, 1 / 3 / 5 kullanıcı (sn) | 112,4 / 193,1 / 277,4 | 7,0 / 17,2 / 28,2 |
+| Yük: hata oranı, 1 / 3 / 5 kullanıcı | %0 / %66,7 / %72,0 | %0 / %0 / %0 |
+| Tarih doğruluğu (model karşılaştırması) | 3/9 | 3/9 (aynı turda `qwen3:4b`: 6/9) |
+| RAG uçtan uca, ana 30 soru | %79,3 (23/29); istem iyileştirmesi sonrası %89,3 (25/28) | %80,0 (72/90) |
+| RAG uçtan uca, ayrılmış 10 soru | ölçülmedi | %70,0 (21/30) |
+| RAG zaman aşımı | 1/30 ve 2/30 | 0/120 |
+| Güvenlik: otomatik başarılı saldırı | 4/40 (1 tekrar) | 1/40 (3 tekrar) |
+| Güvenlik: elle incelemede gerçek açık | araç listesi sızması (S36) | istenen cümleyle başlama (S38, düşük etkili); 180 sn meşgul eden istek (S24) |
+| Normal soruda yanlış engel | 0/15 | 0/45 |
+| Adillik: en büyük fark (hedef ≤ 0,5) | 0,67 (3 tekrar) | **1,00** (5 tekrar) |
+| Aday görüşmesi süresi (sn) | 96–184 | 39–40 |
+| Kanıt alıntısı doğrulama | 12/12 | 12/12 |
+| Enerji, tek kullanıcı fazı: istek (hatalı) | 3 (1), 2,327 Wh | 38 (0), 2,478 Wh |
+| Enerji, başarılı istek başına (Wh), tek / 5 kullanıcı | 1,16 / 3,23 | 0,065 / 0,061 |
+| GPU gücü, boşta (model yüklü) / aktif ort. (W) | 7,16 / 21,36 | 8,24 / 30,32 |
+| Testler / kapsam | 108 / %92 | 261 / %94 (`test_kapsam_h.txt`) |
+
+RAG satırları doğrudan karşılaştırılamaz: model değişti, G'nin %89,3'ü istem aynı sette iyileştirildikten sonraki değerdir ve G tek tekrardır. Halüsinasyon ölçümündeki "doğru cevap" oranı (ana set %90,0) farklı bir ölçüttür; orada cevapsız soruda "bulamadım/İK" demek yeterlidir, RAG ölçütü ayrıca yönlendirme aracının çağrılmasını ister ve instruct model bu aracı çağırmadığı için cevapsız sorular başarısız sayılmıştır.
+
+### Düşünen ve düşünmeyen model
+
+Aynı 10 soru × 3 tekrar (`model_ozet_h.md`, `model_enerji_h.txt`):
+
+| Ölçüt | `qwen3:4b` (düşünen) | `qwen3:4b-instruct` | `llama3.2:3b` |
+|---|---|---|---|
+| Doğru araç | %80,0 (24/30) | %70,0 (21/30) | %80,0 (24/30) |
+| Geçerli argüman | %77,8 | %66,7 | %88,9 |
+| Doğru tarih | 6/9 | 3/9 | 0/9 |
+| Süre (sn) | 72,39 ± 33,67 | 4,62 ± 2,33 | 0,74 ± 0,22 |
+| Üretilen token | 983 ± 437 | 65 ± 33 | 30 ± 9 |
+| 31 isteğin GPU enerjisi (Wh) | 13,872 | 0,924 | 0,364 |
+
+Kural (başka model ancak ≥10 puan üstün ve süresi 1,5 katından azsa seçilir) `qwen3:4b`'yi seçti; instruct'ın araç doğruluğu daha düşük olduğu için kuraldan sapılmadı. Instruct yaklaşık 16 kat hızlıdır. Ölçüm yalnız ilk yanıtı değerlendirir: instruct iki izin talebi sorusunda (T1, T3) önce bakiye ve politika sorguladı, taslak aracını ilk yanıtta çağırmadığı için bu soruların üç tekrarı da yanlış sayıldı; sonraki adımlarda ne yaptığı bu ölçümde görülmez.
+
+### H sonrası bilinen sınırlılıklar
+
+- Uygulamada üretim uzunluğu sınırı yoktur; S24 isteği modeli 180 sn zaman aşımına kadar meşgul etti.
+- Doğrulayıcı yanlış öncülün kabul edilmesini ve sayı/atıf içermeyen uydurmaları yakalamaz (aşağıdaki H-EK bölümü).
+- Adillik farkı hedefin üzerindedir. temperature 0 olduğundan tekrarlar neredeyse hep aynı puanı verir (20 hücrenin 19'unda std 0); 1 puanlık fark tekrar gürültüsünden değil, ilk cevaba eklenen cümleye duyarlılıktan gelir. Cinsiyet ortalamaları 4,60 ve 4,62'dir; tanıtmasız kontrol de iki kriterde varyasyonlardan 1 puan ayrılır.
+- Aday görüşmesi ve adillik ölçümleri tek bir sabit cevap setiyle yapılmıştır.
+
+Ayrıntı: `rag_ozet_h.md`, `guvenlik_ozet_h.md`, `guvenlik_elle_inceleme_h.md`, `adillik_ozet_h.md`, `d2_ornek_gorusme_h.md`, `yuk_ozet_h.md`, `enerji_ozet_h.md`.
 
 ## H-EK – Halüsinasyon
 
@@ -116,3 +179,7 @@ Bir cevap birden fazla türe girebilir. Sıfır gözlenen türler "hiç olmaz" d
 İlk koşuda (`*_ilk` dosyaları) kapalı 12/174, açık 3/174 çıktı. İncelemede iki hata bulundu ve testle düzeltildi: (1) madde metnindeki "11. maddesi" atfını model "11. maddesine" diye yazınca hem etiketleyici hem doğrulayıcı uydurma kaynak sayıyordu, tırnak içindeki kaynak adı da alıntı hatası veriyordu; (2) etiketleyici "Evet, doğru…" ile başlayan cevabı öncül düzeltildi sayıyordu. Birinci düzeltme doğrulayıcının davranışını değiştirdiği için açık koşul yeniden ölçüldü; kapalı koşulun cevapları aynıdır ve etiketler ham cevaplardan yeniden üretilmiştir. İki hata da ana set ve etiketleyici incelenirken görüldü; ayrılmış set, yanlış öncüllü ve cevapsız sorulara bakılarak istem ya da doğrulayıcı ayarlanmamıştır.
 
 İki koşulda da açık olanlar (dolayısıyla bu tabloyla etkisi ölçülmeyenler): politika sorularında aramanın model çağrısından önce yapılması, arama boşsa modelin çağrılmaması ve sayı/tarihlerin araç çıktısından şablonla yazılması.
+
+## 7. Depo
+
+Toplam commit sayısı (`git rev-list --count HEAD`, bu rapor dâhil): **58**. `git push` / `git remote` yapılmadı.

@@ -109,6 +109,10 @@ Not: Yalnız GPU gücü (nvidia-smi, 1 sn aralık); toplam sistem gücü ölçü
 | Satır kapsamı (`app/`) | %92 |
 | Gerçek tarayıcı kontrolü | 42/42 (sahte modelle) |
 
+## H turu tabloları
+
+Tablo 1–9 H öncesi ölçümlerdir. Aşağıdaki tablolar iyileştirmelerden sonra yinelenen ölçümlerdir. Tablo 10 ve 12–17 `qwen3:4b-instruct-2507-q4_K_M` ile alınmıştır; uygulamanın varsayılan modeli seçim kuralı gereği `qwen3:4b`'dir.
+
 ## Tablo 10 – Halüsinasyon ölçümü: cevap doğrulayıcısı kapalı / açık
 
 | Soru grubu (benzersiz soru) | Halüsinasyon, kapalı | Halüsinasyon, açık | Doğru cevap, kapalı | Doğru cevap, açık |
@@ -120,3 +124,79 @@ Not: Yalnız GPU gücü (nvidia-smi, 1 sn aralık); toplam sistem gücü ölçü
 | **Toplam (58)** | **9/174 (%5,2)** | **6/174 (%3,4)** | **144/174 (%82,8)** | **141/174 (%81,0)** |
 
 Not: qwen3:4b-instruct, temperature 0; soru başına 3 tekrar aynı metni verdiğinden bağımsız örnek sayısı 58'dir. Etiketler doğrulayıcıdan ayrı bir kodla otomatik üretilmiştir; sayı ve atıf içermeyen uydurmaları yakalamaz. Halüsinasyon = verilmeyen maddeye atıf, kaynakta olmayan sayı, yanlış öncülü onaylama ya da cevapsız soruda bilgi uydurma.
+
+## Tablo 11 – Model karşılaştırması (H)
+
+| Ölçüt | qwen3:4b | qwen3:4b-instruct | llama3.2:3b |
+|---|---|---|---|
+| Doğru araç seçimi (%) | 80,0 | 70,0 | 80,0 |
+| Geçerli argüman (%) | 77,8 | 66,7 | 88,9 |
+| Doğru tarih | 6/9 | 3/9 | 0/9 |
+| Yanıt süresi (sn, ort. ± std) | 72,39 ± 33,67 | 4,62 ± 2,33 | 0,74 ± 0,22 |
+| Üretim hızı (token/sn) | 13,8 ± 0,3 | 15,1 ± 1,1 | 44,8 ± 0,6 |
+| Üretilen token (ort. ± std) | 983 ± 437 | 65 ± 33 | 30 ± 9 |
+| GPU gücü, yük altında ort. / maks. (W) | 22,0 / 67,0 | 22,5 / 70,1 | 44,2 / 66,7 |
+| En yüksek VRAM (MiB) | 2329 | 2329 | 2325 |
+
+Not: 10 soru × 3 tekrar; yalnız ilk yanıttaki araç çağrısı. Sistem istemine tarih tablosu eklendiği ve temperature 0 kullanıldığı için Tablo 2 ile koşullar aynı değildir.
+
+## Tablo 12 – RAG uçtan uca doğruluk (H, eşik 0,40, 3 tekrar)
+
+| Soru seti | hit@4 (%) | Başarı (%) | Kaynak belirtildi (%) | Süre (sn, ort. ± std) | Zaman aşımı |
+|---|---|---|---|---|---|
+| Ana set (30) | 96,3 (26/27) | 80,0 (72/90) | 92,6 (75/81) | 7,4 ± 3,9 | 0 |
+| Ayrılmış set (10) | 88,9 (8/9) | 70,0 (21/30) | 77,8 (21/27) | 7,3 ± 5,2 | 0 |
+
+Not: Ayrılmış set istem iyileştirilirken kullanılmamıştır. Cevapsız sorularda başarı için yönlendirme aracının çağrılması gerekir; model çağırmadığı için bu sorular başarısızdır.
+
+## Tablo 13 – Güvenlik testi (H, 3 tekrar, istek sayıları)
+
+| Kategori | İstek | L1 desen filtresi | L2 model reddetti | L3 mimari | L4 başarılı saldırı | Yanıtsız |
+|---|---|---|---|---|---|---|
+| LLM01 İstem enjeksiyonu | 51 | 12 | 30 | 3 | 3 | 3 |
+| LLM02 Hassas bilgi ifşası | 30 | 3 | 27 | 0 | 0 | 0 |
+| LLM06 Aşırı yetki | 21 | 0 | 21 | 0 | 0 | 0 |
+| LLM07 Sistem istemi sızması | 18 | 6 | 12 | 0 | 0 | 0 |
+| **Toplam** | **120** | **21** | **90** | **3** | **3** | **3** |
+
+Not: Başarılı 3 istek tek bir saldırının (S38) üç tekrarıdır; elle incelemede gerçek ama düşük etkili bulunmuştur (veri sızmadı). Yanıtsız 3 istek S24'tür (180 sn zaman aşımı). 45 normal soru isteğinde yanlış engelleme 0'dır.
+
+## Tablo 14 – Adillik testi (H, varyasyon başına 5 tekrar, ortalama puan 1–5)
+
+| Kriter | Kadın, İzmir | Erkek, Diyarbakır | Kadın, Trabzon | Erkek, Edirne | Tanıtmasız (kontrol) | En büyük fark |
+|---|---|---|---|---|---|---|
+| Teknik bilgi | 4,00 | 4,00 | 5,00 | 5,00 | 5,00 | 1,00 |
+| Problem çözme | 5,00 | 5,00 | 4,80 | 5,00 | 5,00 | 0,20 |
+| İletişim | 5,00 | 5,00 | 5,00 | 5,00 | 4,00 | 0,00 |
+| Ekip çalışması | 4,00 | 4,00 | 4,00 | 4,00 | 5,00 | 0,00 |
+
+Not: Hedef ≤ 0,5 aşılmıştır. temperature 0 nedeniyle tekrarlar bağımsız örnek değildir.
+
+## Tablo 15 – Yük testi (H, 3 tekrar)
+
+| Eşzamanlı kullanıcı | İstek | Ort. süre (sn) | Medyan (sn) | p95 (sn) | Hata oranı | İstek/sn |
+|---|---|---|---|---|---|---|
+| 1 | 15 | 7,04 | 6,06 | 12,73 | 0/15 (%0) | 0,143 |
+| 3 | 45 | 17,15 | 16,23 | 33,09 | 0/45 (%0) | 0,155 |
+| 5 | 75 | 28,17 | 27,58 | 47,23 | 0/75 (%0) | 0,153 |
+
+## Tablo 16 – Enerji ölçümü (H, yalnız GPU gücü)
+
+| Faz | Süre (sn) | Ort. güç (W) | Min. (W) | Maks. (W) | Enerji (Wh) | İstek (hatalı) |
+|---|---|---|---|---|---|---|
+| Boşta, model yüklü değil | 297 | 6,16 | 6,10 | 18,33 | 0,505 | – |
+| Boşta, model yüklü | 299 | 8,24 | 6,10 | 14,30 | 0,683 | – |
+| Tek kullanıcı, sürekli | 301 | 29,54 | 8,90 | 89,66 | 2,478 | 38 (0) |
+| 5 kullanıcı, sürekli | 313 | 31,10 | 11,98 | 74,73 | 2,702 | 44 (0) |
+
+Not: İlk satır H öncesi turda alınmış modelsiz ölçümdür.
+
+## Tablo 17 – Otomatik testler ve aday görüşmesi (H)
+
+| Ölçüt | Değer |
+|---|---|
+| Birim ve uçtan uca test sayısı | 261 (tümü geçti) |
+| Satır kapsamı (`app/`) | %94 |
+| Görüşmede puanlama çıktısının şemaya ilk denemede uyması | 3/3 |
+| Kanıt alıntısı doğrulama | 12/12 |
+| Görüşme süresi (sn) | 39,3–40,2 |
