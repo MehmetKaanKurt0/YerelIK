@@ -23,7 +23,8 @@ from pathlib import Path
 
 import httpx
 
-from app.agents.employee import ARACLAR, SISTEM_ISTEMI
+from app.agents.employee import ARACLAR
+from app.agents.employee import sistem_istemi as uygulama_istemi
 from app.config import settings
 from app.metin import sadelestir
 from scripts import guc
@@ -32,7 +33,6 @@ KOK = Path(__file__).resolve().parent.parent
 OLCUM = KOK / "olcumler"
 GUN = {"pazartesi": 0, "sali": 1, "carsamba": 2, "persembe": 3, "cuma": 4}
 _ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-_GUN_ADLARI = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 
 ALANLAR = ["model", "tekrar", "soru_id", "tip", "beklenen_arac", "cagrilan_araclar", "arac_dogru",
            "arguman_gecerli", "tarih_dogru", "toplam_sure_s", "duvar_sure_s", "eval_count", "eval_sure_s",
@@ -74,9 +74,7 @@ def sorulari_olustur(bugun: date) -> list[dict]:
 
 
 def sistem_istemi(bugun: date) -> str:
-    return SISTEM_ISTEMI.format(sirket=settings.company_name, ad="Elif", soyad="Şahin",
-                                unvan="Yazılım Mühendisi", departman="Yazılım",
-                                bugun=bugun.isoformat(), gun=_GUN_ADLARI[bugun.weekday()])
+    return uygulama_istemi("Elif", "Şahin", "Yazılım Mühendisi", "Yazılım", bugun)
 
 
 def _argumanlar(c: dict) -> dict:
