@@ -49,4 +49,4 @@ async def test_uretim_deterministik_ayarlarla_istenir(bicim):
     """HE1: tüm sohbet çağrıları temperature 0 ve sabit seed ile gider."""
     istekler = []
     await _llm({"content": "{}"}, istekler).sohbet([], bicim=bicim)
-    assert istekler[0]["options"] == {"temperature": 0, "seed": 42}
+    assert istekler[0]["options"] == {"temperature": 0, "seed": 42, "num_predict": 1536 if bicim else 512}

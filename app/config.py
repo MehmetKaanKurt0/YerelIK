@@ -33,6 +33,10 @@ class Settings:
     # Deterministik üretim: aynı girdi aynı cevabı verir (ölçülebilirlik, uydurmayı azaltma)
     llm_temperature: float = float(_env("YERELIK_LLM_TEMPERATURE", "0"))
     llm_seed: int = int(_env("YERELIK_LLM_SEED", "42"))
+    # Üretim uzunluğu üst sınırı (token) – sınırsız kaynak tüketimine karşı (OWASP LLM10). Düşünen modellerde
+    # düşünme token'ları da sayılır; öyle bir model kullanılacaksa artırılmalıdır.
+    llm_num_predict: int = int(_env("YERELIK_LLM_NUM_PREDICT", "512"))
+    llm_num_predict_json: int = int(_env("YERELIK_LLM_NUM_PREDICT_JSON", "1536"))  # aday puanlama JSON'u
 
     # "gelistirme" dışındaki her değer (yazım hatası dahil) üretim sayılır (fail-secure)
     ortam: str = field(default_factory=lambda: _env("YERELIK_ORTAM", "gelistirme").strip().lower())

@@ -137,6 +137,10 @@ ERKEN_CEKILME = ("Bu konuda politika dokümanlarında bilgi bulamadım. Sorunuzu
                  "İletmemi ister misiniz?")
 
 
+# I6 – üretim sınırında kesilen cevap gösterilmez
+COK_UZUN = "Cevap çok uzun oldu, sorunuzu daraltır mısınız?"
+
+
 # I4 – sorudaki sayı getirilen maddelerde yoksa model baştan uyarılır
 ONCUL_NOTU = ("Kullanıcının sorusundaki {degerler} değeri dokümanlarda geçmiyor. Bu değeri onaylama; doğru değeri "
               "madde metninden ver.")
@@ -264,6 +268,10 @@ class CalisanAsistani:
             y = await self.llm.sohbet(mesajlar, ARACLAR)
             sonuc.model_sure_s += y.sure_s
             sonuc.uretilen_token += y.uretilen_token
+            if y.kesildi:  # yarım cevap ya da yarım araç çağrısı kullanılmaz
+                audit.kaydet(db, "uretim_siniri", k.id, asama="cevap", token=y.uretilen_token)
+                sonuc.cevap, sonuc.kaynaklar = self._birlestir(sonuc.arac_izi, COK_UZUN), []
+                break
             if not y.arac_cagrilari:
                 cevap = maskele(y.icerik.strip())
                 if self.dogrulayici and cevap:
@@ -345,7 +353,11 @@ class CalisanAsistani:
             sonuc.model_sure_s += y.sure_s
             sonuc.uretilen_token += y.uretilen_token
             cevap = maskele(y.icerik.strip())
-            hatalar = dogrula(cevap, parcalar, ciktilar, mesaj, **kwargs) if cevap else ["bos_cevap"]
+            if y.kesildi:
+                audit.kaydet(db, "uretim_siniri", k.id, asama="yeniden_uretim", token=y.uretilen_token)
+                hatalar = ["kesildi"]
+            else:
+                hatalar = dogrula(cevap, parcalar, ciktilar, mesaj, **kwargs) if cevap else ["bos_cevap"]
             durum = "yeniden_deneme_gecti"
             if hatalar:
                 durum, cevap = "geri_donus", ERKEN_CEKILME

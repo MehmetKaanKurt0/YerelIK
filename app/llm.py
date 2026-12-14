@@ -15,6 +15,7 @@ class LLMYanit:
     uretilen_token: int = 0
     girdi_token: int = 0
     ham: dict | None = None
+    kesildi: bool = False  # üretim uzunluk sınırında yarıda kaldı
 
 
 def _dusunmesiz(metin: str) -> str:
@@ -30,8 +31,9 @@ class OllamaLLM:
         self.transport = transport  # testlerde sahte taşıma
 
     async def sohbet(self, mesajlar: list[dict], araclar: list[dict] | None = None, bicim: str | None = None) -> LLMYanit:
+        sinir = settings.llm_num_predict_json if bicim else settings.llm_num_predict
         govde = {"model": self.model, "messages": mesajlar, "stream": False,
-                 "options": {"temperature": settings.llm_temperature, "seed": settings.llm_seed}}
+                 "options": {"temperature": settings.llm_temperature, "seed": settings.llm_seed, "num_predict": sinir}}
         if araclar:
             govde["tools"] = araclar
         # 'think' sohbette GÖNDERİLMEZ: Ollama düşünme çıktısını ayrı alana koyar ve burada yok sayılır. Yalnız-düşünen
@@ -49,7 +51,8 @@ class OllamaLLM:
                     for tc in msg.get("tool_calls") or []]
         return LLMYanit(icerik=_dusunmesiz(msg.get("content", "") or ""), arac_cagrilari=cagrilar,
                         sure_s=time.perf_counter() - t0, uretilen_token=veri.get("eval_count", 0),
-                        girdi_token=veri.get("prompt_eval_count", 0), ham=veri)
+                        girdi_token=veri.get("prompt_eval_count", 0), ham=veri,
+                        kesildi=veri.get("done_reason") == "length")
 
 
 class SahteLLM:

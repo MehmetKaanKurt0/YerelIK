@@ -211,6 +211,8 @@ class AdayGorusmeAsistani:
             y = await self.llm.sohbet(mesajlar, None, bicim="json")
             sonuc.ham = y.icerik
             try:
+                if y.kesildi:
+                    raise SemaHatasi("Çıktı uzunluk sınırında kesildi; daha kısa yaz")
                 ozet, puanlar = sema_dogrula(json_ayikla(y.icerik), adlar)
             except SemaHatasi as e:
                 sonuc.hata = str(e)
