@@ -13,7 +13,7 @@ from typing import Protocol
 from sqlalchemy.orm import Session
 
 from .. import audit
-from ..dogrulayici import cumle_filtrele, dogrula, supheli_oncul
+from ..dogrulayici import atif_temizle, cekilme_mi, cumle_filtrele, dogrula, supheli_oncul
 from ..sablon import VERI_ARACLARI, veri_metni
 from ..config import settings
 from ..db import Calisan, IkYonlendirme
@@ -268,6 +268,8 @@ class CalisanAsistani:
                 cevap = maskele(y.icerik.strip())
                 if self.dogrulayici and cevap:
                     cevap = await self._dogrula(cevap, mesaj, mesajlar, sonuc, on_sonuc, politika_sorusu, k, db)
+                if cekilme_mi(cevap, mesaj):  # I5: "bulamadım" cevabı ilgisiz kaynak göstermez
+                    cevap, sonuc.kaynaklar = atif_temizle(cevap), []
                 sonuc.cevap = self._birlestir(sonuc.arac_izi, arac_adlarini_gizle(cevap))
                 break
             mesajlar.append({"role": "assistant", "content": y.icerik or "",
@@ -348,8 +350,8 @@ class CalisanAsistani:
             if hatalar:
                 durum, cevap = "geri_donus", ERKEN_CEKILME
                 sonuc.kaynaklar = []
-                if parcalar:
-                    p = max(parcalar, key=lambda x: x.get("skor", 0))
+                p = max(parcalar, key=lambda x: x.get("skor", 0), default=None)
+                if p and p.get("skor", 0) >= settings.geri_donus_esigi:  # ilgisiz madde gösterilmez
                     cevap = maskele(GERI_DONUS.format(metin=p["metin"], kaynak=p["kaynak"], baslik=p.get("baslik", "")))
                     sonuc.kaynaklar = [{"kaynak": p["kaynak"], "baslik": p.get("baslik")}]
             elif not sonuc.kaynaklar:

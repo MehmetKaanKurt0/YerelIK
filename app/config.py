@@ -55,6 +55,9 @@ class Settings:
     # Gömme yokken (yalnız anahtar kelime) skor ölçeği farklıdır; ölçüm: olcumler/rag_ozet.md
     rag_esik_anahtar: float = field(default_factory=lambda: float(_env("YERELIK_RAG_ESIK_ANAHTAR", "0.25")))
     rag_k: int = field(default_factory=lambda: int(_env("YERELIK_RAG_K", "4")))
+    # Doğrulanamayan cevapta madde metni yalnız en iyi parçanın puanı bu değerin üstündeyse gösterilir
+    # (ana setin getirme puanlarından seçildi: olcumler/geri_donus_esigi_i.md)
+    geri_donus_esigi: float = field(default_factory=lambda: float(_env("YERELIK_GERI_DONUS_ESIGI", "0.61")))
 
     # Kişisel veri sayılmayan şirket adresleri (maskelenmez). Alan adının tamamı DEĞİL: çalışan adresleri de aynı
     # alan adındadır. Liste, politika dokümanlarında geçen adresleri kapsamalıdır (testle denetlenir).

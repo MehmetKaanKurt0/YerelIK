@@ -355,6 +355,43 @@ def cumle_filtrele(metin: str, arac_ciktilari: list, soru: str, parcalar: list[d
     return "\n".join(satirlar), atilan
 
 
+# ---------------- "bulamadım" cevabı ----------------
+_IK_BASVUR = re.compile(r"(?:\bik\b|insan kaynakları)[^.\n]{0,30}başvur")
+_KAYNAK_SATIRI = re.compile(r"(?im)[ \t]*[(\[]?[ \t*_>#-]*\b(?:kaynak|doküman|dokuman)[ \t*_]*:.*$")
+
+
+def _cekilme_ifadesi(metin: str) -> bool:
+    k = kucuk(metin)
+    return bool(_BULAMADIM.search(k) or _IK_BASVUR.search(k))
+
+
+def cekilme_mi(cevap: str, soru: str) -> bool:
+    """"Bulamadım / İK'ya başvurun" diyen ve soruda olmayan bir sayı bildirmeyen cevap. Sayı veren cevap bilgi
+    cevabıdır; kaynağı korunur."""
+    return _cekilme_ifadesi(cevap) and not sayilar(cevap) - kaynak_sayilari(soru)
+
+
+def atif_temizle(cevap: str) -> str:
+    """"Kaynak:/Doküman:" satırlarını ve madde atıflarını çıkarır. Atıf taşıyan cümle çekilmeyi söyleyen cümleyse
+    yalnız atıf silinir, değilse cümle atılır."""
+    satirlar = []
+    for cumleler in cumlelere_bol(_KAYNAK_SATIRI.sub("", cevap)):
+        kalan = []
+        for c in cumleler:
+            atiflar = _atiflar(c)
+            if atiflar:
+                if not _cekilme_ifadesi(c):
+                    continue
+                for bas, son in sorted({(a[2], a[3]) for a in atiflar}, reverse=True):
+                    c = c[:bas] + c[son:]
+                c = re.sub(r"\s*[(\[][\s,;:*_'’a-zçğıöşü]{0,6}[)\]]", "", c)
+                c = " ".join(c.split()).replace(" .", ".").replace(" ,", ",")
+            kalan.append(c)
+        if kalan:
+            satirlar.append(" ".join(kalan))
+    return "\n".join(satirlar).strip()
+
+
 DOGRULANAMADI = "⚠ doğrulanamadı"
 
 
