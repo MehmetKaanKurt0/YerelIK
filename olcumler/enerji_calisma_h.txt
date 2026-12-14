@@ -1,0 +1,4 @@
+model: qwen3:4b-instruct-2507-q4_K_M
+Tek kullanıcı sürekli: 38 istek
+5 kullanıcı sürekli: 44 istek
+Özet: C:\Users\User\Desktop\Tasarım\olcumler\enerji_ozet_h.md

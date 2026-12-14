@@ -1,0 +1,11 @@
+model: qwen3:4b-instruct-2507-q4_K_M
+seviye 1 tekrar 1: 5 istek, 38.6 sn
+seviye 1 tekrar 2: 5 istek, 33.6 sn
+seviye 1 tekrar 3: 5 istek, 33.3 sn
+seviye 3 tekrar 1: 15 istek, 99.7 sn
+seviye 3 tekrar 2: 15 istek, 97.1 sn
+seviye 3 tekrar 3: 15 istek, 94.6 sn
+seviye 5 tekrar 1: 25 istek, 174.1 sn
+seviye 5 tekrar 2: 25 istek, 159.6 sn
+seviye 5 tekrar 3: 25 istek, 158.0 sn
+Özet: C:\Users\User\Desktop\Tasarım\olcumler\yuk_ozet_h.md
