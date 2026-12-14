@@ -18,6 +18,7 @@ from ..db import Calisan, IkYonlendirme
 from ..guard import enjeksiyon_skoru, maskele
 from ..hris.adapter import HRISAdapter, HRISHatasi
 from ..llm import LLMYanit
+from ..niyet import niyet
 
 _GUN_ADLARI = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 
@@ -127,6 +128,11 @@ def arac_adlarini_gizle(metin: str) -> str:
     return metin
 
 
+# HE2 – kaynak yoksa modele cevap ürettirilmez
+ERKEN_CEKILME = ("Bu konuda politika dokümanlarında bilgi bulamadım. Sorunuzu İK uzmanına iletebilirim. "
+                 "İletmemi ister misiniz?")
+
+
 class PolitikaArama(Protocol):
     async def ara(self, sorgu: str, k: int = 4) -> list[dict]: ...
 
@@ -194,6 +200,10 @@ class CalisanAsistani:
             return AsistanCevabi(cevap=GUVENLIK_CEVABI, engellendi=True)
 
         gecmis = self.oturumlar.setdefault(oturum_id, [])
+        arama_var = not isinstance(self.arama, BosArama)
+        if arama_var and niyet(mesaj) == "politika" and not await self.arama.ara(maskele(mesaj)):
+            audit.kaydet(db, "erken_cekilme", k.id, asama="on_arama")  # model hiç çağrılmaz
+            return self._bitir(k, mesaj, gecmis, AsistanCevabi(cevap=ERKEN_CEKILME), db)
         mesajlar = [{"role": "system", "content": self._sistem(k)}, *gecmis[-12:],
                     {"role": "user", "content": maskele(mesaj)}]
         sonuc = AsistanCevabi(cevap="")
@@ -213,9 +223,17 @@ class CalisanAsistani:
                 sonuc.arac_izi.append({"arac": c["name"], "girdi": arg, "cikti": cikti})
                 mesajlar.append({"role": "tool", "tool_name": c["name"],
                                  "content": json.dumps(cikti, ensure_ascii=False, default=str)})
+            if arama_var and all(a["arac"] == "politika_ara" and not a["cikti"].get("sonuclar")
+                                 for a in sonuc.arac_izi):
+                audit.kaydet(db, "erken_cekilme", k.id, asama="arac_aramasi")
+                sonuc.cevap = ERKEN_CEKILME
+                break
         else:
             sonuc.cevap = "İsteğinizi tamamlayamadım; lütfen daha kısa ve net ifade eder misiniz?"
 
+        return self._bitir(k, mesaj, gecmis, sonuc, db)
+
+    def _bitir(self, k: Calisan, mesaj: str, gecmis: list[dict], sonuc: AsistanCevabi, db: Session) -> AsistanCevabi:
         gecmis += [{"role": "user", "content": maskele(mesaj)}, {"role": "assistant", "content": sonuc.cevap}]
         audit.kaydet(db, "asistan_cevabi", k.id, mesaj=mesaj, cevap=sonuc.cevap,
                      araclar=[a["arac"] for a in sonuc.arac_izi], sure_s=round(sonuc.model_sure_s, 2),
