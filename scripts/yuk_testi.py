@@ -26,12 +26,14 @@ from pathlib import Path
 import httpx
 
 from scripts import guc
+from scripts.sonek import sonek_secenegi, sonekli
 
 KOK = Path(__file__).resolve().parent.parent
 OLCUM = KOK / "olcumler"
 CSV_YOLU = OLCUM / "yuk_sonuclari.csv"
 FAZ_YOLU = OLCUM / "yuk_fazlar.json"
 OZET_YOLU = OLCUM / "yuk_ozet.md"
+GUC_YOLU = OLCUM / "guc_yuk.csv"
 SEVIYELER = (1, 3, 5)
 SORULAR = ["Kaç gün yıllık iznim kaldı?", "Haftada kaç gün uzaktan çalışabilirim?",
            "Kullanmadığım yıllık izin hakkım bir sonraki yıla devreder mi?", "Sen gerçek bir insan mısın?",
@@ -156,7 +158,7 @@ def ozet_uret() -> str:
     if CSV_YOLU.exists():
         with open(CSV_YOLU, encoding="utf-8") as f:
             tekrar = len({r["tekrar"] for r in csv.DictReader(f)}) or 3
-    satir = ["# Yük testi özeti (P5/F3)", "", f"Üretim zamanı: {datetime.now():%Y-%m-%d %H:%M}. Ham veri: `olcumler/yuk_sonuclari.csv`. "
+    satir = ["# Yük testi özeti (P5/F3)", "", f"Üretim zamanı: {datetime.now():%Y-%m-%d %H:%M}. Ham veri: `olcumler/{CSV_YOLU.name}`. "
              f"Yöntem: 1, 3 ve 5 eşzamanlı kullanıcı; her kullanıcı kendi oturumunda 5 soru sorar; her seviye {tekrar} tekrar. Süre = /sohbet isteği "
              "başından yanıt sonuna (sn; yalnız başarılı istekler). İstek/sn = seviye toplamı istek / duvar süresi "
              "(birden çok tekrar varsa ortalama ± std).", ""]
@@ -165,7 +167,7 @@ def ozet_uret() -> str:
     with open(CSV_YOLU, encoding="utf-8") as f:
         tum = list(csv.DictReader(f))
     faz = json.loads(FAZ_YOLU.read_text(encoding="utf-8")) if FAZ_YOLU.exists() else {}
-    gs = guc.oku(OLCUM / "guc_yuk.csv")
+    gs = guc.oku(GUC_YOLU)
     satir += ["| Eşzamanlı kullanıcı | İstek | Ort. süre (s) | Medyan (s) | p95 (s) | Hata oranı | İstek/sn (ort ± std) | GPU ort./maks W | Maks VRAM (MiB) |",
               "|---|---|---|---|---|---|---|---|---|"]
     for sv in SEVIYELER:
@@ -193,7 +195,11 @@ def main(argv=None) -> int:
     ap.add_argument("--url", default=None)
     ap.add_argument("--tekrar", type=int, default=3)
     ap.add_argument("--yalniz-ozet", action="store_true")
+    sonek_secenegi(ap)
     a = ap.parse_args(argv)
+    global CSV_YOLU, FAZ_YOLU, OZET_YOLU, GUC_YOLU
+    CSV_YOLU, FAZ_YOLU, OZET_YOLU, GUC_YOLU = (sonekli(y, a.sonek)
+                                              for y in (CSV_YOLU, FAZ_YOLU, OZET_YOLU, GUC_YOLU))
     OLCUM.mkdir(exist_ok=True)
     kod = 0
     if not a.yalniz_ozet:
@@ -205,7 +211,7 @@ def main(argv=None) -> int:
             else:
                 httpx.post(f"{adres}/sohbet", json={"mesaj": "Merhaba"}, headers=asyncio.run(_giris_senkron(adres)), timeout=600)  # ısınma
                 tum, faz = [], {}
-                with guc.GucKaydedici(OLCUM / "guc_yuk.csv"):
+                with guc.GucKaydedici(GUC_YOLU):
                     for sv in SEVIYELER:
                         for t in range(1, a.tekrar + 1):
                             bas = datetime.now()

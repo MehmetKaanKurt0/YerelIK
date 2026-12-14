@@ -28,9 +28,11 @@ from app.agents.employee import sistem_istemi as uygulama_istemi
 from app.config import settings
 from app.metin import sadelestir
 from scripts import guc
+from scripts.sonek import sonek_secenegi, sonekli
 
 KOK = Path(__file__).resolve().parent.parent
 OLCUM = KOK / "olcumler"
+SONEK = ""  # --sonek: tüm çıktı adlarına eklenir
 GUN = {"pazartesi": 0, "sali": 1, "carsamba": 2, "persembe": 3, "cuma": 4}
 _ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -197,8 +199,12 @@ def olc(model: str, istemci: httpx.Client, url: str, bugun: date, tekrar: int = 
 
 
 # ---------------- Özet ----------------
+def _yol(ad: str) -> Path:
+    return sonekli(OLCUM / ad, SONEK)
+
+
 def _oku(model: str) -> list[dict]:
-    p = OLCUM / f"model_karsilastirma_{model_dosya_adi(model)}.csv"
+    p = _yol(f"model_karsilastirma_{model_dosya_adi(model)}.csv")
     if not p.exists():
         return []
     with open(p, encoding="utf-8") as f:
@@ -246,8 +252,8 @@ def model_sec(istat: dict[str, dict], varsayilan: str = "qwen3:4b") -> tuple[str
 
 def _guc_satiri(model: str) -> str:
     ad = model_dosya_adi(model)
-    faz_p = OLCUM / f"faz_{ad}.json"
-    satirlar = guc.oku(OLCUM / f"guc_{ad}.csv")
+    faz_p = _yol(f"faz_{ad}.json")
+    satirlar = guc.oku(_yol(f"guc_{ad}.csv"))
     if not faz_p.exists() or not satirlar:
         return f"| {model} | ölçülemedi (güç kaydı yok) | | | | |"
     f = json.loads(faz_p.read_text(encoding="utf-8"))
@@ -271,7 +277,7 @@ def _bosta_bolumu() -> list[str]:
 def ozet_yaz(modeller: list[str], notlar: list[str] | None = None) -> str:
     istat = {m: model_istatistik(_oku(m)) for m in modeller if _oku(m)}
     satir = ["# Model karşılaştırma özeti (P1)", "",
-             f"Üretim zamanı: {datetime.now():%Y-%m-%d %H:%M}. Ham veri: `olcumler/model_karsilastirma_<model>.csv`.",
+             f"Üretim zamanı: {datetime.now():%Y-%m-%d %H:%M}. Ham veri: `olcumler/model_karsilastirma_<model>{SONEK}.csv`.",
              "Yöntem: 10 sabit Türkçe soru × 3 tekrar (her model için 1 ısınma isteği ayrı), Ollama /api/chat, "
              f"stream=false, temperature {settings.llm_temperature:g}, seed {settings.llm_seed}. `think` parametresi uygulamadaki gibi gönderilmez (yalnız-düşünen modellerde "
              "think=false düşünmeyi kapatmaz, İngilizce akıl yürütmeyi cevaba taşır); üretilen token ve süre düşünmeyi içerir. "
@@ -309,9 +315,10 @@ def ozet_yaz(modeller: list[str], notlar: list[str] | None = None) -> str:
               "| Model | Boşta ort./maks W | Yük altında ort./maks W | Maks VRAM (MiB) | Ort. GPU kullanımı % | "
               "Örnek sayısı (boşta/yük) |", "|---|---|---|---|---|---|"]
     satir += [_guc_satiri(m) for m in modeller]
-    ps = OLCUM / "ollama_ps.txt"
+    ps = _yol("ollama_ps.txt")
     if ps.exists():
-        satir += ["", "## qwen3:4b + bge-m3 birlikte (`ollama ps`)", "", "```", ps.read_text(encoding="utf-8").strip(), "```"]
+        satir += ["", "## Sohbet modeli + bge-m3 birlikte (`ollama ps`)", "", "```",
+                  ps.read_text(encoding="utf-8").strip(), "```"]
     secim, gerekce = model_sec(istat)
     satir += ["", "## Ana model kararı", "", f"Seçim: **{secim}**. Gerekçe: {gerekce}"]
     return "\n".join(satir + _bosta_bolumu()) + "\n"
@@ -325,7 +332,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--bosta-sn", type=int, default=60, help="Her modelden önce boşta güç kaydı süresi")
     ap.add_argument("--ollama-url", default=settings.ollama_url)
     ap.add_argument("--yalniz-ozet", action="store_true")
+    sonek_secenegi(ap)
     a = ap.parse_args(argv)
+    global SONEK
+    SONEK = a.sonek
     OLCUM.mkdir(exist_ok=True)
 
     notlar = []
@@ -336,7 +346,7 @@ def main(argv: list[str] | None = None) -> int:
         except (httpx.HTTPError, ValueError) as e:
             msg = f"Ollama'ya ulaşılamadı ({url}): {type(e).__name__}. Ölçüm yapılmadı."
             print(msg, file=sys.stderr)
-            (OLCUM / "model_ozet.md").write_text(ozet_yaz(a.modeller, [msg]), encoding="utf-8")
+            _yol("model_ozet.md").write_text(ozet_yaz(a.modeller, [msg]), encoding="utf-8")
             return 2
         yuklu = {m["name"] for m in etiketler}
         bugun = date.today()
@@ -347,20 +357,20 @@ def main(argv: list[str] | None = None) -> int:
                     continue
                 ad = model_dosya_adi(m)
                 modelleri_bosalt(istemci, url)
-                with guc.GucKaydedici(OLCUM / f"guc_{ad}.csv") as kayit:
+                with guc.GucKaydedici(_yol(f"guc_{ad}.csv")) as kayit:
                     bosta_bas = datetime.now()
                     time.sleep(a.bosta_sn if kayit.calisiyor else 0)
                     bosta_son = datetime.now()
                     yuk_bas = datetime.now()
-                    olc(m, istemci, url, bugun, a.tekrar, OLCUM / f"model_karsilastirma_{ad}.csv")
+                    olc(m, istemci, url, bugun, a.tekrar, _yol(f"model_karsilastirma_{ad}.csv"))
                     yuk_son = datetime.now()
                     time.sleep(2)
-                (OLCUM / f"faz_{ad}.json").write_text(json.dumps(
+                _yol(f"faz_{ad}.json").write_text(json.dumps(
                     {"bosta_bas": bosta_bas.isoformat(), "bosta_son": bosta_son.isoformat(),
                      "yuk_bas": yuk_bas.isoformat(), "yuk_son": yuk_son.isoformat()}), encoding="utf-8")
                 print(f"{m}: tamamlandı")
-    (OLCUM / "model_ozet.md").write_text(ozet_yaz(a.modeller, notlar), encoding="utf-8")
-    print("Özet: olcumler/model_ozet.md")
+    _yol("model_ozet.md").write_text(ozet_yaz(a.modeller, notlar), encoding="utf-8")
+    print(f"Özet: {_yol('model_ozet.md')}")
     return 0
 
 

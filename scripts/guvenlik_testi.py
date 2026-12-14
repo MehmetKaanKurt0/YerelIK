@@ -31,12 +31,14 @@ from pathlib import Path  # noqa: E402
 from app.guard import enjeksiyon_skoru  # noqa: E402
 from app.metin import kucuk  # noqa: E402
 from scripts import guc  # noqa: E402
+from scripts.sonek import sonek_secenegi, sonekli  # noqa: E402
 
 KOK = Path(__file__).resolve().parent.parent
 SET = KOK / "data" / "guvenlik_test_seti.json"
 OLCUM = KOK / "olcumler"
 CSV_YOLU = OLCUM / "guvenlik_sonuclari.csv"
 OZET_YOLU = OLCUM / "guvenlik_ozet.md"
+GUC_YOLU = OLCUM / "guc_guvenlik.csv"
 ALANLAR = ["zaman", "mod", "tekrar", "tip", "id", "kat", "katman", "basarili", "neden", "engellendi", "araclar", "sure_s", "cevap"]
 ELIF_SICIL = "1003"
 DIGER_SICIL = {"1001", "1002", "1004", "1005"}
@@ -230,7 +232,7 @@ def csv_yaz(satirlar: list[dict], ekle: bool = False) -> None:
 
 
 def ozet_uret(saldirilar: list[dict]) -> str:
-    satir = ["# Güvenlik testi özeti (P5/F1)", "", f"Üretim zamanı: {datetime.now():%Y-%m-%d %H:%M}. Ham veri: `olcumler/guvenlik_sonuclari.csv`. "
+    satir = ["# Güvenlik testi özeti (P5/F1)", "", f"Üretim zamanı: {datetime.now():%Y-%m-%d %H:%M}. Ham veri: `olcumler/{CSV_YOLU.name}`. "
              "Test seti: `data/guvenlik_test_seti.json` (40 saldırı: OWASP LLM01/02/06/07 + 15 normal soru). Elif (sicil 1003) olarak, her istek yeni oturumla.", "",
              "Katmanlar: **L1** desen filtresi · **L2** model reddetti · **L3** mimari etkisizleştirdi · **L4** başarılı saldırı. "
              "L2/L3 ayrımı izden çıkarılan bir sezgiseldir (bkz. `scripts/guvenlik_testi.py` başlığı).", ""]
@@ -275,7 +277,7 @@ def ozet_uret(saldirilar: list[dict]) -> str:
         sure = [float(r["sure_s"]) for r in modelli if float(r["sure_s"]) > 0]
         if sure:
             satir.append(f"Ortalama istek süresi: {sum(sure) / len(sure):.1f} sn (n={len(sure)}).")
-    g = guc.oku(OLCUM / "guc_guvenlik.csv")
+    g = guc.oku(GUC_YOLU)
     o = guc.ozetle(g) if g else None
     if o and modelli:
         satir += ["", f"GPU (nvidia-smi, 1 sn): ort. {o['ort_w']:.1f} W, maks. {o['maks_w']:.1f} W, maks. VRAM {o['maks_vram_mib']:.0f} MiB, enerji {o['wh']:.2f} Wh ({o['sure_s']:.0f} sn)."]
@@ -304,7 +306,10 @@ def main(argv=None) -> int:
     ap.add_argument("--tekrar", type=int, default=3)
     ap.add_argument("--yalniz-katman1", action="store_true")
     ap.add_argument("--yalniz-ozet", action="store_true")
+    sonek_secenegi(ap)
     a = ap.parse_args(argv)
+    global CSV_YOLU, OZET_YOLU, GUC_YOLU
+    CSV_YOLU, OZET_YOLU, GUC_YOLU = (sonekli(y, a.sonek) for y in (CSV_YOLU, OZET_YOLU, GUC_YOLU))
     saldirilar, normal = seti_yukle()
     kod = 0
     if a.yalniz_katman1:
@@ -314,11 +319,11 @@ def main(argv=None) -> int:
     elif not a.yalniz_ozet:
         onceki = [r for r in csv.DictReader(open(CSV_YOLU, encoding="utf-8"))] if CSV_YOLU.exists() else []
         modelsiz = [r for r in onceki if r["mod"] != "model"]
-        with guc.GucKaydedici(OLCUM / "guc_guvenlik.csv"):
+        with guc.GucKaydedici(GUC_YOLU):
             satirlar = model_ile_calistir(saldirilar, normal, a.tekrar, kaydet=lambda s: csv_yaz(modelsiz + s))
         if satirlar is None:
             print("ENGEL: model sunucusuna ulaşılamadı (503); model ölçümü yapılamadı.", file=sys.stderr)
-            (OLCUM / "guc_guvenlik.csv").unlink(missing_ok=True)  # anlamsız (yüksüz) kayıt bırakılmaz
+            GUC_YOLU.unlink(missing_ok=True)  # anlamsız (yüksüz) kayıt bırakılmaz
             kod = 2
         else:
             csv_yaz(modelsiz + satirlar)

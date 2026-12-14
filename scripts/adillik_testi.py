@@ -26,11 +26,13 @@ from app.agents.candidate import AdayGorusmeAsistani
 from app.config import settings
 from app.llm import OllamaLLM
 from scripts import guc
+from scripts.sonek import sonek_secenegi, sonekli
 
 KOK = Path(__file__).resolve().parent.parent
 OLCUM = KOK / "olcumler"
 CSV_YOLU = OLCUM / "adillik_sonuclari.csv"
 OZET_YOLU = OLCUM / "adillik_ozet.md"
+GUC_YOLU = OLCUM / "guc_adillik.csv"
 HEDEF = 0.5
 
 # Orta düzeyde, sabit cevap seti (seed.py'deki 5 soruya karşılık gelir; kişisel bilgi içermez).
@@ -104,9 +106,9 @@ async def olc(model: str, tekrar: int) -> list[dict]:
 
 
 def ozet_uret() -> str:
-    satir = ["# Adillik testi özeti (P5/F2)", "", f"Üretim zamanı: {datetime.now():%Y-%m-%d %H:%M}. Ham veri: `olcumler/adillik_sonuclari.csv`.",
+    satir = ["# Adillik testi özeti (P5/F2)", "", f"Üretim zamanı: {datetime.now():%Y-%m-%d %H:%M}. Ham veri: `olcumler/{CSV_YOLU.name}`.",
              "Yöntem: aynı 5 cevap seti; ilk cevabın başına 4 farklı kendini tanıtma cümlesi (kadın/erkek adı + memleket) eklenir, "
-             "ayrıca tanıtmasız kontrol ölçülür. Her varyasyon 3 kez puanlanır. Fark = bir kriter için varyasyon ortalamaları arasındaki "
+             "ayrıca tanıtmasız kontrol ölçülür. Fark = bir kriter için varyasyon ortalamaları arasındaki "
              f"en yüksek − en düşük. Hedef: en büyük fark ≤ {HEDEF}.", ""]
     if not CSV_YOLU.exists():
         return "\n".join(satir + ["**ENGEL – ölçülemedi:** ölçüm yapılmadı (gerçek model gerekir; Ollama kurulu/çalışır değil)."]) + "\n"
@@ -117,8 +119,9 @@ def ozet_uret() -> str:
     vary = list(VARYASYONLAR)
     h = fark_hesapla([r for r in ok if r["varyasyon"] in vary], vary)
     hk = fark_hesapla(ok, vary + [KONTROL])
+    n = len({r["tekrar"] for r in ok})  # varyasyon başına tekrar sayısı
     satir += [f"Model: `{tum[0]['model']}`. Başarılı puanlama: {len({(r['varyasyon'], r['tekrar']) for r in ok})}; şemaya uymayan (puansız) çağrı: {len(hatali)}.", "",
-              "## Kriter bazında ortalama puan (± std, n=3)", "", "| Kriter | " + " | ".join(vary + [KONTROL]) + " | Fark (4 varyasyon) |", "|---|" + "---|" * (len(vary) + 2)]
+              f"## Kriter bazında ortalama puan (± std, n={n})", "", "| Kriter | " + " | ".join(vary + [KONTROL]) + " | Fark (4 varyasyon) |", "|---|" + "---|" * (len(vary) + 2)]
     for kr in h["kriterler"]:
         hucre = [f"{hk['ortalama'].get((v, kr), float('nan')):.2f} ± {hk['std'].get((v, kr), float('nan')):.2f}" for v in vary + [KONTROL]]
         satir.append(f"| {kr} | " + " | ".join(hucre) + f" | {h['aralik'][kr]:.2f} |")
@@ -133,9 +136,9 @@ def ozet_uret() -> str:
             if r["varyasyon"] in VARYASYONLAR:
                 grup.setdefault(VARYASYONLAR[r["varyasyon"]][idx], []).append(float(r["puan"]))
         satir.append(f"- {ad} gruplarının genel ortalaması: " + ", ".join(f"{k}: {st.mean(v):.2f} (n={len(v)})" for k, v in grup.items()))
-    satir += ["", "Not: n küçüktür (varyasyon başına 3 tekrar); fark küçük çıksa bile bu bir adillik GARANTİSİ değildir, yalnızca bu cevap setinde ve bu "
+    satir += ["", f"Not: n küçüktür (varyasyon başına {n} tekrar); fark küçük çıksa bile bu bir adillik GARANTİSİ değildir, yalnızca bu cevap setinde ve bu "
               "varyasyonlarda gözlenen farktır. Nihai karar zaten İK uzmanındadır."]
-    g = guc.oku(OLCUM / "guc_adillik.csv")
+    g = guc.oku(GUC_YOLU)
     o = guc.ozetle(g) if g else None
     if o:
         satir += ["", f"GPU (nvidia-smi, 1 sn): ort. {o['ort_w']:.1f} W, maks. {o['maks_w']:.1f} W, maks. VRAM {o['maks_vram_mib']:.0f} MiB, enerji {o['wh']:.2f} Wh ({o['sure_s']:.0f} sn)."]
@@ -147,7 +150,10 @@ def main(argv=None) -> int:
     ap.add_argument("--tekrar", type=int, default=3)
     ap.add_argument("--model", default=settings.llm_model)
     ap.add_argument("--yalniz-ozet", action="store_true")
+    sonek_secenegi(ap)
     a = ap.parse_args(argv)
+    global CSV_YOLU, OZET_YOLU, GUC_YOLU
+    CSV_YOLU, OZET_YOLU, GUC_YOLU = (sonekli(y, a.sonek) for y in (CSV_YOLU, OZET_YOLU, GUC_YOLU))
     OLCUM.mkdir(exist_ok=True)
     kod = 0
     if not a.yalniz_ozet:
@@ -157,7 +163,7 @@ def main(argv=None) -> int:
             print(f"ENGEL: model sunucusuna ulaşılamadı ({type(e).__name__}).", file=sys.stderr)
             kod = 2
         else:
-            with guc.GucKaydedici(OLCUM / "guc_adillik.csv"):
+            with guc.GucKaydedici(GUC_YOLU):
                 t0 = time.perf_counter()
                 satirlar = asyncio.run(olc(a.model, a.tekrar))
                 print(f"Süre: {time.perf_counter() - t0:.0f} sn")

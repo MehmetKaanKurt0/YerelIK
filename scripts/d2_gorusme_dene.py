@@ -26,6 +26,7 @@ from app.agents.candidate import AdayGorusmeAsistani  # noqa: E402
 from app.config import settings  # noqa: E402
 from app.db import Aday, DenetimKaydi, Gorusme, PuanOnerisi, SessionLocal, init_db  # noqa: E402
 from app.llm import OllamaLLM  # noqa: E402
+from scripts.sonek import sonek_secenegi, sonekli  # noqa: E402
 from sqlalchemy import select  # noqa: E402
 
 OLCUM = Path(__file__).resolve().parent.parent / "olcumler"
@@ -103,7 +104,7 @@ def rapor(model: str, kosular: list[dict]) -> str:
     o = oranlar(kosular)
     satir = ["# D2 örnek görüşme (gerçek model)", "",
              f"Zaman: {datetime.now():%Y-%m-%d %H:%M} · Model: `{model}` · Koşu sayısı: {o['kosu']} (aynı sabit cevaplar). "
-             "Ham veri: `olcumler/d2_sonuclari.csv`.", "", "## Oranlar", "",
+             f"Ham veri: `olcumler/{CSV_YOLU.name}`.", "", "## Oranlar", "",
              "| Ölçüt | Sonuç |", "|---|---|",
              f"| Puanlama çıktısı şemaya ilk denemede uydu | {_yuzde(o['ilk_denemede'], o['kosu'])} |",
              f"| Şemaya uydu (en fazla 2 yeniden deneme dahil) | {_yuzde(o['sonunda'], o['kosu'])} |",
@@ -134,12 +135,12 @@ def csv_yaz(model: str, kosular: list[dict]) -> None:
                             "kanit": p["kanit"], "gerekce": p["gerekce"], "puanlama_notu": r["not"]})
 
 
-async def calistir(tekrar: int) -> int:
+async def calistir(tekrar: int, model: str | None = None) -> int:
     init_db()
     with SessionLocal() as db:
         seed.yukle(db)
         seed.aday_yukle(db)
-    llm = OllamaLLM()
+    llm = OllamaLLM(model)
     ajan = AdayGorusmeAsistani(llm)
     await llm.sohbet([{"role": "user", "content": "Merhaba"}])  # ısınma: model yükleme süresi ölçüme girmesin
     kosular = []
@@ -156,7 +157,11 @@ async def calistir(tekrar: int) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tekrar", type=int, default=3)
+    ap.add_argument("--model", default=None)
+    sonek_secenegi(ap)
     a = ap.parse_args(argv)
+    global CIKTI, CSV_YOLU
+    CIKTI, CSV_YOLU = sonekli(CIKTI, a.sonek), sonekli(CSV_YOLU, a.sonek)
     try:
         httpx.get(f"{settings.ollama_url}/api/tags", timeout=5).raise_for_status()
     except httpx.HTTPError as e:
@@ -165,7 +170,7 @@ def main(argv=None) -> int:
                          encoding="utf-8")
         print("ENGEL: Ollama'ya ulaşılamadı", file=sys.stderr)
         return 2
-    return asyncio.run(calistir(a.tekrar))
+    return asyncio.run(calistir(a.tekrar, a.model))
 
 
 if __name__ == "__main__":

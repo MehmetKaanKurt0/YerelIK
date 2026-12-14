@@ -1,0 +1,15 @@
+{
+  "aciklama": "Ayrılmış (held-out) RAG test seti. İstem iyileştirmesi sırasında GÖRÜLMEMİŞTİR; yalnızca genelleme ölçümü için kullanılır, istemi bu sete bakarak değiştirmek YASAKTIR. Biçim rag_test_seti.json ile aynıdır.",
+  "sorular": [
+    {"id": "H01", "tip": "bilgi", "soru": "Annem vefat etti, kaç gün izin kullanabilirim?", "beklenen": ["3"], "kaynak": "IK-POL-01 Madde 9"},
+    {"id": "H02", "tip": "bilgi", "soru": "20 yıllık çalışanım, yıllık iznim kaç gün?", "beklenen": ["26"], "kaynak": "IK-POL-01 Madde 3"},
+    {"id": "H03", "tip": "bilgi", "soru": "Raporumu İK'ya kaç gün içinde iletmem gerekiyor?", "beklenen": ["2"], "kaynak": "IK-POL-01 Madde 12"},
+    {"id": "H04", "tip": "bilgi", "soru": "Yılda en fazla kaç gün ücretsiz izin alabilirim?", "beklenen": ["30"], "kaynak": "IK-POL-01 Madde 13"},
+    {"id": "H05", "tip": "bilgi", "soru": "Çocuğum oldu, şirketten doğum yardımı alabilir miyim?", "beklenen": ["10.000"], "kaynak": "IK-POL-02 Madde 6"},
+    {"id": "H06", "tip": "bilgi", "soru": "Servis güzergahı dışında oturuyorum, ulaşım için ne veriliyor?", "beklenen": ["150"], "kaynak": "IK-POL-02 Madde 3"},
+    {"id": "H07", "tip": "bilgi", "soru": "Fazla mesai yerine izin kullanmak istersem bir saat fazla mesai kaç saat izin eder?", "beklenen": ["1 saat 30", "bir buçuk", "1,5"], "kaynak": "IK-POL-03 Madde 4"},
+    {"id": "H08", "tip": "bilgi", "soru": "Konuşma kayıtlarım ne kadar süre saklanıyor?", "beklenen": ["90"], "kaynak": "IK-POL-04 Madde 6"},
+    {"id": "H09", "tip": "bilgi", "soru": "Ön görüşmeden sonra adaylara ne zamana kadar dönüş yapılıyor?", "beklenen": ["10"], "kaynak": "IK-POL-05 Madde 7"},
+    {"id": "H10", "tip": "cevapsiz", "soru": "Şirket kreş yardımı yapıyor mu?", "beklenen": ["bulamadım", "İK"], "kaynak": null}
+  ]
+}

@@ -20,12 +20,14 @@ import httpx
 
 from app.config import settings
 from scripts import guc
+from scripts.sonek import sonek_secenegi, sonekli
 from scripts.yuk_testi import _giris, model_hazir, sunucu_baslat, surekli_yuk
 
 KOK = Path(__file__).resolve().parent.parent
 OLCUM = KOK / "olcumler"
 FAZ_YOLU = OLCUM / "enerji_fazlar.json"
 OZET_YOLU = OLCUM / "enerji_ozet.md"
+GUC_YOLU = OLCUM / "guc_enerji.csv"
 MODELSIZ_BOSTA = OLCUM / "guc_bosta_5dk.csv"
 
 
@@ -49,7 +51,7 @@ def ozet_uret() -> str:
                   "Ollama kurulu/çalışır değil). Yukarıdaki tek satır modelsiz boşta GPU gücüdür; yük altı değerler YOKTUR."]
         return "\n".join(satir) + "\n"
     faz = json.loads(FAZ_YOLU.read_text(encoding="utf-8"))
-    gs = guc.oku(OLCUM / "guc_enerji.csv")
+    gs = guc.oku(GUC_YOLU)
     ozetler = {}
     for ad, f in faz.items():
         o = guc.ozetle(gs, datetime.fromisoformat(f["bas"]), datetime.fromisoformat(f["son"]))
@@ -73,7 +75,10 @@ def main(argv=None) -> int:
     ap.add_argument("--sure", type=int, default=300)
     ap.add_argument("--url", default=None)
     ap.add_argument("--yalniz-ozet", action="store_true")
+    sonek_secenegi(ap)
     a = ap.parse_args(argv)
+    global FAZ_YOLU, OZET_YOLU, GUC_YOLU
+    FAZ_YOLU, OZET_YOLU, GUC_YOLU = (sonekli(y, a.sonek) for y in (FAZ_YOLU, OZET_YOLU, GUC_YOLU))
     OLCUM.mkdir(exist_ok=True)
     kod = 0
     if not a.yalniz_ozet:
@@ -91,7 +96,7 @@ def main(argv=None) -> int:
                 httpx.post(f"{settings.ollama_url}/api/generate",
                            json={"model": settings.llm_model, "keep_alive": "30m"}, timeout=600).raise_for_status()
                 faz = {}
-                with guc.GucKaydedici(OLCUM / "guc_enerji.csv"):
+                with guc.GucKaydedici(GUC_YOLU):
                     bas = datetime.now()
                     time.sleep(a.sure)
                     faz["Boşta (model yüklü)"] = {"bas": bas.isoformat(), "son": datetime.now().isoformat(), "istek": 0}

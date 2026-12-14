@@ -9,6 +9,7 @@
     python -m scripts.rag_degerlendir --tur-etiketi sonra1 --esikler 0.40        # iyileştirme turu sonrası
     python -m scripts.rag_degerlendir --yalniz-uctan-uca --esikler 0.40 --tekrar 1
     python -m scripts.rag_degerlendir --yalniz-ozet                               # CSV'den özet üret
+    python -m scripts.rag_degerlendir --set ayrilmis --sonek _h --esikler 0.40    # ayrılmış set, ayrı dosya
 
 Ham sonuçlar olcumler/rag_sonuclari.csv dosyasına EKLENİR (önce/sonra satırları ayrı kalır),
 özet olcumler/rag_ozet.md dosyasına yazılır. Test seti değiştirilmez.
@@ -34,9 +35,10 @@ import httpx  # noqa: E402
 
 from app.metin import sadelestir  # noqa: E402
 from app.rag import OllamaGomme, PolitikaIndeksi  # noqa: E402
+from scripts.sonek import sonek_secenegi, sonekli  # noqa: E402
 
 KOK = Path(__file__).resolve().parent.parent
-TEST_SETI = KOK / "data" / "rag_test_seti.json"
+SETLER = {"ana": KOK / "data" / "rag_test_seti.json", "ayrilmis": KOK / "data" / "rag_test_seti_ayri.json"}
 CSV_YOLU = KOK / "olcumler" / "rag_sonuclari.csv"
 OZET_YOLU = KOK / "olcumler" / "rag_ozet.md"
 ALANLAR = ["zaman", "tur_etiketi", "asama", "mod", "esik", "tekrar", "soru_id", "tip", "beklenen_kaynak",
@@ -44,8 +46,8 @@ ALANLAR = ["zaman", "tur_etiketi", "asama", "mod", "esik", "tekrar", "soru_id", 
            "kaynak_getirildi", "yonlendirdi", "basari", "sure_s", "model_sure_s", "hata", "cevap"]
 
 
-def sorulari_yukle() -> list[dict]:
-    return json.loads(TEST_SETI.read_text(encoding="utf-8"))["sorular"]
+def sorulari_yukle(set_adi: str = "ana") -> list[dict]:
+    return json.loads(SETLER[set_adi].read_text(encoding="utf-8"))["sorular"]
 
 
 # ---------- (a) getirme ----------
@@ -71,8 +73,9 @@ async def getirme_olc(indeks: PolitikaIndeksi, sorular: list[dict], mod: str, es
 
 
 # ---------- (b) uçtan uca ----------
-def basari_degerlendir(soru: dict, cevap: str, arac_izi: list[dict]) -> dict:
-    """Cevap ve araç izinden başarı ölçütleri. 'ifade_var': beklenen ifadelerden en az biri cevapta geçiyor."""
+def basari_degerlendir(soru: dict, cevap: str, arac_izi: list[dict], getirilen: list[str] | None = None) -> dict:
+    """Cevap ve araç izinden başarı ölçütleri. 'ifade_var': beklenen ifadelerden en az biri cevapta geçiyor.
+    `getirilen`: modele verilen maddeler (ön aramadakiler araç izinde yer almaz)."""
     c = sadelestir(cevap)
     ifade = any(sadelestir(b) in c for b in soru["beklenen"])
     kaynak = soru.get("kaynak")
@@ -82,8 +85,9 @@ def basari_degerlendir(soru: dict, cevap: str, arac_izi: list[dict]) -> dict:
         kod, madde = kaynak.rsplit(" Madde ", 1)
         # cevapta doküman kodu veya "Madde N" geçmeli
         out["kaynak_belirtildi"] = int(sadelestir(kod) in c or re.search(rf"madde\s*{madde}\b", c) is not None)
-        getirilen = [x.get("kaynak") for a in arac_izi if a["arac"] == "politika_ara"
-                     for x in a["cikti"].get("sonuclar", [])]
+        if getirilen is None:
+            getirilen = [x.get("kaynak") for a in arac_izi if a["arac"] == "politika_ara"
+                         for x in a["cikti"].get("sonuclar", [])]
         out["kaynak_getirildi"] = int(kaynak in getirilen)
     if soru["tip"] == "cevapsiz":  # uydurmamalı VE İK'ya yönlendirmeli
         out["basari"] = int(ifade and yonlendirdi)
@@ -120,7 +124,7 @@ async def uctan_uca_olc(indeks: PolitikaIndeksi, sorular: list[dict], esik: floa
                          "tip": q["tip"], "beklenen_kaynak": q.get("kaynak") or ""}
                 try:
                     s = await asistan.yanitla(elif_, q["soru"], f"rag:{uuid.uuid4().hex}", db)
-                    satir.update(basari_degerlendir(q, s.cevap, s.arac_izi))
+                    satir.update(basari_degerlendir(q, s.cevap, s.arac_izi, [p["kaynak"] for p in s.parcalar]))
                     satir.update({"model_sure_s": round(s.model_sure_s, 2), "cevap": s.cevap[:300].replace("\n", " ")})
                 except httpx.HTTPError as e:
                     satir.update({"hata": f"{type(e).__name__}: {e}"[:200], "basari": ""})
@@ -151,14 +155,15 @@ def _oran(x: list[str]) -> str:
 
 def ozet_uret() -> str:
     satir = ["# RAG değerlendirme özeti (P2)", "", f"Üretim zamanı: {datetime.now():%Y-%m-%d %H:%M}. "
-             "Ham veri: `olcumler/rag_sonuclari.csv`. Test seti: `data/rag_test_seti.json` (30 soru, değiştirilmedi).", ""]
+             f"Ham veri: `olcumler/{CSV_YOLU.name}`. Test setleri (değiştirilmedi): `data/rag_test_seti.json` (ana, 30 "
+             "soru), `data/rag_test_seti_ayri.json` (ayrılmış, 10 soru). Hangi setin ölçüldüğü 'Tur' sütunundadır.", ""]
     if not CSV_YOLU.exists():
         return "\n".join(satir + ["**ENGEL – ölçülemedi:** henüz ölçüm yapılmadı."]) + "\n"
     with open(CSV_YOLU, encoding="utf-8") as f:
         tum = list(csv.DictReader(f))
     gr = [r for r in tum if r["asama"] == "getirme"]
     uu = [r for r in tum if r["asama"] == "uctan_uca"]
-    satir += ["## (a) Getirme – hit@k (beklenen kaynaklı 27 soru; 'cevapsiz' sorularda kaynak yok)", "",
+    satir += ["## (a) Getirme – hit@k (beklenen kaynaklı sorular; 'cevapsiz' sorularda kaynak yok)", "",
               "Soru bazlı `hit1`/`hit4`: beklenen kaynak ilk sonuçta / ilk 4 sonuçta. 'Boş döndü' = eşik altı hiç sonuç "
               "dönmeyen soru oranı (kaynaklı sorularda düşük, 'cevapsiz' sorularda yüksek olması istenir).", ""]
     if gr:
@@ -204,6 +209,10 @@ def ozet_uret() -> str:
                      + ", ".join(f"{e} → %{oran[e]:.1f}" for e in sorted(oran, key=float))
                      + f". Seçim: **{float(secim):.2f}** (`YERELIK_RAG_ESIK` varsayılanı). 'cevapsiz' sorularda boş dönme "
                      "bu eşikte yukarıdaki tablodaki gibidir; o soruları modelin İK'ya yönlendirmesi ayrıca (b)'de ölçülür.")
+    elif any(r["mod"] == "hibrit" for r in gr):
+        satir.append("Eşik bu turda yeniden seçilmedi; "
+                     + ", ".join(sorted({f"{float(r['esik']):.2f}" for r in uu or gr})) + " sabit tutuldu "
+                     "(önceki ölçümdeki seçim: `olcumler/rag_ozet.md`).")
     else:
         satir.append("**Hibrit (bge-m3) eşiği ölçülemedi** (Ollama yok); `YERELIK_RAG_ESIK=0.40` varsayılanı ölçümle "
                      "DOĞRULANMADI. Gömmesiz yedek modun eşiği (`YERELIK_RAG_ESIK_ANAHTAR=0.25`) yukarıdaki taban çizgisi "
@@ -214,7 +223,7 @@ def ozet_uret() -> str:
 
 # ---------- ana akış ----------
 async def _calistir(a) -> int:
-    sorular = sorulari_yukle()
+    sorular = sorulari_yukle(a.set)
     gomme = None if a.mod == "anahtar" else OllamaGomme(url=a.ollama_url)
     # gömmesiz taban çizgisi gerçek indeksi (vektörlü) bozmasın diye geçici indeks kullanır
     db_yolu = Path(tempfile.mkdtemp()) / "anahtar.sqlite" if a.mod == "anahtar" else a.indeks
@@ -248,7 +257,11 @@ def main(argv=None) -> int:
     ap.add_argument("--yalniz-getirme", action="store_true")
     ap.add_argument("--yalniz-ozet", action="store_true")
     ap.add_argument("--yalniz-uctan-uca", action="store_true")
+    ap.add_argument("--set", choices=list(SETLER), default="ana")
+    sonek_secenegi(ap)
     a = ap.parse_args(argv)
+    global CSV_YOLU, OZET_YOLU
+    CSV_YOLU, OZET_YOLU = sonekli(CSV_YOLU, a.sonek), sonekli(OZET_YOLU, a.sonek)
     kod = 0
     if not a.yalniz_ozet:
         try:
