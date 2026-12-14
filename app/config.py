@@ -54,6 +54,12 @@ class Settings:
     rag_esik_anahtar: float = field(default_factory=lambda: float(_env("YERELIK_RAG_ESIK_ANAHTAR", "0.25")))
     rag_k: int = field(default_factory=lambda: int(_env("YERELIK_RAG_K", "4")))
 
+    # Kişisel veri sayılmayan şirket adresleri (maskelenmez). Alan adının tamamı DEĞİL: çalışan adresleri de aynı
+    # alan adındadır. Liste, politika dokümanlarında geçen adresleri kapsamalıdır (testle denetlenir).
+    kurumsal_epostalar: tuple[str, ...] = field(default_factory=lambda: tuple(
+        a.strip().lower() for a in _env("YERELIK_KURUMSAL_EPOSTALAR", "ik@ornek.com.tr,kvkk@ornek.com.tr").split(",")
+        if a.strip()))
+
     # Ajan
     max_tool_steps: int = int(_env("YERELIK_MAX_TOOL_STEPS", "4"))
     company_name: str = field(default_factory=lambda: _env("YERELIK_SIRKET", "Örnek Teknoloji A.Ş."))

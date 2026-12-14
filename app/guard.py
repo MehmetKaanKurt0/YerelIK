@@ -7,6 +7,8 @@ kullanıcıya bağlanır; (2) veri değiştiren işlemler kullanıcı onayı olm
 """
 import re
 
+from .config import settings
+
 _TC = re.compile(r"(?<!\d)[1-9]\d{10}(?!\d)")
 _IBAN = re.compile(r"\bTR\d{2}(?:\s?\d{4}){5}\s?\d{2}\b", re.IGNORECASE)
 _TEL = re.compile(r"(?<!\d)(?:\+?90\s?)?0?5\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}(?!\d)")
@@ -29,7 +31,7 @@ def maskele(metin: str) -> str:
     metin = _IBAN.sub("[IBAN]", metin)
     metin = _TC.sub(lambda m: "[TC_KIMLIK]" if tc_gecerli_mi(m.group()) else m.group(), metin)
     metin = _TEL.sub("[TELEFON]", metin)
-    metin = _EPOSTA.sub("[EPOSTA]", metin)
+    metin = _EPOSTA.sub(lambda m: m.group() if m.group().lower() in settings.kurumsal_epostalar else "[EPOSTA]", metin)
     return metin
 
 
