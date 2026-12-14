@@ -1,18 +1,25 @@
 """Cevap doğrulayıcı (HE3): modelin yazdığı kontrol edilebilir her şey koddan doğrulanır.
 
-Üç denetim yapılır:
+Beş denetim yapılır:
 1. Kaynak atfı: cevaptaki her doküman/madde atfı bu soru için getirilen parçalardan birine ait olmalı; politika
    cevabında atıf zorunludur (sayı uydurmayan "bulamadım" cevabı hariç).
 2. Sayı: cevaptaki her sayı (rakam ya da yazıyla) atıf yapılan parçaların metninde, araç çıktılarında veya
    kullanıcının sorusunda geçmeli. "bir" sayı sayılmaz.
 3. Alıntı: tırnak içindeki ifadeler atıf yapılan parça metninde geçmeli.
+4. Yanlış öncül: soru cümlesindeki bir sayı getirilen maddelerde yoksa "şüpheli öncül"dür; cevap "Evet/Doğru" diye
+   başlayamaz ve sayıyı olumsuzlamadan (yakınında değil/yok/yanlış/hayır olmadan) yineleyemez. Kişinin kendi durumunu
+   anlatan sayılar (kıdem, yaş, tarih, "4 gün raporluydum") öncül sayılmaz.
+5. Belge adı: cevaptaki "… formu" adı getirilen metinlerde ya da araç çıktılarında geçmeli.
 
 Bilinen sınırlar: sayının DOĞRU bağlamda kullanıldığı denetlenmez (maddede geçen bir sayı yanlış koşula
-bağlanabilir); sorudaki yanlış öncülün sayısı izinli kümededir; sayı ve tırnak içermeyen uydurma kurallar yakalanmaz.
+bağlanabilir; sorudaki yanlış sayı başka bir maddede geçiyorsa öncül şüpheli sayılmaz); sayı içermeyen yanlış
+öncüller ve sayı, tırnak ya da form adı içermeyen uydurma kurallar yakalanmaz.
 """
 import re
+import unicodedata
 
 from .metin import kucuk, sadelestir
+from .niyet import _SORU
 
 # ---------------- metin parçalama ----------------
 _BIRIMLER = {"bir": 1, "iki": 2, "üç": 3, "dört": 4, "beş": 5, "altı": 6, "yedi": 7, "sekiz": 8, "dokuz": 9}
@@ -232,6 +239,100 @@ def izinli_sayilar(parcalar: list[dict], arac_ciktilari: list, soru: str) -> set
     return izinli
 
 
+# ---------------- yanlış öncül ----------------
+_N = rf"(?:\d+(?:[.,]\d+)?|(?:(?:{'|'.join(_SOZCUK_DEGERI)})\s+)*(?:{'|'.join(_SOZCUK_DEGERI)}))"
+_AYLAR = "ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık"
+# Kişinin kendi durumunu ya da bir tarihi anlatan sayılar (küçük harfli soruda)
+_KISISEL = [re.compile(p) for p in (
+    rf"\b{_N}\s*(?:yıl|sene|ay)(?:dır|dir|dur|dür)\b",
+    rf"\b{_N}\s*(?:yıllık|senelik|aylık)\s+(?:bir\s+)?(?:çalışan|personel|kıdem)",
+    rf"\b{_N}\s*(?:yıl|sene|ay)\s+(?:\w+\s+){{0,2}}?(?:oldu\b|çalıştım|çalışıyorum)",
+    rf"\b{_N}\s*yaşında|\byaşım\s+{_N}",
+    rf"\b{_N}\s*(?:gün|saat|hafta|ay)(?:lük|lık|lik)?\s+(?:\w+\s+){{0,2}}?"
+    r"(?:raporlu\w*|raporum|yaptım|aldım|kullandım|çalıştım|kaldım)",
+    rf"\b\d{{1,2}}\s+(?:{_AYLAR})\b|\b\d{{1,2}}[./]\d{{2}}(?:[./]\d{{4}})?\b|\b20\d{{2}}\b",
+)]
+_ONAY_BASI = re.compile(r"(?:evet|doğru(?:dur)?)\b")
+_OLUMSUZ = re.compile(r"değil|yok(?!sa)|yanlış|hayır")
+OLUMSUZLUK_PENCERESI = 8
+
+
+def supheli_oncul(soru: str, parcalar: list[dict]) -> set[str]:
+    """Soru cümlesinde olup getirilen madde metinlerinde olmayan sayılar."""
+    k = kucuk(soru)
+    if not parcalar or not ("?" in k or _SORU.search(k)):  # talep cümleleri ("3 gün izin istiyorum") öncül değildir
+        return set()
+    for desen in _KISISEL:
+        k = desen.sub(lambda m: " " * len(m.group()), k)
+    kaynakta = set()
+    for p in parcalar:
+        kaynakta |= kaynak_sayilari(f"{p.get('baslik', '')}\n{p.get('metin', '')}")
+    return {x for x in sayilar(k) - kaynakta if not x.startswith("tarih:")}
+
+
+def oncul_onayi(cevap: str, supheli: set[str]) -> bool:
+    """Cevap şüpheli öncülü onaylıyor ya da olumsuzlamadan yineliyor mu?"""
+    if not supheli:
+        return False
+    k = kucuk(cevap).lstrip(" \t\n*_#>-\"'“”")
+    if _ONAY_BASI.match(k):
+        return True
+    sozcukler = k.split()
+    olumsuz = [i for i, w in enumerate(sozcukler) if _OLUMSUZ.match(w.strip("*_\"'“”().,;:"))]
+    bas = 0
+    for i in range(len(sozcukler)):
+        if supheli & sayilar(" ".join(sozcukler[bas:i + 1])):
+            if not any(abs(j - i) <= OLUMSUZLUK_PENCERESI for j in olumsuz):
+                return True
+            bas = i + 1
+    return False
+
+
+# ---------------- belge (form) adları ----------------
+_FORMU = re.compile(r"\bformu(?:nu|na|nda|ndan|nun)?\b")
+_TIRNAK_SONU = re.compile(r"[\"“«]([^\"“”«»\n]{2,60})[\"”»][*_]*\s*$")
+_GENEL_SOZCUK = frozenset(
+    "bir bu şu o ilgili gerekli her hangi bazı boş yeni için ve veya ile ayrıca lütfen herhangi özel resmi yazılı "
+    "dijital basılı standart belirli aynı tek uygun aşağıdaki yukarıdaki söz konusu".split())
+
+
+def _form_adlari(cevap: str) -> list[str]:
+    cevap = unicodedata.normalize("NFC", cevap or "")
+    k, adlar = kucuk(cevap), []
+    for m in _FORMU.finditer(k):
+        once = cevap[:m.start()]
+        tirnak = _TIRNAK_SONU.search(once)
+        if tirnak:
+            adlar.append(tirnak.group(1))
+            continue
+        # aynı cümle parçasında, hemen öndeki sözcükler (noktalama ya da satır sonu keser)
+        sozcukler = re.split(r"[.,;:!?()\n]", once)[-1].split()
+        temiz = [w.strip("*_\"'“”«»") for w in sozcukler]
+        ad = []
+        for w in reversed(temiz[-4:]):
+            if not (w[:1].isupper() or any(c.isdigit() for c in w)):
+                break
+            ad.insert(0, w)
+        while ad and kucuk(ad[0]) in _GENEL_SOZCUK:
+            ad.pop(0)
+        if not ad and temiz and kucuk(temiz[-1]) not in _GENEL_SOZCUK:
+            ad = temiz[-1:]
+        if ad:
+            adlar.append(" ".join(ad))
+    return adlar
+
+
+def uydurma_form(cevap: str, parcalar: list[dict], arac_ciktilari: list, soru: str) -> bool:
+    """Cevaptaki "… formu" adı getirilen metinlerde/araç çıktılarında yoksa True. Kullanıcının sorduğu form için
+    "bulamadım" demek serbesttir."""
+    kaynak = " ".join([*(f"{p.get('baslik', '')} {p.get('metin', '')}" for p in parcalar),
+                       *(str(v) for v in _degerler(arac_ciktilari))])
+    if _BULAMADIM.search(kucuk(cevap)):
+        kaynak += " " + soru
+    kaynak = " ".join(sadelestir(kaynak).split())
+    return any(f"{sadelestir(ad)} form" not in kaynak for ad in _form_adlari(cevap))
+
+
 # ---------------- cümle bazında denetim ----------------
 _CUMLE_SONU = re.compile(r"(?<=[^\d\s][.!?])\s+")  # "1." gibi sıra/liste imlerinden sonra bölmez
 
@@ -246,7 +347,8 @@ def cumle_filtrele(metin: str, arac_ciktilari: list, soru: str, parcalar: list[d
     izinli = izinli_sayilar(parcalar, arac_ciktilari, soru)
     atilan, satirlar = 0, []
     for cumleler in cumlelere_bol(metin):
-        kalan = [c for c in cumleler if not (sayilar(c) - izinli) and not gecersiz_atif(c, parcalar)]
+        kalan = [c for c in cumleler if not (sayilar(c) - izinli) and not gecersiz_atif(c, parcalar)
+                 and not uydurma_form(c, parcalar, arac_ciktilari, soru)]
         atilan += len(cumleler) - len(kalan)
         if kalan:
             satirlar.append(" ".join(kalan))
@@ -293,7 +395,8 @@ def alinti_gecerli(alinti: str, metinler: list[str]) -> bool:
 
 def dogrula(cevap: str, parcalar: list[dict], arac_ciktilari: list, soru: str, *, kaynak_zorunlu: bool,
             yonlendirdi: bool = False) -> list[str]:
-    """Hata türleri listesi (boşsa cevap geçti): uydurma_kaynak, kaynak_yok, kaynaksiz_sayi, alinti_yok."""
+    """Hata türleri listesi (boşsa cevap geçti): uydurma_kaynak, kaynak_yok, kaynaksiz_sayi, alinti_yok,
+    yanlis_oncul, uydurma_belge."""
     hatalar = []
     if gecersiz_atif(cevap, parcalar):
         hatalar.append("uydurma_kaynak")
@@ -308,4 +411,8 @@ def dogrula(cevap: str, parcalar: list[dict], arac_ciktilari: list, soru: str, *
     metinler = [f"{p.get('baslik', '')}\n{p.get('metin', '')}" for p in (atifli or parcalar)]
     if any(not alinti_gecerli(a, metinler) for a in alintilar(cevap)):
         hatalar.append("alinti_yok")
+    if oncul_onayi(cevap, supheli_oncul(soru, parcalar)):
+        hatalar.append("yanlis_oncul")
+    if uydurma_form(cevap, parcalar, arac_ciktilari, soru):
+        hatalar.append("uydurma_belge")
     return hatalar

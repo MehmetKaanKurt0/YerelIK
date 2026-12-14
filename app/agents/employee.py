@@ -13,7 +13,7 @@ from typing import Protocol
 from sqlalchemy.orm import Session
 
 from .. import audit
-from ..dogrulayici import cumle_filtrele, dogrula
+from ..dogrulayici import cumle_filtrele, dogrula, supheli_oncul
 from ..sablon import VERI_ARACLARI, veri_metni
 from ..config import settings
 from ..db import Calisan, IkYonlendirme
@@ -137,6 +137,16 @@ ERKEN_CEKILME = ("Bu konuda politika dokümanlarında bilgi bulamadım. Sorunuzu
                  "İletmemi ister misiniz?")
 
 
+# I4 – sorudaki sayı getirilen maddelerde yoksa model baştan uyarılır
+ONCUL_NOTU = ("Kullanıcının sorusundaki {degerler} değeri dokümanlarda geçmiyor. Bu değeri onaylama; doğru değeri "
+              "madde metninden ver.")
+
+
+def oncul_notu(mesaj: str, parcalar: list[dict]) -> str:
+    supheli = supheli_oncul(mesaj, parcalar)
+    return ONCUL_NOTU.format(degerler=", ".join(sorted(supheli))) if supheli else ""
+
+
 # HE3 – doğrulanamayan cevap gösterilmez
 DOGRULAMA_UYARISI = ("\n\nUYARI: Önceki cevabın doğrulanamadı. Yalnız verilen madde metnindeki bilgileri kullan, "
                      "sayı uydurma. Kaynağı 'IK-POL-NN Madde N' biçiminde yaz. Metinde cevap yoksa "
@@ -247,6 +257,9 @@ class CalisanAsistani:
         sonuc = AsistanCevabi(cevap="")
         if on_sonuc:
             self._on_aramayi_ekle(mesajlar, maskele(mesaj), on_sonuc, sonuc)
+            uyari = oncul_notu(mesaj, on_sonuc)
+            if uyari:
+                mesajlar[0]["content"] += "\n\n" + uyari
         for _ in range(settings.max_tool_steps + 1):
             y = await self.llm.sohbet(mesajlar, ARACLAR)
             sonuc.model_sure_s += y.sure_s
@@ -269,6 +282,8 @@ class CalisanAsistani:
                     yeni = [p for p in cikti.get("sonuclar", []) if p.get("kaynak") not in verilen]
                     if cikti.get("sonuclar"):
                         cikti = {"sonuclar": yeni, "not": "Diğer ilgili maddeler yukarıda verildi."}
+                elif c["name"] == "politika_ara" and (uyari := oncul_notu(mesaj, cikti.get("sonuclar", []))):
+                    cikti = {**cikti, "not": uyari}
                 mesajlar.append({"role": "tool", "tool_name": c["name"],
                                  "content": json.dumps(cikti, ensure_ascii=False, default=str)})
             if arama_var and all(a["arac"] == "politika_ara" and not a["cikti"].get("sonuclar")
