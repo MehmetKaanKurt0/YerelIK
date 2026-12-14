@@ -1,0 +1,4 @@
+qwen3:4b-instruct-2507-q4_K_M: tamamlandı
+qwen3:4b: tamamlandı
+llama3.2:3b: tamamlandı
+Özet: C:\Users\User\Desktop\Tasarım\olcumler\model_ozet_h.md

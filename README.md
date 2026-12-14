@@ -51,6 +51,10 @@ ollama pull qwen3:4b      # sohbet modeli
 ollama pull bge-m3        # gömme (embedding) modeli
 ```
 
+`qwen3:4b` düşünen sürümdür ve 4 GB ekran kartında soru başına bir dakikayı aşar. Düşünmeyen
+`qwen3:4b-instruct-2507-q4_K_M` saniyeler içinde cevap verir, ancak ilk yanıttaki araç seçimi doğruluğu daha
+düşüktür (`olcumler/model_ozet_h.md`). Kullanmak için `.env` dosyasında `YERELIK_LLM_MODEL` değerini değiştirin.
+
 ## Çalıştırma
 
 ```bash
@@ -59,6 +63,22 @@ uvicorn app.main:app --reload
 
 Tarayıcıdan `http://localhost:8000` adresini açın. API belgeleri: `http://localhost:8000/docs`.
 Model sunucusunun durumu: `GET /saglik`.
+
+## Cevap güvenilirliği
+
+- Politika sorusunda arama model çağrısından önce yapılır; sonuç yoksa model çağrılmaz, hazır "bilgi bulamadım"
+  cevabı verilir (`app/niyet.py`).
+- Cevap doğrulayıcı (`app/dogrulayici.py`) madde atıflarını, sayıları ve tırnak içi alıntıları getirilen metinle
+  karşılaştırır. Tutmazsa cevap bir kez yeniden üretilir; yine tutmazsa madde metni aynen gösterilir.
+- Bakiye, iş günü ve tarih bilgileri model metninden değil, araç çıktısından yazılır (`app/sablon.py`).
+- Sistem istemine 21 günlük tarih tablosu eklenir; model tarih hesabı yapmaz.
+- İç araç adları cevapta gösterilmez.
+
+Sınırlar: doğrulayıcı sayının doğru koşula bağlandığını, sorudaki yanlış bir bilginin kabul edilip edilmediğini ve
+sayı içermeyen uydurma kuralları denetlemez. Ölçüm sonuçları: `olcumler/GENEL_RAPOR.md`.
+
+İlgili ayarlar: `YERELIK_DOGRULAYICI` (varsayılan 1; 0 yalnız ölçümde karşılaştırma içindir),
+`YERELIK_LLM_TEMPERATURE` (0), `YERELIK_LLM_SEED` (42), `YERELIK_KURUMSAL_EPOSTALAR` (maskelenmeyen kurum adresleri).
 
 ## Güvenlik ayarları
 
