@@ -3,7 +3,8 @@
 İlkeler (kod düzeyinde zorlanır):
 - Karar her zaman İK uzmanındadır: model yalnızca PUAN ÖNERİSİ üretir; nihai puanı bu modül ASLA yazmaz.
 - Modele adayın adı/cinsiyeti/yaşı verilmez: aday yalnızca takma `aday_kodu` ile tanınır ve veritabanında bu alanlar yoktur.
-  Cevap metinlerindeki T.C./telefon/e-posta gibi veriler maskelenir; sistem istemi kişisel özellikleri dışlamayı emreder.
+  Cevap metinlerindeki T.C./telefon/e-posta gibi veriler maskelenir; modele giden kopyadan ayrıca ad, memleket, yaş ve
+  cinsiyet ipuçları çıkarılır (kör değerlendirme). İK uzmanı cevabın aslını görür.
 - Görüşme başında yapay zekâ bilgilendirmesi ve açık onay gerekir.
 - Soru başına EN FAZLA 1 takip sorusu (yapısal: satır başına tek `takip_sorusu` alanı).
 - Yüz/ses/duygu analizi yoktur; yalnızca yazılı cevap işlenir.
@@ -24,6 +25,7 @@ from .. import audit
 from ..db import Aday, Gorusme, GorusmeCevabi, GorusmeSorusu, PuanOnerisi, RubrikKriteri
 from ..dogrulayici import cumle_isaretle
 from ..guard import enjeksiyon_skoru, maskele
+from ..kor_degerlendirme import kimlik_maskele
 from ..metin import kucuk, sadelestir
 
 log = logging.getLogger("yerelik.aday")
@@ -196,7 +198,10 @@ class AdayGorusmeAsistani:
 
     # ---------- puanlama (F2 adillik betiği de bunu doğrudan kullanır) ----------
     async def puanla(self, kriterler: list[tuple[str, str]], kayitlar: list[dict], pozisyon: str = "") -> PuanSonucu:
-        """kayitlar: [{"soru","cevap","takip_sorusu","takip_cevabi"}]. Şemaya uymazsa en fazla 2 yeniden deneme."""
+        """kayitlar: [{"soru","cevap","takip_sorusu","takip_cevabi"}]. Şemaya uymazsa en fazla 2 yeniden deneme.
+        Model yalnız kimlik ipuçları maskelenmiş kopyayı görür; kanıt da bu kopyadan doğrulanır."""
+        kayitlar = [{**k, "cevap": kimlik_maskele(k["cevap"]), "takip_cevabi": kimlik_maskele(k.get("takip_cevabi"))}
+                    for k in kayitlar]
         mesajlar = _mesajlar_gorusme(kriterler, pozisyon, kayitlar)
         adlar = [k[0] for k in kriterler]
         metinler = [m for k in kayitlar for m in (k["cevap"], k.get("takip_cevabi") or "") if m]
@@ -221,7 +226,8 @@ class AdayGorusmeAsistani:
     async def _takip(self, soru: str, cevap: str) -> str | None:
         try:
             y = await self.llm.sohbet([{"role": "system", "content": TAKIP_ISTEMI},
-                                       {"role": "user", "content": f"Soru: {soru}\nAdayın cevabı: {cevap}"}])
+                                       {"role": "user",
+                                        "content": f"Soru: {soru}\nAdayın cevabı: {kimlik_maskele(cevap)}"}])
         except httpx.HTTPError:
             log.warning("Takip sorusu üretilemedi (model erişilemiyor)")
             return None
