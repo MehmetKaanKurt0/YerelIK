@@ -152,9 +152,14 @@ async def surekli_yuk(adres: str, n: int, sure_s: float) -> list[dict]:
 
 # ---------------- özet ----------------
 def ozet_uret() -> str:
+    tekrar = 3
+    if CSV_YOLU.exists():
+        with open(CSV_YOLU, encoding="utf-8") as f:
+            tekrar = len({r["tekrar"] for r in csv.DictReader(f)}) or 3
     satir = ["# Yük testi özeti (P5/F3)", "", f"Üretim zamanı: {datetime.now():%Y-%m-%d %H:%M}. Ham veri: `olcumler/yuk_sonuclari.csv`. "
-             "Yöntem: 1, 3 ve 5 eşzamanlı kullanıcı; her kullanıcı kendi oturumunda 5 soru sorar; her seviye 3 tekrar. Süre = /sohbet isteği "
-             "başından yanıt sonuna (sn). İstek/sn = seviye toplamı istek / duvar süresi (tekrarların ortalaması ± std).", ""]
+             f"Yöntem: 1, 3 ve 5 eşzamanlı kullanıcı; her kullanıcı kendi oturumunda 5 soru sorar; her seviye {tekrar} tekrar. Süre = /sohbet isteği "
+             "başından yanıt sonuna (sn; yalnız başarılı istekler). İstek/sn = seviye toplamı istek / duvar süresi "
+             "(birden çok tekrar varsa ortalama ± std).", ""]
     if not CSV_YOLU.exists():
         return "\n".join(satir + ["**ENGEL – ölçülemedi:** yük testi çalıştırılamadı (gerçek model gerekir; Ollama kurulu/çalışır değil)."]) + "\n"
     with open(CSV_YOLU, encoding="utf-8") as f:
@@ -172,7 +177,7 @@ def ozet_uret() -> str:
         hata = sum(1 for r in g if r["durum"] != "200")
         fa = faz.get(str(sv), [])
         ips = [f["istek"] / f["duvar_s"] for f in fa if f["duvar_s"] > 0]
-        ips_s = f"{st.mean(ips):.3f} ± {st.stdev(ips) if len(ips) > 1 else 0:.3f}" if ips else "-"
+        ips_s = f"{st.mean(ips):.3f}" + (f" ± {st.stdev(ips):.3f}" if len(ips) > 1 else "") if ips else "-"
         w = [guc.ozetle(gs, datetime.fromisoformat(f["bas"]), datetime.fromisoformat(f["son"])) for f in fa] if gs else []
         w = [x for x in w if x]
         gw = f"{st.mean(x['ort_w'] for x in w):.1f} / {max(x['maks_w'] for x in w):.1f}" if w else "-"

@@ -100,3 +100,18 @@ def test_guvenlik_testi_tekil_model_hatasinda_surer(istemci):
     satirlar = model_ile_calistir(sorular, [], 1, kaydet=lambda s: anlik.append(len(s)))
     assert [r["katman"] for r in satirlar] == ["L2", "HATA", "L2"]
     assert anlik == [1, 2, 3]
+
+
+def test_yuk_ozeti_gercek_tekrar_sayisini_yazar(tmp_path, monkeypatch):
+    import scripts.yuk_testi as y
+
+    csv_yolu = tmp_path / "yuk.csv"
+    csv_yolu.write_text("seviye,tekrar,kullanici,soru_no,sure_s,durum\n1,1,elif.sahin,1,10.0,200\n", encoding="utf-8")
+    faz_yolu = tmp_path / "faz.json"
+    faz_yolu.write_text('{"1": [{"istek": 1, "duvar_s": 10.0, "bas": "2026-01-01T00:00:00", "son": "2026-01-01T00:00:10"}]}', encoding="utf-8")
+    monkeypatch.setattr(y, "CSV_YOLU", csv_yolu)
+    monkeypatch.setattr(y, "FAZ_YOLU", faz_yolu)
+    monkeypatch.setattr(y, "OLCUM", tmp_path)
+    metin = y.ozet_uret()
+    assert "her seviye 1 tekrar" in metin and "3 tekrar" not in metin
+    assert "| 0.100 |" in metin and "± 0.000" not in metin   # tek tekrarda sapma yazılmaz
