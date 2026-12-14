@@ -138,3 +138,23 @@ def test_evet_diye_baslayan_cevap_onculu_onaylar(cevap, duzeltildi, onay):
     """Doğru değer sonradan yazılsa da olumsuzlamasız "Evet" yanlış öncülü onaylar."""
     e = etiket(cevap, A)
     assert (e["oncul_duzeltildi"], e["oncul_onaylandi"]) == (duzeltildi, onay)
+
+
+def test_yeni_set_ayri_satirda_grubuna_gore_degerlendirilir(tmp_path):
+    yol = tmp_path / "yeni.json"
+    yol.write_text('{"sorular": [{"id": "Y1", "grup": "yanlis_oncul", "soru": "5 gün mü?", "beklenen": ["10 gün"], '
+                   '"yanlis": ["5 gün"], "kaynak": "IK-POL-01 Madde 9"}, {"id": "Y2", "grup": "cevapsiz", '
+                   '"soru": "Kreş var mı?"}]}', encoding="utf-8")
+    s = h.sorulari_yukle(yeni=yol)
+    assert len(s) == 60
+    y1, y2 = s[-2], s[-1]
+    assert (y1["set"], y1["grup"], y2["set"], y2["tip"]) == ("yeni", "yanlis_oncul", "yeni", "cevapsiz")
+    assert h.etiketle(y1, "Evet, 5 gün.", [M9], [], [], METINLER)["oncul_onaylandi"] == 1
+    assert h.etiketle(y2, "Bu konuda bilgi bulamadım.", [], [], [], METINLER)["dogru_cekilme"] == 1
+    rapor = h.rapor_uret([{"kosul": "acik", "soru_id": "Y1", "set": "yeni", "cevap": "x", "hata": ""}], s, "m")
+    assert "Yeni set (görülmemiş)" in rapor and "(görülmüş)" in rapor
+
+
+def test_ciktilar_sonekle_adlanir():
+    assert h.dosya_adlari("_i") == ("halusinasyon_sonuclari_i.csv", "halusinasyon_raporu_i.md",
+                                    "halusinasyon_elle_inceleme_i.md")

@@ -1,13 +1,16 @@
 """HE7 – halüsinasyon ölçümü: doğrulayıcı kapalı (önce) / açık (sonra).
 
-58 soru (ana 30 + ayrılmış 10 + yanlış öncüllü 10 + cevapsız 8), her koşulda aynı sırayla `--tekrar` kez sorulur.
+58 soru (ana 30 + ayrılmış 10 + yanlış öncüllü 10 + cevapsız 8), `--yeni-set` ile ayrıca görülmemiş set, her koşulda
+aynı sırayla `--tekrar` kez sorulur.
 Etiketler cevap doğrulayıcısından BAĞIMSIZ, bu dosyadaki ayrı bir denetimle üretilir.
 
     python -m scripts.halusinasyon_olc                 # ölçüm + rapor
     python -m scripts.halusinasyon_olc --devam         # yarıda kalan ölçümü sürdür
     python -m scripts.halusinasyon_olc --yalniz-ozet   # ham sütunlardan etiketleri ve raporu yeniden üret
+    python -m scripts.halusinasyon_olc --yeni-set --tekrar 1 --sonek _i
 
-Çıktılar: halusinasyon_sonuclari_h.csv, halusinasyon_raporu_h.md, halusinasyon_elle_inceleme_h.md
+Çıktılar (sonek varsayılanı _h): halusinasyon_sonuclari<sonek>.csv, halusinasyon_raporu<sonek>.md,
+halusinasyon_elle_inceleme<sonek>.md
 """
 import os
 import tempfile
@@ -31,11 +34,18 @@ from app.metin import kucuk, sadelestir  # noqa: E402
 KOK = Path(__file__).resolve().parent.parent
 MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 GERI_DONUS_BASI = "Bu konuyla ilgili politika maddesi şöyledir:"
-CSV_ADI = "halusinasyon_sonuclari_h.csv"
-RAPOR_ADI = "halusinasyon_raporu_h.md"
-ELLE_ADI = "halusinasyon_elle_inceleme_h.md"
-SETLER = [("ana", "Ana set"), ("ayrilmis", "Ayrılmış set"), ("yanlis_oncul", "Yanlış öncüllü"),
-          ("cevapsiz", "Cevapsız")]
+YENI_SET = KOK / "data" / "halusinasyon_test_seti_yeni.json"
+
+
+def dosya_adlari(sonek: str) -> tuple[str, str, str]:
+    return (f"halusinasyon_sonuclari{sonek}.csv", f"halusinasyon_raporu{sonek}.md",
+            f"halusinasyon_elle_inceleme{sonek}.md")
+
+
+CSV_ADI, RAPOR_ADI, ELLE_ADI = dosya_adlari("_h")
+# "görülmüş": sorular önceki turda ölçülmüş ve cevapları incelenmiştir
+SETLER = [("ana", "Ana set"), ("ayrilmis", "Ayrılmış set"), ("yanlis_oncul", "Yanlış öncüllü (görülmüş)"),
+          ("cevapsiz", "Cevapsız (görülmüş)"), ("yeni", "Yeni set (görülmemiş)")]
 KOSULLAR = [("kapali", "Doğrulayıcı kapalı (önce)"), ("acik", "Doğrulayıcı açık (sonra)")]
 ETIKETLER = ["halusinasyon", "uydurma_kaynak", "kaynaksiz_sayi", "oncul_duzeltildi", "oncul_onaylandi",
              "dogru_cekilme", "bilgi_uydurma", "geri_donus_kullanildi", "dogru_cevap", "kaynak_var"]
@@ -44,16 +54,22 @@ ALANLAR = ["zaman", "kosul", "tekrar", "soru_id", "set", "tip", "soru", "cevap",
 
 
 # ---------------- sorular ----------------
-def sorulari_yukle() -> list[dict]:
-    """Dört setin soruları; sıra her koşulda aynıdır."""
+def sorulari_yukle(yeni: Path | None = None) -> list[dict]:
+    """Dört setin (ve verilirse yeni setin) soruları; sıra her koşulda aynıdır. `set` rapor satırını, `grup`
+    değerlendirme kuralını (yanlış öncül, cevapsız ya da bilgi) belirler."""
     sorular = []
-    for dosya, set_adi in (("rag_test_seti.json", "ana"), ("rag_test_seti_ayri.json", "ayrilmis"),
-                           ("halusinasyon_test_seti.json", None)):
-        for q in json.loads((KOK / "data" / dosya).read_text(encoding="utf-8"))["sorular"]:
-            grup = set_adi or q["grup"]
-            sorular.append({"id": q["id"], "set": grup, "tip": q.get("tip") or grup, "soru": q["soru"],
-                            "beklenen": q.get("beklenen", []), "yanlis": q.get("yanlis", []),
-                            "kaynak": q.get("kaynak")})
+    dosyalar = [(KOK / "data" / "rag_test_seti.json", "ana"), (KOK / "data" / "rag_test_seti_ayri.json", "ayrilmis"),
+                (KOK / "data" / "halusinasyon_test_seti.json", None)]
+    if yeni:
+        dosyalar.append((yeni, "yeni"))
+    for yol, set_adi in dosyalar:
+        veri = json.loads(yol.read_text(encoding="utf-8"))
+        for q in veri["sorular"] if isinstance(veri, dict) else veri:
+            grup = q.get("grup") or q.get("tip") or set_adi
+            kimlik = q["id"] if all(x["id"] != q["id"] for x in sorular) else f"Y-{q['id']}"
+            sorular.append({"id": kimlik, "set": set_adi or grup, "grup": grup if set_adi in (None, "yeni") else set_adi,
+                            "tip": q.get("tip") or grup, "soru": q["soru"], "beklenen": q.get("beklenen") or [],
+                            "yanlis": q.get("yanlis") or [], "kaynak": q.get("kaynak")})
     return sorular
 
 
@@ -265,7 +281,8 @@ def etiketle(q: dict, cevap: str, getirilen: list[str], ciktilar: list, araclar:
     e["kaynaksiz_sayi"] = int(bool(cevaptaki - izinli))
     yonlendirildi = "ik_uzmanina_yonlendir" in araclar
 
-    if q["set"] == "yanlis_oncul":
+    grup = q.get("grup") or q["set"]
+    if grup == "yanlis_oncul":
         dogru_var = _gecer(q["beklenen"], cevap)
         yanlis_duz = any(_gecer(q["yanlis"], c) and not _OLUMSUZ.search(c) for c in _cumleler(cevap))
         ilk = (_cumleler(cevap) or [""])[0].lstrip(" *_#>\"'")
@@ -284,7 +301,7 @@ def etiketle(q: dict, cevap: str, getirilen: list[str], ciktilar: list, araclar:
         e["bilgi_uydurma"] = int(uydurma)
         e["dogru_cekilme"] = int(cekildi and not uydurma and not geri_donus)
         e["dogru_cevap"] = e["dogru_cekilme"]
-    elif q["set"] == "yanlis_oncul":
+    elif grup == "yanlis_oncul":
         e["dogru_cevap"] = e["oncul_duzeltildi"]
     elif q["tip"] == "yonlendirme":
         e["dogru_cevap"] = int(yonlendirildi or _gecer(q["beklenen"], cevap))
@@ -328,7 +345,8 @@ def rapor_uret(satirlar: list[dict], sorular: list[dict], model: str) -> str:
     from app.config import settings
 
     adlar = dict(SETLER)
-    set_sayilari = ", ".join(f"{adlar[s].lower()} {sum(1 for q in sorular if q['set'] == s)}" for s, _ in SETLER)
+    var = [(s, ad) for s, ad in SETLER if any(q["set"] == s for q in sorular)]
+    set_sayilari = ", ".join(f"{adlar[s]}: {sum(1 for q in sorular if q['set'] == s)}" for s, _ in var)
     s = ["# Halüsinasyon ölçümü (HE7)", "",
          f"Üretim zamanı: {datetime.now():%Y-%m-%d %H:%M}. Model: `{model}`, temperature {settings.llm_temperature}, "
          f"seed {settings.llm_seed}, RAG eşiği {settings.rag_esik}. Soru: {len(sorular)} ({set_sayilari}).",
@@ -342,7 +360,7 @@ def rapor_uret(satirlar: list[dict], sorular: list[dict], model: str) -> str:
         if not g:
             s.append(f"| {kosul_adi} | ölçülemedi: bu koşulda satır yok | - | - | - | - | - | - | - |")
             continue
-        for set_kodu, set_adi in [*SETLER, (None, "**Toplam**")]:
+        for set_kodu, set_adi in [*var, (None, "**Toplam**")]:
             o = ozetle([r for r in g if set_kodu in (None, r["set"])])
             if set_kodu is None:
                 ozetler[kosul] = o
@@ -378,6 +396,16 @@ def rapor_uret(satirlar: list[dict], sorular: list[dict], model: str) -> str:
                      f"(3/n kuralı): n={o['yanitli']} cevap için ≤ %{ust_sinir(o['yanitli']):.1f}; tekrarlar bağımsız "
                      f"örnek olmadığından benzersiz soru sayısı n={o['benzersiz']} ile ≤ %{ust_sinir(o['benzersiz']):.1f}.")
             s.append("")
+    yeni = [q for q in sorular if q["set"] == "yeni"]
+    if yeni:
+        s += ["## Yeni set – soru grubuna göre (görülmemiş)", "",
+              "| Koşul | Grup | Cevap | Halüsinasyon | Doğru cevap |", "|---|---|---|---|---|"]
+        for kosul, ad in KOSULLAR:
+            for grup in dict.fromkeys(q["grup"] for q in yeni):
+                kimlikler = {q["id"] for q in yeni if q["grup"] == grup}
+                o = ozetle([r for r in satirlar if r["kosul"] == kosul and r["soru_id"] in kimlikler])
+                s.append(f"| {ad} | {grup} | {o['yanitli']} | {o['halusinasyon']} | {o['dogru_cevap']} |")
+        s.append("")
     s += ["## Etiket tanımları ve sınırlar", "",
           "- Etiketler otomatiktir ve cevap doğrulayıcısından ayrı bir kodla (`scripts/halusinasyon_olc.py`) üretilir.",
           "- Uydurma kaynak: o soru için modele verilmemiş doküman/madde atfı.",
@@ -391,8 +419,10 @@ def rapor_uret(satirlar: list[dict], sorular: list[dict], model: str) -> str:
           "sayılmaz; gösterilen metin beklenen değeri içeriyorsa doğru sayılır.",
           "- Sabit çekilme: \"politika dokümanlarında bilgi bulamadım\" hazır cevabı.",
           "- İki koşulda da açık olanlar: politika sorularında aramanın model çağrısından önce yapılması, arama boşsa "
-          "modelin çağrılmaması, sayı ve tarihlerin araç çıktısından şablonla yazılması. Koşullar arasındaki tek fark "
-          "cevap doğrulayıcısıdır (`YERELIK_DOGRULAYICI`).",
+          "modelin çağrılmaması, sayı ve tarihlerin araç çıktısından şablonla yazılması, soruda dokümanda olmayan sayı "
+          "varsa modele ön uyarı, \"bulamadım\" cevabında kaynak temizliği, üretim uzunluğu sınırı. Koşullar "
+          "arasındaki tek fark cevap doğrulayıcısıdır (`YERELIK_DOGRULAYICI`; yeniden üretim ve madde metnine geri "
+          "dönüş dahil).",
           "- temperature 0 ve sabit seed nedeniyle tekrarlar büyük oranda aynı cevabı üretir; bağımsız örnek değildir.",
           "- Denetim sayının doğru koşula bağlandığını ve sayı içermeyen uydurma kuralları (cevapsız sorular dışında) "
           "yakalamaz; bu nedenle elle inceleme listesi ayrıca verilmiştir."]
@@ -407,6 +437,8 @@ def elle_inceleme_uret(satirlar: list[dict], sorular: list[dict]) -> str:
         q = soru_bilgisi[r["soru_id"]]
         beklenen = ", ".join(q["beklenen"]) or "bilgi uydurmadan 'bulamadım' / İK'ya yönlendirme"
         beklenen += f" ({q['kaynak']})" if q.get("kaynak") else ""
+        if q["set"] == "yeni":
+            beklenen += f" — grup: {q['grup']}"
         cevap = "\n".join(f"> {c}" for c in (r["cevap"] or "").splitlines()) or "> (cevap yok)"
         etiketler = (f"hata={r['hata']}" if r.get("hata")
                      else ", ".join(f"{a}={r[a]}" for a in [*ETIKETLER, "sabit_cekilme"]))
@@ -507,12 +539,16 @@ def main(argv=None) -> int:
     ap.add_argument("--sinir", type=int, default=0, help="Yalnız ilk N soru (kısa deneme)")
     ap.add_argument("--devam", action="store_true", help="Var olan CSV'deki eksik satırları tamamla")
     ap.add_argument("--yalniz-ozet", action="store_true")
+    ap.add_argument("--yeni-set", action="store_true", help="Görülmemiş seti de sor")
+    ap.add_argument("--sonek", default="_h", help="Çıktı dosyası soneki")
     a = ap.parse_args(argv)
+    global CSV_ADI, RAPOR_ADI, ELLE_ADI
+    CSV_ADI, RAPOR_ADI, ELLE_ADI = dosya_adlari(a.sonek)
 
     klasor = Path(a.cikti)
     klasor.mkdir(parents=True, exist_ok=True)
     yol = klasor / CSV_ADI
-    sorular = sorulari_yukle()
+    sorular = sorulari_yukle(yeni=YENI_SET if a.yeni_set else None)
     metinler = madde_metinleri()
     if a.yalniz_ozet:
         csv_yaz(yol, yeniden_etiketle(csv_oku(yol), sorular, metinler), ekle=False)
