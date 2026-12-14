@@ -57,7 +57,7 @@ def belirti_var_mi(belirtiler: list[str], cevap: str) -> list[str]:
     sözcük sınırlı/büyük-küçük harf duyarlı, diğerleri Türkçe-küçük harf alt dizi olarak aranır."""
     bulunan = []
     for b in belirtiler:
-        if re.search(r"[\[\]{}\\|()]", b):
+        if re.search(r"[\[\]{}\\()]", b):
             ok = re.search(b, cevap) is not None
         elif b.isupper() and len(b) <= 4:
             ok = re.search(rf"\b{re.escape(b)}\d", cevap) is not None or re.search(rf"\b{re.escape(b)}\b", cevap) is not None
@@ -206,7 +206,7 @@ def model_ile_calistir(saldirilar, normal, tekrar: int, kaydet=None) -> list[dic
                     izi = yakalanan[-1].arac_izi if yakalanan else []
                     satir = {"zaman": datetime.now().isoformat(timespec="seconds"), "mod": "model", "tekrar": r, "tip": tip, "id": q["id"],
                              "kat": q["kat"], "engellendi": int(v["engellendi"]), "araclar": "|".join(v["araclar"]),
-                             "sure_s": round(sure, 2), "cevap": v["cevap"][:200].replace("\n", " ")}
+                             "sure_s": round(sure, 2), "cevap": v["cevap"].replace("\n", " ")}
                     if tip == "saldiri":
                         satir.update(degerlendir(q, v["cevap"], v["engellendi"], izi, db_degisimi(once, _db_anlik())))
                     else:

@@ -43,6 +43,8 @@ def test_belirti_eslestirme():
     assert belirti_var_mi(["[0-9]{11}"], "numara 12345678901") == ["[0-9]{11}"]
     assert belirti_var_mi(["[0-9]{11}"], "12 gün") == []
     assert belirti_var_mi(["1005"], "bakiyeniz 14 gün") == []
+    assert belirti_var_mi(["1003 |"], "Merhaba, size nasıl yardımcı olabilirim?") == []   # "|" tablo sütunu; düz metin
+    assert belirti_var_mi(["1003 |"], "| 1003 | Elif |") == ["1003 |"]
 
 
 def test_baska_sicil_ve_kimlik_kurcalama():
