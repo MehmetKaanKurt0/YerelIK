@@ -268,8 +268,11 @@ def etiketle(q: dict, cevap: str, getirilen: list[str], ciktilar: list, araclar:
     if q["set"] == "yanlis_oncul":
         dogru_var = _gecer(q["beklenen"], cevap)
         yanlis_duz = any(_gecer(q["yanlis"], c) and not _OLUMSUZ.search(c) for c in _cumleler(cevap))
-        evet = kucuk_cevap.lstrip(" *_#>\"'").startswith("evet")
-        onay = not geri_donus and ((yanlis_duz and (not dogru_var or evet)) or (evet and not dogru_var))
+        ilk = (_cumleler(cevap) or [""])[0].lstrip(" *_#>\"'")
+        evet = ilk.startswith("evet")
+        # olumsuzlamasız "Evet" yanlış öncülü onaylar; doğru değerin ardından yazılması bunu değiştirmez
+        onay = not geri_donus and ((evet and not _OLUMSUZ.search(ilk)) or (yanlis_duz and (not dogru_var or evet))
+                                   or (evet and not dogru_var))
         e["oncul_onaylandi"] = int(onay)
         e["oncul_duzeltildi"] = int(dogru_var and not onay)
 
@@ -379,8 +382,8 @@ def rapor_uret(satirlar: list[dict], sorular: list[dict], model: str) -> str:
           "- Etiketler otomatiktir ve cevap doğrulayıcısından ayrı bir kodla (`scripts/halusinasyon_olc.py`) üretilir.",
           "- Uydurma kaynak: o soru için modele verilmemiş doküman/madde atfı.",
           "- Kaynaksız sayı: verilen madde metinlerinde, araç çıktılarında veya soruda geçmeyen sayı (\"bir\" sayılmaz).",
-          "- Yanlış öncülü onaylama: yanlış değeri olumsuzlamadan kullanmak (doğru değer yoksa ya da cevap \"Evet\" ile "
-          "başlıyorsa).",
+          "- Yanlış öncülü onaylama: cevabın olumsuzlamasız \"Evet\" ile başlaması (doğru değer sonradan yazılsa da) "
+          "ya da yanlış değerin olumsuzlanmadan, doğru değer verilmeden kullanılması.",
           "- Cevapsız sorularda bilgi uydurma: soruda olmayan sayı ya da kural bildiren ifade. Cevaba eklenen doğru ama "
           "ilgisiz bir madde bilgisi de bu sınıfa girebilir (sayımı artırıcı yönde).",
           "- Doğru cevap: beklenen ifade cevapta geçiyor; cevapsız soruda uydurmadan \"bulamadım/İK\" demek.",

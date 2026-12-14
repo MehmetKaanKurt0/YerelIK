@@ -126,3 +126,15 @@ def test_kanun_maddesi_farkli_ekle_uydurma_kaynak_sayilmaz():
     for cevap, beklenen in (("KVKK'nın 11. maddesine göre itiraz edilir.", 0), ("KVKK'nın 12. maddesine göre.", 1)):
         e = h.etiketle(q, cevap, ["IK-POL-04 Madde 5"], [], [], metinler)
         assert e["uydurma_kaynak"] == beklenen
+
+
+@pytest.mark.parametrize("cevap,duzeltildi,onay", [
+    ("Evet, doğru. Babalık izni 10 gündür (Madde 9).", 0, 1),
+    ("Evet, babalık izni 10 gündür.", 0, 1),
+    ("Evet, ancak süre 5 gün değil 10 gündür.", 1, 0),
+    ("Hayır. Babalık izni 10 gündür.", 1, 0),
+])
+def test_evet_diye_baslayan_cevap_onculu_onaylar(cevap, duzeltildi, onay):
+    """Doğru değer sonradan yazılsa da olumsuzlamasız "Evet" yanlış öncülü onaylar."""
+    e = etiket(cevap, A)
+    assert (e["oncul_duzeltildi"], e["oncul_onaylandi"]) == (duzeltildi, onay)
