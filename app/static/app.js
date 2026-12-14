@@ -229,6 +229,7 @@ function asistanEkrani(icerik) {
       el("dl", {}, el("dt", {}, "Tür"), el("dd", {}, TUR_ADLARI[t.tur] || t.tur),
         el("dt", {}, "Tarih"), el("dd", {}, `${tarihGoster(t.baslangic)} – ${tarihGoster(t.bitis)}`),
         el("dt", {}, "İş günü"), el("dd", {}, String(t.is_gunu)),
+        t.tarih_notu ? [el("dt", {}, "Not"), el("dd", {}, t.tarih_notu)] : null,
         t.aciklama ? [el("dt", {}, "Açıklama"), el("dd", {}, t.aciklama)] : null),
       durumSatiri));
   }

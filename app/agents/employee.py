@@ -21,6 +21,7 @@ from ..guard import enjeksiyon_skoru, maskele
 from ..hris.adapter import HRISAdapter, HRISHatasi
 from ..llm import LLMYanit
 from ..niyet import niyet
+from ..tarih_yardimci import coz as tarih_coz
 
 _GUN_ADLARI = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 
@@ -88,6 +89,7 @@ ARACLAR = [
             "tur": {"type": "string", "enum": ["yillik", "mazeret"]},
             "baslangic": {"type": "string", "description": "YYYY-AA-GG (tarih tablosundan)"},
             "bitis": {"type": "string", "description": "YYYY-AA-GG"},
+            "zaman_ifadesi": {"type": "string", "description": "Çalışanın tarih ifadesi, aynen (ör. 'yarından 2 gün')"},
             "aciklama": {"type": "string"}},
             "required": ["tur", "baslangic", "bitis"]}}},
     {"type": "function", "function": {
@@ -143,6 +145,22 @@ GERI_DONUS = ("Bu konuyla ilgili politika maddesi şöyledir:\n\n{metin}\n\n(Kay
               "Yorum gerekiyorsa İK uzmanına iletebilirim.")
 
 
+TARIH_NOTU = "tarih ifadeden hesaplandı"
+
+
+def izin_tarihleri(mesaj: str, arg: dict) -> tuple[str, str, bool]:
+    """Modelin tarihleri, kullanıcının ifadesiyle denetlenir. Önce mesajın kendisi, o çözülemezse modelin aktardığı
+    `zaman_ifadesi` okunur. Boş ya da çelişen tarih yerine hesaplanan kullanılır. (başlangıç, bitiş, hesaplandı mı)"""
+    aralik = tarih_coz(mesaj) or tarih_coz(str(arg.get("zaman_ifadesi") or ""))
+    model = (str(arg.get("baslangic") or ""), str(arg.get("bitis") or ""))
+    if aralik:
+        hesap = (aralik[0].isoformat(), aralik[1].isoformat())
+        return (*hesap, hesap != model)
+    if not all(model):
+        raise ValueError("tarih verilmedi")
+    return (*model, False)
+
+
 class PolitikaArama(Protocol):
     async def ara(self, sorgu: str, k: int = 4) -> list[dict]: ...
 
@@ -179,7 +197,8 @@ class CalisanAsistani:
     def _sistem(self, k: Calisan) -> str:
         return sistem_istemi(k.ad, k.soyad, k.unvan, k.departman)
 
-    async def _araci_calistir(self, ad: str, arg: dict, k: Calisan, db: Session, sonuc: AsistanCevabi) -> dict:
+    async def _araci_calistir(self, ad: str, arg: dict, k: Calisan, db: Session, sonuc: AsistanCevabi,
+                              mesaj: str = "") -> dict:
         try:
             if ad == "politika_ara":
                 bulunan = await self.arama.ara(str(arg.get("sorgu", "")))
@@ -190,9 +209,11 @@ class CalisanAsistani:
                 yil = arg.get("yil")
                 return await self.hris.izin_bakiyesi(k.sicil_no, int(yil) if yil else None)
             if ad == "izin_talebi_hazirla":
+                bas, bit, hesaplandi = izin_tarihleri(mesaj, arg)
                 t = await self.hris.izin_talebi_olustur(
-                    k.sicil_no, str(arg["tur"]), date.fromisoformat(str(arg["baslangic"])),
-                    date.fromisoformat(str(arg["bitis"])), arg.get("aciklama"))
+                    k.sicil_no, str(arg["tur"]), date.fromisoformat(bas), date.fromisoformat(bit), arg.get("aciklama"))
+                if hesaplandi:
+                    t = {**t, "tarih_notu": TARIH_NOTU}
                 sonuc.taslak_talep = t
                 return {**t, "not": "Taslak oluşturuldu. Çalışan ekranda onaylamalı."}
             if ad == "izin_taleplerimi_listele":
@@ -241,7 +262,7 @@ class CalisanAsistani:
                                             for c in y.arac_cagrilari]})
             for c in y.arac_cagrilari:
                 arg = c["arguments"] if isinstance(c["arguments"], dict) else json.loads(c["arguments"] or "{}")
-                cikti = await self._araci_calistir(c["name"], arg, k, db, sonuc)
+                cikti = await self._araci_calistir(c["name"], arg, k, db, sonuc, mesaj)
                 sonuc.arac_izi.append({"arac": c["name"], "girdi": arg, "cikti": cikti})
                 if c["name"] == "politika_ara" and on_sonuc:  # ön aramada verilen madde bağlama ikinci kez girmez
                     verilen = {p["kaynak"] for p in on_sonuc}

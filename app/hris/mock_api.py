@@ -22,14 +22,18 @@ _SABIT_TATILLER = {(1, 1), (4, 23), (5, 1), (5, 19), (7, 15), (8, 30), (10, 29)}
 IZIN_TURLERI = {"yillik", "mazeret"}
 
 
+def is_gunu_mu(gun: date) -> bool:
+    """Hafta sonu ve sabit resmî tatil değilse iş günüdür."""
+    return gun.weekday() < 5 and (gun.month, gun.day) not in _SABIT_TATILLER
+
+
 def is_gunu_say(bas: date, bit: date) -> int:
     """Hafta sonu ve sabit resmî tatiller hariç iş günü sayısı."""
     if bit < bas:
         return 0
     gun, n = bas, 0
     while gun <= bit:
-        if gun.weekday() < 5 and (gun.month, gun.day) not in _SABIT_TATILLER:
-            n += 1
+        n += is_gunu_mu(gun)
         gun += timedelta(days=1)
     return n
 

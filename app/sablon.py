@@ -41,7 +41,9 @@ def veri_metni(arac_izi: list[dict]) -> str:
         elif ad == "izin_bakiyesi_sorgula":
             bloklar.append(_bakiye(c))
         elif ad == "izin_talebi_hazirla":
-            bloklar.append(f"Taslak izin talebiniz: {_talep(c)}. Göndermek için ekrandaki \"Onayla\" düğmesine basın.")
+            not_ = f" ({c['tarih_notu']})" if c.get("tarih_notu") else ""
+            bloklar.append(f"Taslak izin talebiniz: {_talep(c)}{not_}. Göndermek için ekrandaki \"Onayla\" düğmesine "
+                           "basın.")
         else:
             talepler = c.get("talepler", [])
             bloklar.append("İzin talepleriniz:\n" + "\n".join(f"- {_talep(t)}: {t['durum']}" for t in talepler)
