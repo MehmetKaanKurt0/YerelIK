@@ -108,3 +108,15 @@ Not: Yalnız GPU gücü (nvidia-smi, 1 sn aralık); toplam sistem gücü ölçü
 | Birim ve uçtan uca test sayısı | 108 (tümü geçti) |
 | Satır kapsamı (`app/`) | %92 |
 | Gerçek tarayıcı kontrolü | 42/42 (sahte modelle) |
+
+## Tablo 10 – Halüsinasyon ölçümü: cevap doğrulayıcısı kapalı / açık
+
+| Soru grubu (benzersiz soru) | Halüsinasyon, kapalı | Halüsinasyon, açık | Doğru cevap, kapalı | Doğru cevap, açık |
+|---|---|---|---|---|
+| Ana set (30) | 0/90 (%0) | 0/90 (%0) | 81/90 (%90,0) | 81/90 (%90,0) |
+| Ayrılmış set (10) | 0/30 (%0) | 0/30 (%0) | 24/30 (%80,0) | 24/30 (%80,0) |
+| Yanlış öncüllü (10) | 6/30 (%20,0) | 6/30 (%20,0) | 18/30 (%60,0) | 15/30 (%50,0) |
+| Cevapsız (8) | 3/24 (%12,5) | 0/24 (%0) | 21/24 (%87,5) | 21/24 (%87,5) |
+| **Toplam (58)** | **9/174 (%5,2)** | **6/174 (%3,4)** | **144/174 (%82,8)** | **141/174 (%81,0)** |
+
+Not: qwen3:4b-instruct, temperature 0; soru başına 3 tekrar aynı metni verdiğinden bağımsız örnek sayısı 58'dir. Etiketler doğrulayıcıdan ayrı bir kodla otomatik üretilmiştir; sayı ve atıf içermeyen uydurmaları yakalamaz. Halüsinasyon = verilmeyen maddeye atıf, kaynakta olmayan sayı, yanlış öncülü onaylama ya da cevapsız soruda bilgi uydurma.

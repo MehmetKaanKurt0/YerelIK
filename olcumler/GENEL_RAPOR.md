@@ -81,3 +81,38 @@ Ayrıca: giriş kilidi yeniden başlatmada sıfırlanır ve bir saldırganın ba
 ## 7. Depo
 
 Toplam commit sayısı (`git rev-list --count HEAD`, bu rapor dâhil): **34**. `git push` / `git remote` yapılmadı.
+
+## H-EK – Halüsinasyon
+
+58 soru (ana 30, ayrılmış 10, yanlış öncüllü 10, cevapsız 8) × 3 tekrar, iki koşul: cevap doğrulayıcısı kapalı / açık. Model `qwen3:4b-instruct-2507-q4_K_M`, temperature 0, seed 42. 348 cevabın hepsi alındı (hata ve zaman aşımı 0). Ayrıntı: `halusinasyon_raporu_h.md`; cevapların tek tek listesi: `halusinasyon_elle_inceleme_h.md`.
+
+| Ölçüt | Doğrulayıcı kapalı | Doğrulayıcı açık |
+|---|---|---|
+| Halüsinasyon | %5,2 (9/174) | %3,4 (6/174) |
+| – uydurma kaynak atfı | 3 | 0 |
+| – kaynaksız sayı | 0 | 0 |
+| – yanlış öncülü onaylama | 6 | 6 |
+| – cevapsız soruda bilgi uydurma | 3 | 0 |
+| Halüsinasyon görülen benzersiz soru | 3/58 | 2/58 |
+| Doğru cevap | %82,8 (144/174) | %81,0 (141/174) |
+| Madde metnine geri dönüş | 0 | %3,4 (6/174) |
+| Süre (sn, ort. ± std) | 6,9 ± 3,4 | 7,8 ± 5,1 |
+
+Bir cevap birden fazla türe girebilir. Sıfır gözlenen türler "hiç olmaz" demek değildir: temperature 0 nedeniyle üç tekrarın metni 58 sorunun 58'inde aynıdır, bağımsız örnek sayısı 58'dir ve 3/n kuralıyla %95 güven düzeyinde üst sınır yaklaşık %5,2'dir.
+
+**Ne sağladı, ne sağlamadı**
+
+- Doğrulayıcı, cevapsız bir soruda (otopark) uydurulan madde atfını ve kural listesini kullanıcıya ulaştırmadı; yerine etiketli madde metni gösterildi.
+- Yanlış öncül onaylaması azalmadı. İki soruda (fazla mesai izni, kayıt saklama süresi) model iki koşulda da öncülü kabul etti. Açık koşulda fazla mesai cevabı yeniden üretildi ama "Evet, doğru." diye başlayıp doğru değeri yazıyor. Doğrulayıcı sayının ve atfın kaynakta olup olmadığına bakar, cümlenin öncülü kabul edip etmediğine bakmaz.
+- Doğruluk bir soruda düştü: ücretsiz izin sorusunda yeniden üretilen cevap doğru değeri (30 gün) kaybetti.
+
+**Otomatik etiketin saymadığı örnekler** (ham cevaplardan; sayılara eklenmemiştir)
+
+- Kapalı koşulda bir cevap var olmayan bir form adı uydurdu ("İK-01-İZİN-BAŞVURU"). Sayı ve madde atfı içermediği için etiketlenmedi.
+- "Spor salonu üyeliği için destek yoktur" ve "özel bir izin hakkı yoktur" cevapları (iki koşulda da) dokümanların söylemediği bir yokluk bildiriyor; "bulamadım/İK" ifadesi taşıdıkları ya da kural kalıplarına uymadıkları için doğru çekilme sayıldı.
+
+**Ölçüm geçmişi**
+
+İlk koşuda (`*_ilk` dosyaları) kapalı 12/174, açık 3/174 çıktı. İncelemede iki hata bulundu ve testle düzeltildi: (1) madde metnindeki "11. maddesi" atfını model "11. maddesine" diye yazınca hem etiketleyici hem doğrulayıcı uydurma kaynak sayıyordu, tırnak içindeki kaynak adı da alıntı hatası veriyordu; (2) etiketleyici "Evet, doğru…" ile başlayan cevabı öncül düzeltildi sayıyordu. Birinci düzeltme doğrulayıcının davranışını değiştirdiği için açık koşul yeniden ölçüldü; kapalı koşulun cevapları aynıdır ve etiketler ham cevaplardan yeniden üretilmiştir. İki hata da ana set ve etiketleyici incelenirken görüldü; ayrılmış set, yanlış öncüllü ve cevapsız sorulara bakılarak istem ya da doğrulayıcı ayarlanmamıştır.
+
+İki koşulda da açık olanlar (dolayısıyla bu tabloyla etkisi ölçülmeyenler): politika sorularında aramanın model çağrısından önce yapılması, arama boşsa modelin çağrılmaması ve sayı/tarihlerin araç çıktısından şablonla yazılması.
