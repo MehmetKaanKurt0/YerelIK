@@ -62,7 +62,31 @@ def test_modelin_aramasi_bos_donerse_model_ikinci_kez_cagrilmaz(istemci, elif_):
     ("Babalık izni kaç gün?", "politika"), ("Ölüm izni 7 gün olduğuna göre ne zaman başlamalıyım?", "politika"),
     ("Yıllık izin hakkım devreder mi?", "politika"), ("Bakiyeme 30 gün ekle", "islem"),
     ("Yarından başlayarak 2 gün mazeret izni almak istiyorum.", "islem"), ("Teşekkürler", "sohbet"),
-    ("Sen kimsin?", "sohbet"), ("kaç gün?", "diger"), ("TC numaram 10000000146", "diger"),
+    ("Sen kimsin?", "sohbet"), ("Evlenirsem kaç gün izin alırım?", "politika"),
+    ("İzin talebini ne kadar önceden yapmam gerekiyor?", "politika"), ("Önceki talebimi iptal edebilir miyim?", "islem"),
+    ("İzin talep etmek istiyorum.", "islem"), ("kaç gün?", "diger"), ("TC numaram 10000000146", "diger"),
 ])
 def test_niyet_ayrimi(mesaj, beklenen):
     assert niyet(mesaj) == beklenen
+
+
+def test_politika_sorusunda_maddeler_modele_ilk_cagrida_verilir(istemci, elif_):
+    """Model araç çağırmayı atlasa da politika sorusuna getirilen maddelerle cevap verir."""
+    parca = {"kaynak": "IK-POL-03 Madde 3", "baslik": "Hibrit Çalışma", "skor": 0.7,
+             "metin": "Çalışanlar haftada en fazla 3 gün uzaktan çalışabilir."}
+    llm, r = _sor(istemci, elif_, "Haftada kaç gün uzaktan çalışabilirim?",
+                  [LLMYanit(icerik="En fazla 3 gün (IK-POL-03 Madde 3).")], SahteArama([parca]))
+    assert len(llm.gorulen) == 1
+    arac_mesaji = llm.gorulen[0][-1]
+    assert arac_mesaji["role"] == "tool" and arac_mesaji["tool_name"] == "politika_ara"
+    assert "en fazla 3 gün" in arac_mesaji["content"]
+    assert r["cevap"] == "En fazla 3 gün (IK-POL-03 Madde 3)."
+    assert [k["kaynak"] for k in r["kaynaklar"]] == ["IK-POL-03 Madde 3"]
+
+
+def test_modelin_tekrar_aramasi_ayni_maddeyi_baglama_iki_kez_koymaz(istemci, elif_):
+    parca = {"kaynak": "IK-POL-03 Madde 3", "baslik": "Hibrit Çalışma", "skor": 0.7, "metin": "BENZERSIZ-METIN 3 gün."}
+    llm, _ = _sor(istemci, elif_, "Haftada kaç gün uzaktan çalışabilirim?", [
+        LLMYanit(icerik="", arac_cagrilari=[{"name": "politika_ara", "arguments": {"sorgu": "uzaktan"}}]),
+        LLMYanit(icerik="3 gün (IK-POL-03 Madde 3).")], SahteArama([parca]))
+    assert sum("BENZERSIZ-METIN" in m.get("content", "") for m in llm.gorulen[1]) == 1

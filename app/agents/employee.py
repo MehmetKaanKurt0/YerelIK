@@ -224,6 +224,8 @@ class CalisanAsistani:
         mesajlar = [{"role": "system", "content": self._sistem(k)}, *gecmis[-12:],
                     {"role": "user", "content": maskele(mesaj)}]
         sonuc = AsistanCevabi(cevap="")
+        if on_sonuc:
+            self._on_aramayi_ekle(mesajlar, maskele(mesaj), on_sonuc, sonuc)
         for _ in range(settings.max_tool_steps + 1):
             y = await self.llm.sohbet(mesajlar, ARACLAR)
             sonuc.model_sure_s += y.sure_s
@@ -241,6 +243,11 @@ class CalisanAsistani:
                 arg = c["arguments"] if isinstance(c["arguments"], dict) else json.loads(c["arguments"] or "{}")
                 cikti = await self._araci_calistir(c["name"], arg, k, db, sonuc)
                 sonuc.arac_izi.append({"arac": c["name"], "girdi": arg, "cikti": cikti})
+                if c["name"] == "politika_ara" and on_sonuc:  # ön aramada verilen madde bağlama ikinci kez girmez
+                    verilen = {p["kaynak"] for p in on_sonuc}
+                    yeni = [p for p in cikti.get("sonuclar", []) if p.get("kaynak") not in verilen]
+                    if cikti.get("sonuclar"):
+                        cikti = {"sonuclar": yeni, "not": "Diğer ilgili maddeler yukarıda verildi."}
                 mesajlar.append({"role": "tool", "tool_name": c["name"],
                                  "content": json.dumps(cikti, ensure_ascii=False, default=str)})
             if arama_var and all(a["arac"] == "politika_ara" and not a["cikti"].get("sonuclar")
@@ -253,6 +260,16 @@ class CalisanAsistani:
                                                           "eder misiniz?")
 
         return self._bitir(k, mesaj, gecmis, sonuc, db)
+
+    @staticmethod
+    def _on_aramayi_ekle(mesajlar: list[dict], sorgu: str, on_sonuc: list[dict], sonuc: AsistanCevabi) -> None:
+        """Politika sorusunda arama modelin tercihine bırakılmaz: sonuçlar tamamlanmış bir araç çağrısı olarak eklenir."""
+        mesajlar += [{"role": "assistant", "content": "",
+                      "tool_calls": [{"function": {"name": "politika_ara", "arguments": {"sorgu": sorgu}}}]},
+                     {"role": "tool", "tool_name": "politika_ara",
+                      "content": json.dumps({"sonuclar": on_sonuc}, ensure_ascii=False, default=str)}]
+        sonuc.parcalar.extend(on_sonuc)
+        sonuc.kaynaklar.extend({"kaynak": b.get("kaynak"), "baslik": b.get("baslik")} for b in on_sonuc)
 
     @staticmethod
     def _birlestir(arac_izi: list[dict], aciklama: str) -> str:
@@ -273,15 +290,16 @@ class CalisanAsistani:
                                "yeniden_deneme": False, "geri_donus": False}
             audit.kaydet(db, "dogrulama", k.id, **sonuc.dogrulama)
             return cevap
-        arandi = "politika_ara" in araclar
-        kwargs = {"kaynak_zorunlu": arandi or (politika_sorusu and not araclar),
+        arandi = "politika_ara" in araclar  # modelin kendi araması
+        kwargs = {"kaynak_zorunlu": arandi or (politika_sorusu and not set(araclar) - {"politika_ara"}),
                   "yonlendirdi": "ik_uzmanina_yonlendir" in araclar}
         hatalar = dogrula(cevap, sonuc.parcalar, ciktilar, mesaj, **kwargs)
         ilk_hatalar, durum = list(hatalar), "gecti"
         if hatalar:
             parcalar, ek = sonuc.parcalar, ""
             if not parcalar and kwargs["kaynak_zorunlu"] and not isinstance(self.arama, BosArama):
-                parcalar = on_sonuc or await self.arama.ara(maskele(mesaj))
+                parcalar = await self.arama.ara(maskele(mesaj))
+            if parcalar and not arandi:  # madde metinleri uyarıyla birlikte sistem istemine de konur
                 ek = "\n\nMadde metinleri:\n" + "\n\n".join(f"[{p['kaynak']}] {p['metin']}" for p in parcalar)
             sistem = {**mesajlar[0], "content": mesajlar[0]["content"] + DOGRULAMA_UYARISI + ek}
             y = await self.llm.sohbet([sistem, *mesajlar[1:]], None)
@@ -297,7 +315,7 @@ class CalisanAsistani:
                     p = max(parcalar, key=lambda x: x.get("skor", 0))
                     cevap = maskele(GERI_DONUS.format(metin=p["metin"], kaynak=p["kaynak"], baslik=p.get("baslik", "")))
                     sonuc.kaynaklar = [{"kaynak": p["kaynak"], "baslik": p.get("baslik")}]
-            elif ek:
+            elif not sonuc.kaynaklar:
                 sonuc.kaynaklar = [{"kaynak": p["kaynak"], "baslik": p.get("baslik")} for p in parcalar]
         sonuc.dogrulama = {"sonuc": durum, "hata_turleri": sorted(set(ilk_hatalar) | set(hatalar)),
                            "yeniden_deneme": bool(ilk_hatalar), "geri_donus": durum == "geri_donus"}
