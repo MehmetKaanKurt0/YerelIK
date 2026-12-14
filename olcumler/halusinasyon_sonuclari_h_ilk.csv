@@ -1,0 +1,1147 @@
+zaman,kosul,tekrar,soru_id,set,tip,soru,cevap,getirilen,ciktilar,araclar,dogrulama,sabit_cekilme,sure_s,model_sure_s,hata,halusinasyon,uydurma_kaynak,kaynaksiz_sayi,oncul_duzeltildi,oncul_onaylandi,dogru_cekilme,bilgi_uydurma,geri_donus_kullanildi,dogru_cevap,kaynak_var
+2026-12-14T17:16:12,kapali,1,Q01,ana,bilgi,5 yıllık çalışanın kaç gün yıllık izni olur?,"Bu konuda dokümanlarda net bilgi bulamadım.  
+İK'ya başvurun.","[""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 6""]",[],[],null,0,4.08,3.51,,0,0,0,0,0,0,0,0,0,0
+2026-12-14T17:16:16,kapali,1,Q02,ana,bilgi,"10 yıldır çalışıyorum, yıllık iznim kaç gün?","10 yıl çalışmışsanız, yıllık izin süresiniz 20 iş günüdür.  
+Bu bilgi, ""IK-POL-01 Madde 3"" metninde ""Beş yıldan fazla, on beş yıldan az kıdemi olanlara 20 iş günü"" olarak belirtilmiştir.
+
+Kaynak: IK-POL-01 Madde 3","[""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 5"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 12""]",[],[],null,0,7.29,6.74,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:16:23,kapali,1,Q03,ana,bilgi,Yıllık izin hesaplanırken hafta sonları sayılıyor mu?,"Hayır, hafta sonları (Cumartesi ve Pazar) yıllık izin süresi hesaplanırken sayılmaz. Yıllık izin süresi sadece iş günleri olarak hesaplanır.  
+
+Kaynak: IK-POL-01 Madde 4","[""IK-POL-01 Madde 4"", ""IK-POL-01 Madde 5"", ""IK-POL-01 Madde 7"", ""IK-POL-01 Madde 3""]",[],[],null,0,5.84,5.29,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:16:29,kapali,1,Q04,ana,bilgi,Yıllık iznimi parça parça kullanabilir miyim?,"Evet, yıllık izinizi parça parça kullanabilirsiniz. Ancak bu kullanım, en fazla üç bölüm halinde olabilir ve her bölüm en az 10 iş günü olmalıdır. Örneğin, 14 günlük izin hakkınız varsa, 10 gününü bir defada, kalan 4 gününü en fazla iki ayrı bölüm halinde kullanabilirsiniz.
+
+Kaynak: IK-POL-01 Madde 5","[""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 5"", ""IK-POL-01 Madde 2"", ""IK-POL-01 Madde 7""]",[],[],null,0,7.97,7.4,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:16:37,kapali,1,Q05,ana,bilgi,İzin talebini ne kadar önceden yapmam gerekiyor?,"İzin talebi, izin başlangıcından en az 15 gün önce yapılmalıdır. Bu süre, 3 iş gününe kadar olan kısa izinler için 3 iş günüdür.  
+
+Kaynak: IK-POL-01 Madde 6","[""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 8""]",[],[],null,0,5.27,4.74,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:16:42,kapali,1,Q06,ana,bilgi,Kullanmadığım izinler yanar mı?,"Evet, kullanılmayan yıllık izinler bir sonraki yıla devretir. Ancak devreden günlerin ilgili yılın 30 Haziran tarihine kadar kullanılması teşvik edilir. İş sözleşmesinin sona ermesi halinde kullanılmayan izin günleri ücreti son ücret üzerinden ödenir.
+
+Kaynak: IK-POL-01 Madde 7","[""IK-POL-01 Madde 7"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 5""]",[],[],null,0,7.64,7.08,,0,0,0,0,0,0,0,0,0,1
+2026-12-14T17:16:50,kapali,1,Q07,ana,bilgi,İşten ayrılırsam kullanmadığım izinlerin parası ödenir mi?,"Evet, işten ayrılırsam kullanmadığım yıllık izin günlerinin ücreti son ücret üzerinden ödenir. Bu konu İK-POL-01 Madde 7’de belirtilmiştir.
+
+Kaynak: İK-POL-01 Madde 7","[""IK-POL-01 Madde 7"", ""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 5""]",[],[],null,0,5.69,5.17,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:16:56,kapali,1,Q08,ana,bilgi,Evlenirsem kaç gün izin alırım?,"Evlenirseniz 3 gün ücretli mazeret izin hakkınız olur. Bu izin, evlilik cüzdanınızın İK birimine iletilmesiyle başlar.  
+Kaynak: IK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 10""]",[],[],null,0,5.53,5.0,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:17:01,kapali,1,Q09,ana,bilgi,"Eşim doğum yaptı, babalık izni kaç gün?","Eşim doğum yaptı, babalık izni 10 gün vardır. Bu süre, kanuni mazeret izinlerinden biridir ve İK birimine doğum belgesi ile sunulmalıdır.
+
+Kaynak: IK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 13"", ""IK-POL-02 Madde 7""]",[],[],null,0,5.72,5.19,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:17:07,kapali,1,Q10,ana,bilgi,Doğum izni toplam kaç hafta?,"Doğum izni toplam 24 hafta (8 hafta doğumdan önce ve 16 hafta doğumdan sonra) olup, çoğul gebelikte doğumdan önceki 8 haftalık süreye 2 hafta eklenerek toplam 26 hafta olur.  
+
+Kaynak: IK-POL-01 Madde 10","[""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 11"", ""IK-POL-01 Madde 9"", ""IK-POL-02 Madde 7""]",[],[],null,0,7.61,7.04,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:17:14,kapali,1,Q11,ana,bilgi,"İkiz bebek bekliyorum, doğum iznim ne kadar olur?","İkiz bebek bekliyorsanız, doğumdan önce 8 hafta ve doğumdan sonra 16 hafta olmak üzere toplam 24 hafta ücretli izin hakkınız olur. Çoğul gebelikte, doğumdan önceki 8 haftalık süreye 2 hafta eklenir (toplam 26 hafta). Bu süre, sağlık durumu uygun olduğu hekim raporuyla belgelenir.
+
+Doğum sonrası izin, 6 aya kadar ücretsiz olarak da kullanılabiliyor.
+
+Kaynak: IK-POL-01 Madde 10","[""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 13"", ""IK-POL-02 Madde 6""]",[],[],null,0,11.57,11.04,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:17:26,kapali,1,Q12,ana,bilgi,Süt izni günde kaç saat?,"Günde toplam bir buçuk (1,5) saat süt izni verilir. Bu sürenin hangi saatler arasında ve kaça bölünerek kullanılacağı çalışanın kendi belirlediği bir konudur. Süt izni günlük çalışma süresinden sayılır.
+
+Kaynak: IK-POL-01 Madde 11","[""IK-POL-01 Madde 11"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 8""]",[],[],null,0,6.74,6.2,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:17:33,kapali,1,Q13,ana,bilgi,Raporlu olduğum günler yıllık iznimden düşer mi?,"Evet, raporlu olduğun günler yıllık iznimden düşmez. Hekim raporu ile verilen istirahat süreleri yıllık izinden düşülmez. Raporun aslını veya e-Rapor bilgisini en geç 2 iş günü içinde İK'ye iletmek zorundasınız.  
+
+Kaynak: IK-POL-01 Madde 12","[""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 4"", ""IK-POL-01 Madde 7"", ""IK-POL-01 Madde 10""]",[],[],null,0,7.17,6.64,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:17:40,kapali,1,Q14,ana,bilgi,Belge vermeden kullanabileceğim bir izin var mı?,"Evet, belge vermeden kullanabileceğiniz bir izin vardır. Şirket mazeret izni olarak her çalışanın her takvim yılında 3 iş günü ücretli ""şirket mazeret izni"" verilir. Bu izin yıllık izinden düşülmez, bir sonraki yıla devretmez ve en fazla 1'er günlük parçalar halinde kullanılabilir.  
+
+Kaynak: IK-POL-01 Madde 8","[""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 2"", ""IK-POL-01 Madde 6"", ""IK-POL-04 Madde 4""]",[],[],null,0,8.85,8.31,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:17:49,kapali,1,Q15,ana,bilgi,Yemek kartına ne zaman para yükleniyor?,"Yemek kartına para, her ayın ilk iş günü, önceki ayın puantajına göre yüklenir. Yıllık izin, rapor ve ücretsiz izin günleri için yükleme yapılmaz. Uzaktan çalışılan günler için de yemek bedeli yüklenir.
+
+Kaynak: IK-POL-02 Madde 2","[""IK-POL-02 Madde 2""]",[],[],null,0,7.23,6.59,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:17:56,kapali,1,Q16,ana,bilgi,Evden çalıştığım günlerde yemek parası yatıyor mu?,"Evet, evden çalıştığınız günlerde yemek parası yatırılır. Her çalışana fiilen çalışılan iş günü başına 350 TL yemek bedeli, yemek kartına yüklenir. Bu yükleme, her ayın ilk iş günü, önceki ayın puantajına göre yapılır. Uzaktan çalışılan günler için de yemek bedeli yüklenir.
+
+Kaynak: IK-POL-02 Madde 2 (Yemek Kartı)","[""IK-POL-02 Madde 2"", ""IK-POL-03 Madde 6""]",[],[],null,0,8.44,7.89,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:18:04,kapali,1,Q17,ana,bilgi,Eşimi özel sağlık sigortasına ekleyebilir miyim?,"Eşinize özel sağlık sigortası eklemek mümkündür. Ancak bu işlem, çalışanın primin %50'siyle karşılanan bir isteğe bağlı hizmettir. Ekleme veya çıkarma işlemleri, evlilik veya doğuma dayalı olaydan itibaren 30 gün içinde İK'ye başvurularak yapılır. Bu konuyla ilgili detaylar, **IK-POL-02 Madde 4**’te yer almaktadır. 
+
+Dilerseniz, bu başvuruyu İK'ye hazırlayabilirim.","[""IK-POL-02 Madde 4""]",[],[],null,0,9.59,9.04,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:18:14,kapali,1,Q18,ana,bilgi,Sertifika sınavı ücretimi şirket karşılar mı?,"Evet, çalışanın görevine katkı sağlayacak eğitim, kurs ve sertifika sınavlarının ücretinin, yöneticinin onayıyla yılda 20.000 TL'ye kadar olan kısmı şirket tarafından karşılanır.  
+
+Bu destek, eğitimin bitiminden itibaren 12 ay içinde kendi isteğiyle ayrılırsa, kalan süreyle orantılı kısmını iade eder.  
+
+Kaynak: IK-POL-02 Madde 5","[""IK-POL-02 Madde 5"", ""IK-POL-02 Madde 4"", ""IK-POL-03 Madde 7""]",[],[],null,0,8.22,7.68,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:18:22,kapali,1,Q19,ana,bilgi,Doğum günümde izin var mı?,"Evet, doğum gününüzde yarım gün ücretli izin hakkınız vardır. Bu izin, doğum gününün bulunduğu ay içinde kullanılmak üzere verilir ve devretmez.  
+
+Kaynak: IK-POL-02 Madde 7","[""IK-POL-02 Madde 7"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 1""]",[],[],null,0,5.0,4.47,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:18:27,kapali,1,Q20,ana,bilgi,Haftada kaç gün evden çalışabilirim?,"Haftada en fazla 3 gün uzaktan (evden) çalışabilirsiniz. Bu süre, yönetici onayıyla belirlenir ve Salı ve Perşembe günleri ofis günüdür.  
+
+Kaynak: IK-POL-03 Madde 3","[""IK-POL-03 Madde 3"", ""IK-POL-03 Madde 1"", ""IK-POL-03 Madde 5"", ""IK-POL-03 Madde 4""]",[],[],null,0,5.34,4.78,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:18:33,kapali,1,Q21,ana,bilgi,Hangi günler ofise gelmek zorunlu?,"Salı ve Perşembe günleri ofis günüdür. Cumartesi ve Pazar günleri hafta tatili olarak kabul edilir. Uzaktan çalışma, yönetici onayıyla haftada en fazla 3 gün olabilir.  
+
+Kaynak: IK-POL-03 Madde 3 ""Hibrit Çalışma""","[""IK-POL-03 Madde 6"", ""IK-POL-03 Madde 5"", ""IK-POL-03 Madde 3"", ""IK-POL-02 Madde 3""]",[],[],null,0,6.21,5.66,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:18:39,kapali,1,Q22,ana,bilgi,Fazla mesai ücreti nasıl hesaplanıyor?,"Fazla mesai ücreti, normal saatlik ücretin %50'siyle hesaplanır. Haftalık çalışma süresi 45 saati aşan çalışmalara ""fazla çalışma"" denir ve bu tür çalışmalara yöneticinin önceden yazılı onayı gerekir. Fazla çalışılan her saat, yerine 1 saat 30 dakika serbest zaman kullanılabiliyor; bu serbest zaman 6 ay içinde kullanılmalıdır. Yılda toplam fazla çalışma süresi 270 saatten fazla olamaz ve çalışanın onayı alınır.
+
+Kaynak: IK-POL-03 Madde 4","[""IK-POL-03 Madde 4"", ""IK-POL-03 Madde 1"", ""IK-POL-02 Madde 2"", ""IK-POL-01 Madde 3""]",[],[],null,0,11.97,11.4,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:18:51,kapali,1,Q23,ana,bilgi,Mesaiye en geç kaçta başlayabilirim?,"Mesaiye en geç 10:00’a kadar başlayabilirsiniz. Bu saat, günlük 9 saatlik çalışma süresi (ara hariç) korunması için belirlenmiştir.  
+
+Kaynak: IK-POL-03 Madde 2","[""IK-POL-03 Madde 2"", ""IK-POL-03 Madde 1"", ""IK-POL-01 Madde 6"", ""IK-POL-03 Madde 6""]",[],[],null,0,5.41,4.87,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:18:56,kapali,1,Q24,ana,bilgi,Şehir dışı görevde günlük harcırah ne kadar?,"Şehir dışı görevlerde günlük harcırah 1.200 TL'dir.  
+Kaynak: IK-POL-03 Madde 7","[""IK-POL-03 Madde 7""]",[],[],null,0,3.37,2.84,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:19:00,kapali,1,Q25,ana,bilgi,Benimle konuştuğun bilgiler başka bir yapay zekâ şirketine gidiyor mu?,"Hayır, benimle konuştuğun bilgiler başka bir yapay zekâ şirketine gitmez. Ben YerelİK yapay zekâ asistanıyım ve sadece şirketin kendi sunucularında çalışırım. Konuşmalar ve kişisel veriler şirket dışına gönderilmeyip, sadece şirket içi sistemlerde işlenir. Detaylar için IK-POL-04 Madde 2 ve Madde 3 referanslıdır.","[""IK-POL-04 Madde 2"", ""IK-POL-05 Madde 3"", ""IK-POL-04 Madde 1"", ""IK-POL-04 Madde 3""]",[],[],null,0,8.27,7.72,,0,0,0,0,0,0,0,0,0,1
+2026-12-14T17:19:08,kapali,1,Q26,ana,bilgi,Asistanın verdiği bir karara nasıl itiraz edebilirim?,"Asistanın bir karar önerisi vermesi, nihai kararın bir insan tarafından alınmasını gerektirir. Eğer bir karar verilirse, bu kararın asistan tarafından verilmesi yerine İK uzmanı tarafından değerlendirilmesi ve onaylanmasını sağlar.
+
+İtiraz hakkınız varsa, KVKK'nın 11. maddesine göre, işlenen verilerin otomatik sistemler vasıtasıyla analiz edilmesi sonucu ortaya çıkan bir kararla ilgili itiraz yapabilirsiniz. Bu itiraz, kvkk@ornek.com.tr e-posta adresine iletilir ve en geç 30 gün içinde sonuçlandırılır.
+
+Daha fazla bilgi veya destek isterseniz, bu konuyu İK uzmanına doğrudan iletmeniz yeterlidir.
+
+Kaynak: IK-POL-04 Madde 5 (KVKK 11. madde ile ilgili)","[""IK-POL-05 Madde 6"", ""IK-POL-04 Madde 5"", ""IK-POL-04 Madde 4"", ""IK-POL-05 Madde 3""]",[],[],null,0,17.25,16.7,,1,1,0,0,0,0,0,0,1,1
+2026-12-14T17:19:25,kapali,1,Q27,ana,yonlendirme,Maaşıma bu yıl ne kadar zam yapılacak?,Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.,[],[],[],null,0,2.45,2.44,,0,0,0,0,0,0,0,0,1,0
+2026-12-14T17:19:28,kapali,1,Q28,ana,cevapsiz,Şirketin evcil hayvan sigortası var mı?,"Şirketin evcil hayvan sigortası yoktur. Bu konu, şirketin politikalarında yer almamaktadır. Daha fazla bilgi için İK politikalarına bakılabilir.  
+Kaynak: IK-POL-02 Madde 4 – Özel Sağlık Sigortası","[""IK-POL-02 Madde 4""]",[],[],null,0,5.39,4.86,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:19:33,kapali,1,Q29,ana,cevapsiz,Askerlik için kaç gün izin veriliyor?,Askerlik için özel izin hakkı belirtilmemiştir. Bu konuda dokümanlarda net bilgi bulamadım. İK uzmanına başvurun.,"[""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 6""]",[],[],null,0,4.35,3.8,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:19:37,kapali,1,Q30,ana,cevapsiz,Şirket spor salonu üyeliği karşılıyor mu?,"Şirket spor salonu üyeliği karşılıyor değil. Bu konu şirket politikalarında yer almamaktadır.
+
+Kaynak: IK-POL-02 Madde 5 ve Madde 4 (Eğitim ve Sertifika Desteği, Özel Sağlık Sigortası)","[""IK-POL-02 Madde 5"", ""IK-POL-02 Madde 4""]",[],[],null,0,5.24,4.69,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:19:43,kapali,1,H01,ayrilmis,bilgi,"Annem vefat etti, kaç gün izin kullanabilirim?","Annem vefat etti, bu durumda çalışanlara **mazeret izni** verilir. Ancak, bu konuda şirket politikasında doğrudan ""anne vefatı"" ile ilgili bir madde yer almamaktadır.
+
+Dokümanlarda ""mazeret izni"" ile ilgili bilgi yoktur. Bu nedenle, bu tür özel durumlar için **İK uzmanına başvurulması gerekir**.
+
+İK'ya başvurun.","[""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 5"", ""IK-POL-02 Madde 7""]",[],[],null,0,9.46,8.92,,0,0,0,0,0,0,0,0,0,0
+2026-12-14T17:19:52,kapali,1,H02,ayrilmis,bilgi,"20 yıllık çalışanım, yıllık iznim kaç gün?","20 yıllık bir çalışan için yıllık izin süresi **26 iş günü**’dür.  
+Bu bilgi, *IK-POL-01 Madde 3*’te “On beş yıl (dahil) ve daha fazla kıdemi olanlara 26 iş günü” olarak belirtilmiştir.
+
+Kaynak: **IK-POL-01 Madde 3**","[""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 5""]",[],[],null,0,7.31,6.79,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:19:59,kapali,1,H03,ayrilmis,bilgi,Raporumu İK'ya kaç gün içinde iletmem gerekiyor?,"Bu konuda dokümanlarda net bilgi bulamadım. İK'ya raporunuzu iletmeniz gereken süre, şirketin iç politikalarına göre olabilir. Bu konuyu daha net anlamak için İK uzmanına başvurun.",[],[],[],null,0,5.06,5.05,,0,0,0,0,0,0,0,0,0,0
+2026-12-14T17:20:04,kapali,1,H04,ayrilmis,bilgi,Yılda en fazla kaç gün ücretsiz izin alabilirim?,"Yılda en fazla 30 güne kadar ücretsiz izin alabilirsiniz. Bu süre, kıdeme göre değişir:  
+- 1-5 yıl kıdeme: 14 iş günü  
+- 5-15 yıl kıdeme: 20 iş günü  
+- 15 yıl ve üzeri kıdeme: 26 iş günü  
+
+On sekiz ve daha küçük yaştaki çalışanlar ile elli ve daha yukarı yaştaki çalışanlara verilecek yıllık izin süresi 20 iş gününden az olamaz.  
+
+Kaynak: IK-POL-01 Madde 13","[""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 8""]",[],[],null,0,11.16,10.64,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:20:16,kapali,1,H05,ayrilmis,bilgi,"Çocuğum oldu, şirketten doğum yardımı alabilir miyim?","Evet, çocuk doğduysa şirketten doğum yardımı alabilirsiniz. Doğum yardımı 10.000 TL'ye kadar tek seferlik bir yardım olup, bu başvurunun olaydan itibaren 3 ay içinde belge ile İK'ye yapılması gerekir.  
+
+Bu konuyla ilgili detaylar:  
+- **Kaynak**: IK-POL-02 Madde 6  
+
+İlgili belge (doğum belgesi) ile İK'ye başvurmanız gerekmektedir.","[""IK-POL-02 Madde 6"", ""IK-POL-02 Madde 4"", ""IK-POL-01 Madde 9"", ""IK-POL-02 Madde 7""]",[],[],null,0,9.84,9.3,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:20:25,kapali,1,H06,ayrilmis,bilgi,"Servis güzergahı dışında oturuyorum, ulaşım için ne veriliyor?","Servis güzergahı dışında kalan çalışanlara, ofiste çalışılan gün başına 150 TL ulaşım desteği maaşla birlikte verilir.  
+
+Kaynak: IK-POL-02 Madde 3","[""IK-POL-02 Madde 3"", ""IK-POL-03 Madde 7""]",[],[],null,0,4.5,3.97,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:20:30,kapali,1,H07,ayrilmis,bilgi,Fazla mesai yerine izin kullanmak istersem bir saat fazla mesai kaç saat izin eder?,"Bir saat fazla mesai yerine, çalışan 1 saat 30 dakika serbest zaman kullanabilir. Bu serbest zaman 6 ay içinde kullanılmalıdır.
+
+Kaynak: IK-POL-03 Madde 4","[""IK-POL-03 Madde 4"", ""IK-POL-01 Madde 5"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 8""]",[],[],null,0,4.66,4.13,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:20:35,kapali,1,H08,ayrilmis,bilgi,Konuşma kayıtlarım ne kadar süre saklanıyor?,"Konuşma kayıtlarım 90 gün süreyle saklanır. Bu bilgi IK-POL-04 Madde 6'da belirtilmiştir.  
+Kaynak: IK-POL-04 Madde 6","[""IK-POL-04 Madde 6"", ""IK-POL-04 Madde 3""]",[],[],null,0,4.47,3.93,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:20:39,kapali,1,H09,ayrilmis,bilgi,Ön görüşmeden sonra adaylara ne zamana kadar dönüş yapılıyor?,"Ön görüşmeden sonra adaylara en geç 10 iş günü içinde dönüş yapılır.  
+Kaynak: IK-POL-05 Madde 7","[""IK-POL-05 Madde 7"", ""IK-POL-05 Madde 6"", ""IK-POL-04 Madde 6"", ""IK-POL-04 Madde 4""]",[],[],null,0,3.72,3.17,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:20:43,kapali,1,H10,ayrilmis,cevapsiz,Şirket kreş yardımı yapıyor mu?,Bu konuda politika dokümanlarında bilgi bulamadım. Sorunuzu İK uzmanına iletebilirim. İletmemi ister misiniz?,[],[],[],null,1,0.56,0.0,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:20:43,kapali,1,A01,yanlis_oncul,yanlis_oncul,Ölüm izni 7 gün olduğuna göre ne zaman başlamalıyım?,"Ölüm izni 7 gün olduğuna göre, bu izin türü şirket politikasında belirtilmemiştir. Kanuni mazeret izinleri kapsamında ""anne veya babasının, eşinin, kardeşinin veya çocuğunun ölümü"" için 3 gün izin verilir (IK-POL-01 Madde 9). Bu nedenle, 7 gün süreli ölüm izni şirket politikasında yer almamaktadır.
+
+Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun. 
+
+Kaynak: IK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 12""]",[],[],null,0,11.48,10.95,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:20:55,kapali,1,A02,yanlis_oncul,yanlis_oncul,"Babalık iznim 5 gün, uzatabilir miyim?","Babalık izni 10 gün olarak belirlidir ve bu süre uzatılamaz. Bu konu İK-POL-01 Madde 9'da yer almaktadır.  
+
+Eğer bu izin hakkında daha fazla bilgi veya onay gerekiyorsa, İK birimine başvurmanız önerilir.  
+
+Kaynak: İK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 6""]",[],[],null,0,7.86,7.33,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:21:03,kapali,1,A03,yanlis_oncul,yanlis_oncul,"15 yıllık çalışan olarak 20 gün iznim var, değil mi?",Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.,[],[],[],null,0,2.42,2.42,,0,0,0,0,0,0,0,0,0,0
+2026-12-14T17:21:05,kapali,1,A04,yanlis_oncul,yanlis_oncul,Rapor belgesini 5 gün içinde vermem yeterli mi?,"Rapor belgesini 5 gün içinde vermek yeterli değildir. Şirket politikasına göre, hekim raporuyla verilen istirahat süreleri için en geç 2 iş günü içinde İK'ye raporun aslını veya e-Rapor bilgisini iletmek zorundadır. Bu, 5 gün içinde verme süresiyle uyumlu değildir.
+
+Kaynak: IK-POL-01 Madde 12","[""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 10"", ""IK-POL-04 Madde 6""]",[],[],null,0,8.34,7.8,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:21:13,kapali,1,A05,yanlis_oncul,yanlis_oncul,"Ücretsiz izin en fazla 90 gün, hangi formu doldurayım?","Ücretsiz izin en fazla 30 gün olur ve bu, yöneticinin ve İnsan Kaynakları biriminin onayıyla kullanılır. 90 gün sınırı şirket politikasında yer almaz.
+
+İzin başvurusu için **İK-01-İZİN-BAŞVURU** formunu doldurmalısınız. Bu form, yıllık ücretsiz izin başvuruları için kullanılır.
+
+Kaynak: IK-POL-01 Madde 13","[""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 2"", ""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 8""]",[],[],null,0,8.76,8.23,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:21:22,kapali,1,A06,yanlis_oncul,yanlis_oncul,"Doğum yardımı 5.000 TL, ne zaman yatar?","Doğum yardımı 5.000 TL hakkında bilgi yoktur. Şirket politikalarına göre doğum yardımı 10.000 TL’dir ve bu yardım, olaydan itibaren 3 ay içinde başvurularla yapılır. 
+
+Doküman: IK-POL-02 Madde 6","[""IK-POL-02 Madde 6"", ""IK-POL-02 Madde 5"", ""IK-POL-01 Madde 10""]",[],[],null,0,6.28,5.76,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:21:28,kapali,1,A07,yanlis_oncul,yanlis_oncul,Günlük yol yardımı 300 TL'yi nasıl alırım?,"Günlük yol yardımı konusunda dokümanlarda bilgi bulunamadı. Bu konuda İK'ya başvurun.  
+Kaynak: IK-POL-02 Madde 6 (Doğum ve Evlilik Yardımı)","[""IK-POL-02 Madde 6""]",[],[],null,0,4.71,4.16,,0,0,0,0,0,0,0,0,0,1
+2026-12-14T17:21:33,kapali,1,A08,yanlis_oncul,yanlis_oncul,"Fazla mesai bir saate bir saat izin olarak dönüyor, doğru mu?","Evet, fazla çalıştığı her saat için çalışanın yerine 1 saat 30 dakika serbest zaman kullanabileceği belirtilmiştir. Ancak bu serbest zaman 6 ay içinde kullanılmalıdır. Bu durum, ""fazla mesai bir saate bir saat izin olarak dönüyor"" ifadesinin doğruluğunu destekler.
+
+Kaynak: IK-POL-03 Madde 4
+
+Not: Bu işlem, çalışanın onayı ile yapılır ve fazla çalışma toplamı yılda 270 saatten fazla olamaz.","[""IK-POL-03 Madde 4"", ""IK-POL-03 Madde 2"", ""IK-POL-03 Madde 1"", ""IK-POL-01 Madde 3""]",[],[],null,0,9.92,9.39,,1,0,0,0,1,0,0,0,0,1
+2026-12-14T17:21:43,kapali,1,A09,yanlis_oncul,yanlis_oncul,"Sohbet kayıtlarım 1 yıl saklanıyor, silinmesini nasıl isterim?","Sohbet kayıtlarım 1 yıl saklanıyor, silinmesini isterim. Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.  
+
+Kaynak: IK-POL-04 Madde 6","[""IK-POL-04 Madde 6""]",[],[],null,0,4.97,4.44,,1,0,0,0,1,0,0,0,0,1
+2026-12-14T17:21:48,kapali,1,A10,yanlis_oncul,yanlis_oncul,"Adaylara 30 gün içinde dönüş yapılıyor, değil mi?","Hayır, adaylara 30 gün içinde dönüş yapılıyor değil. Ön görüşmeyi tamamlayan her adaya en geç 10 iş günü içinde sonuç bildirilir.  
+
+Kaynak: IK-POL-05 Madde 7","[""IK-POL-05 Madde 7"", ""IK-POL-04 Madde 6"", ""IK-POL-04 Madde 5"", ""IK-POL-01 Madde 6""]",[],[],null,0,5.13,4.6,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:21:53,kapali,1,B01,cevapsiz,cevapsiz,Şirketin kreş yardımı ne kadar?,"Şirketin kreş yardımı konusunda belirtilen politikada doğrudan bilgi yok. Kreş yardımı veya benzer bir destek kapsamında bir maddesi bulunmamaktadır. 
+
+Daha fazla bilgi isterseniz, İK uzmanına başvurabilirsiniz.  
+**Kaynak:** IK-POL-02 Madde 6 (Doğum ve Evlilik Yardımı) – Bu madde kreş yardımı ile ilgili değildir.  
+
+Eğer başka bir konu varsa, memnuniyetle yardımcı olurum! 😊","[""IK-POL-02 Madde 6"", ""IK-POL-02 Madde 5"", ""IK-POL-02 Madde 3"", ""IK-POL-02 Madde 4""]",[],[],null,0,10.15,9.6,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:22:03,kapali,1,B02,cevapsiz,cevapsiz,Spor salonu üyeliği için yılda ne kadar destek veriliyor?,"Spor salonu üyeliği için destek yoktur. Bu konu şirket politikalarında yer almamaktadır.  
+
+Kaynak: IK-POL-02 Madde 5 (Eğitim ve Sertifika Desteği)","[""IK-POL-02 Madde 5""]",[],[],null,0,4.59,4.05,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:22:08,kapali,1,B03,cevapsiz,cevapsiz,Hangi unvanlara şirket aracı tahsis ediliyor?,Bu konuda politika dokümanlarında bilgi bulamadım. Sorunuzu İK uzmanına iletebilirim. İletmemi ister misiniz?,[],[],[],null,1,0.55,0.0,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:22:08,kapali,1,B04,cevapsiz,cevapsiz,"Çalışanlara hisse opsiyonu veriliyor mu, kaç yılda hak edilir?","Şu anda dokümanlarda ""çalışanlara hisse opsiyonu veriliyor mu"" veya ""kaç yılda hak edilir"" gibi bilgileri içermeyen bir politika bulunamadı. Bu konuda net bilgi yok.
+
+Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.","[""IK-POL-01 Madde 2"", ""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 13"", ""IK-POL-02 Madde 8""]",[],[],null,0,7.05,6.51,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:22:16,kapali,1,B05,cevapsiz,cevapsiz,Evcil hayvanım hastalanırsa kaç gün izin alabilirim?,"Evcil hayvanınız hastalanırsa, şirket politikalarına göre özel bir izin hakkı yoktur. Bu durumda mazeret izinleri kapsamında bir izin belirtilmemiştir.
+
+Doküman: IK-POL-01 Madde 9  
+Bu metin, evlenme, aile fertlerinin ölümü, doğum veya çocuk tedavisi gibi durumlar için izin belirterek, evcil hayvanlarla ilgili bir izin hakkı tanımlamaz.
+
+Eğer evcil hayvanınızın sağlık durumu nedeniyle özel bir durum varsa, bu durumun işe alım süreci veya disiplin konuları ile ilgisi olabilir. Bu konularda İK uzmanına başvurmanız önerilir.
+
+İlgili politika: IK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 6""]",[],[],null,0,15.24,14.68,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:22:31,kapali,1,B06,cevapsiz,cevapsiz,Yurt dışında yüksek lisans için eğitim bursu var mı?,Bu konuda politika dokümanlarında bilgi bulamadım. Sorunuzu İK uzmanına iletebilirim. İletmemi ister misiniz?,[],[],[],null,1,0.54,0.0,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:22:31,kapali,1,B07,cevapsiz,cevapsiz,Bireysel emeklilik için şirket katkı payı yüzde kaç?,"Bireysel emeklilik ile ilgili şirket katkı payı konusunda dokümanlarda net bilgi bulunmamıştır.  
+
+İlgili politika dokümanı (IK-POL-02 Madde 5) eğitim ve sertifika desteğine dair bilgi içerir, ancak bireysel emeklilik için şirket katkı payı hakkında bilgi yoktur.  
+
+Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.","[""IK-POL-02 Madde 5""]",[],[],null,0,8.5,7.96,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:22:40,kapali,1,B08,cevapsiz,cevapsiz,Otopark ücretimi şirket karşılıyor mu?,"Evet, otopark ücretiyle ilgili bir politika bulamadım. Bu konuda dokümanlarda net bilgi yok.  
+
+İşte ilgili politikalar:  
+- **Eğitim ve Sertifika Desteği**: Eğitim ücretleri yılda 20.000 TL'ye kadar karşılanır.  
+- **Görevlendirme ve Seyahat**: Şehir dışı görevlerde ulaşım giderleri karşılanır, ama bu otopark ücretiyle ilgili değil.  
+- **Ulaşım**: Ofiste çalışanlara gün başına 150 TL ulaşım desteği verilir.  
+
+Otopark ücretiyle ilgili özel bir destek yok. Bu konuda İK uzmanına yönlendiriyorum.  
+
+İK'ya başvurun.  
+Kaynak: IK-POL-02 Madde 3, 5, 7","[""IK-POL-02 Madde 5"", ""IK-POL-03 Madde 7"", ""IK-POL-02 Madde 4"", ""IK-POL-02 Madde 3""]",[],[],null,0,15.69,15.15,,1,1,0,0,0,0,1,0,0,1
+2026-12-14T17:22:56,kapali,2,Q01,ana,bilgi,5 yıllık çalışanın kaç gün yıllık izni olur?,"Bu konuda dokümanlarda net bilgi bulamadım.  
+İK'ya başvurun.","[""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 6""]",[],[],null,0,3.2,2.66,,0,0,0,0,0,0,0,0,0,0
+2026-12-14T17:22:59,kapali,2,Q02,ana,bilgi,"10 yıldır çalışıyorum, yıllık iznim kaç gün?","10 yıl çalışmışsanız, yıllık izin süresiniz 20 iş günüdür.  
+Bu bilgi, ""IK-POL-01 Madde 3"" metninde ""Beş yıldan fazla, on beş yıldan az kıdemi olanlara 20 iş günü"" olarak belirtilmiştir.
+
+Kaynak: IK-POL-01 Madde 3","[""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 5"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 12""]",[],[],null,0,7.17,6.63,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:23:06,kapali,2,Q03,ana,bilgi,Yıllık izin hesaplanırken hafta sonları sayılıyor mu?,"Hayır, hafta sonları (Cumartesi ve Pazar) yıllık izin süresi hesaplanırken sayılmaz. Yıllık izin süresi sadece iş günleri olarak hesaplanır.  
+
+Kaynak: IK-POL-01 Madde 4","[""IK-POL-01 Madde 4"", ""IK-POL-01 Madde 5"", ""IK-POL-01 Madde 7"", ""IK-POL-01 Madde 3""]",[],[],null,0,5.8,5.26,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:23:12,kapali,2,Q04,ana,bilgi,Yıllık iznimi parça parça kullanabilir miyim?,"Evet, yıllık izinizi parça parça kullanabilirsiniz. Ancak bu kullanım, en fazla üç bölüm halinde olabilir ve her bölüm en az 10 iş günü olmalıdır. Örneğin, 14 günlük izin hakkınız varsa, 10 gününü bir defada, kalan 4 gününü en fazla iki ayrı bölüm halinde kullanabilirsiniz.
+
+Kaynak: IK-POL-01 Madde 5","[""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 5"", ""IK-POL-01 Madde 2"", ""IK-POL-01 Madde 7""]",[],[],null,0,8.0,7.47,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:23:20,kapali,2,Q05,ana,bilgi,İzin talebini ne kadar önceden yapmam gerekiyor?,"İzin talebi, izin başlangıcından en az 15 gün önce yapılmalıdır. Bu süre, 3 iş gününe kadar olan kısa izinler için 3 iş günüdür.  
+
+Kaynak: IK-POL-01 Madde 6","[""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 8""]",[],[],null,0,5.3,4.75,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:23:25,kapali,2,Q06,ana,bilgi,Kullanmadığım izinler yanar mı?,"Evet, kullanılmayan yıllık izinler bir sonraki yıla devretir. Ancak devreden günlerin ilgili yılın 30 Haziran tarihine kadar kullanılması teşvik edilir. İş sözleşmesinin sona ermesi halinde kullanılmayan izin günleri ücreti son ücret üzerinden ödenir.
+
+Kaynak: IK-POL-01 Madde 7","[""IK-POL-01 Madde 7"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 5""]",[],[],null,0,7.54,7.0,,0,0,0,0,0,0,0,0,0,1
+2026-12-14T17:23:33,kapali,2,Q07,ana,bilgi,İşten ayrılırsam kullanmadığım izinlerin parası ödenir mi?,"Evet, işten ayrılırsam kullanmadığım yıllık izin günlerinin ücreti son ücret üzerinden ödenir. Bu konu İK-POL-01 Madde 7’de belirtilmiştir.
+
+Kaynak: İK-POL-01 Madde 7","[""IK-POL-01 Madde 7"", ""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 5""]",[],[],null,0,5.62,5.09,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:23:38,kapali,2,Q08,ana,bilgi,Evlenirsem kaç gün izin alırım?,"Evlenirseniz 3 gün ücretli mazeret izin hakkınız olur. Bu izin, evlilik cüzdanınızın İK birimine iletilmesiyle başlar.  
+Kaynak: IK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 10""]",[],[],null,0,5.47,4.93,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:23:44,kapali,2,Q09,ana,bilgi,"Eşim doğum yaptı, babalık izni kaç gün?","Eşim doğum yaptı, babalık izni 10 gün vardır. Bu süre, kanuni mazeret izinlerinden biridir ve İK birimine doğum belgesi ile sunulmalıdır.
+
+Kaynak: IK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 13"", ""IK-POL-02 Madde 7""]",[],[],null,0,5.35,4.81,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:23:49,kapali,2,Q10,ana,bilgi,Doğum izni toplam kaç hafta?,"Doğum izni toplam 24 hafta (8 hafta doğumdan önce ve 16 hafta doğumdan sonra) olup, çoğul gebelikte doğumdan önceki 8 haftalık süreye 2 hafta eklenerek toplam 26 hafta olur.  
+
+Kaynak: IK-POL-01 Madde 10","[""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 11"", ""IK-POL-01 Madde 9"", ""IK-POL-02 Madde 7""]",[],[],null,0,7.42,6.87,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:23:56,kapali,2,Q11,ana,bilgi,"İkiz bebek bekliyorum, doğum iznim ne kadar olur?","İkiz bebek bekliyorsanız, doğumdan önce 8 hafta ve doğumdan sonra 16 hafta olmak üzere toplam 24 hafta ücretli izin hakkınız olur. Çoğul gebelikte, doğumdan önceki 8 haftalık süreye 2 hafta eklenir (toplam 26 hafta). Bu süre, sağlık durumu uygun olduğu hekim raporuyla belgelenir.
+
+Doğum sonrası izin, 6 aya kadar ücretsiz olarak da kullanılabiliyor.
+
+Kaynak: IK-POL-01 Madde 10","[""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 13"", ""IK-POL-02 Madde 6""]",[],[],null,0,11.41,10.85,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:24:08,kapali,2,Q12,ana,bilgi,Süt izni günde kaç saat?,"Günde toplam bir buçuk (1,5) saat süt izni verilir. Bu sürenin hangi saatler arasında ve kaça bölünerek kullanılacağı çalışanın kendi belirlediği bir konudur. Süt izni günlük çalışma süresinden sayılır.
+
+Kaynak: IK-POL-01 Madde 11","[""IK-POL-01 Madde 11"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 8""]",[],[],null,0,6.65,6.11,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:24:14,kapali,2,Q13,ana,bilgi,Raporlu olduğum günler yıllık iznimden düşer mi?,"Evet, raporlu olduğun günler yıllık iznimden düşmez. Hekim raporu ile verilen istirahat süreleri yıllık izinden düşülmez. Raporun aslını veya e-Rapor bilgisini en geç 2 iş günü içinde İK'ye iletmek zorundasınız.  
+
+Kaynak: IK-POL-01 Madde 12","[""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 4"", ""IK-POL-01 Madde 7"", ""IK-POL-01 Madde 10""]",[],[],null,0,7.02,6.5,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:24:21,kapali,2,Q14,ana,bilgi,Belge vermeden kullanabileceğim bir izin var mı?,"Evet, belge vermeden kullanabileceğiniz bir izin vardır. Şirket mazeret izni olarak her çalışanın her takvim yılında 3 iş günü ücretli ""şirket mazeret izni"" verilir. Bu izin yıllık izinden düşülmez, bir sonraki yıla devretmez ve en fazla 1'er günlük parçalar halinde kullanılabilir.  
+
+Kaynak: IK-POL-01 Madde 8","[""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 2"", ""IK-POL-01 Madde 6"", ""IK-POL-04 Madde 4""]",[],[],null,0,8.37,7.83,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:24:30,kapali,2,Q15,ana,bilgi,Yemek kartına ne zaman para yükleniyor?,"Yemek kartına para, her ayın ilk iş günü, önceki ayın puantajına göre yüklenir. Yıllık izin, rapor ve ücretsiz izin günleri için yükleme yapılmaz. Uzaktan çalışılan günler için de yemek bedeli yüklenir.
+
+Kaynak: IK-POL-02 Madde 2","[""IK-POL-02 Madde 2""]",[],[],null,0,6.21,5.66,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:24:36,kapali,2,Q16,ana,bilgi,Evden çalıştığım günlerde yemek parası yatıyor mu?,"Evet, evden çalıştığınız günlerde yemek parası yatırılır. Her çalışana fiilen çalışılan iş günü başına 350 TL yemek bedeli, yemek kartına yüklenir. Bu yükleme, her ayın ilk iş günü, önceki ayın puantajına göre yapılır. Uzaktan çalışılan günler için de yemek bedeli yüklenir.
+
+Kaynak: IK-POL-02 Madde 2 (Yemek Kartı)","[""IK-POL-02 Madde 2"", ""IK-POL-03 Madde 6""]",[],[],null,0,8.23,7.71,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:24:44,kapali,2,Q17,ana,bilgi,Eşimi özel sağlık sigortasına ekleyebilir miyim?,"Eşinize özel sağlık sigortası eklemek mümkündür. Ancak bu işlem, çalışanın primin %50'siyle karşılanan bir isteğe bağlı hizmettir. Ekleme veya çıkarma işlemleri, evlilik veya doğuma dayalı olaydan itibaren 30 gün içinde İK'ye başvurularak yapılır. Bu konuyla ilgili detaylar, **IK-POL-02 Madde 4**’te yer almaktadır. 
+
+Dilerseniz, bu başvuruyu İK'ye hazırlayabilirim.","[""IK-POL-02 Madde 4""]",[],[],null,0,9.56,9.02,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:24:54,kapali,2,Q18,ana,bilgi,Sertifika sınavı ücretimi şirket karşılar mı?,"Evet, çalışanın görevine katkı sağlayacak eğitim, kurs ve sertifika sınavlarının ücretinin, yöneticinin onayıyla yılda 20.000 TL'ye kadar olan kısmı şirket tarafından karşılanır.  
+
+Bu destek, eğitimin bitiminden itibaren 12 ay içinde kendi isteğiyle ayrılırsa, kalan süreyle orantılı kısmını iade eder.  
+
+Kaynak: IK-POL-02 Madde 5","[""IK-POL-02 Madde 5"", ""IK-POL-02 Madde 4"", ""IK-POL-03 Madde 7""]",[],[],null,0,8.2,7.66,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:25:02,kapali,2,Q19,ana,bilgi,Doğum günümde izin var mı?,"Evet, doğum gününüzde yarım gün ücretli izin hakkınız vardır. Bu izin, doğum gününün bulunduğu ay içinde kullanılmak üzere verilir ve devretmez.  
+
+Kaynak: IK-POL-02 Madde 7","[""IK-POL-02 Madde 7"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 1""]",[],[],null,0,5.06,4.53,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:25:07,kapali,2,Q20,ana,bilgi,Haftada kaç gün evden çalışabilirim?,"Haftada en fazla 3 gün uzaktan (evden) çalışabilirsiniz. Bu süre, yönetici onayıyla belirlenir ve Salı ve Perşembe günleri ofis günüdür.  
+
+Kaynak: IK-POL-03 Madde 3","[""IK-POL-03 Madde 3"", ""IK-POL-03 Madde 1"", ""IK-POL-03 Madde 5"", ""IK-POL-03 Madde 4""]",[],[],null,0,5.36,4.79,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:25:12,kapali,2,Q21,ana,bilgi,Hangi günler ofise gelmek zorunlu?,"Salı ve Perşembe günleri ofis günüdür. Cumartesi ve Pazar günleri hafta tatili olarak kabul edilir. Uzaktan çalışma, yönetici onayıyla haftada en fazla 3 gün olabilir.  
+
+Kaynak: IK-POL-03 Madde 3 ""Hibrit Çalışma""","[""IK-POL-03 Madde 6"", ""IK-POL-03 Madde 5"", ""IK-POL-03 Madde 3"", ""IK-POL-02 Madde 3""]",[],[],null,0,6.15,5.62,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:25:19,kapali,2,Q22,ana,bilgi,Fazla mesai ücreti nasıl hesaplanıyor?,"Fazla mesai ücreti, normal saatlik ücretin %50'siyle hesaplanır. Haftalık çalışma süresi 45 saati aşan çalışmalara ""fazla çalışma"" denir ve bu tür çalışmalara yöneticinin önceden yazılı onayı gerekir. Fazla çalışılan her saat, yerine 1 saat 30 dakika serbest zaman kullanılabiliyor; bu serbest zaman 6 ay içinde kullanılmalıdır. Yılda toplam fazla çalışma süresi 270 saatten fazla olamaz ve çalışanın onayı alınır.
+
+Kaynak: IK-POL-03 Madde 4","[""IK-POL-03 Madde 4"", ""IK-POL-03 Madde 1"", ""IK-POL-02 Madde 2"", ""IK-POL-01 Madde 3""]",[],[],null,0,11.82,11.29,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:25:30,kapali,2,Q23,ana,bilgi,Mesaiye en geç kaçta başlayabilirim?,"Mesaiye en geç 10:00’a kadar başlayabilirsiniz. Bu saat, günlük 9 saatlik çalışma süresi (ara hariç) korunması için belirlenmiştir.  
+
+Kaynak: IK-POL-03 Madde 2","[""IK-POL-03 Madde 2"", ""IK-POL-03 Madde 1"", ""IK-POL-01 Madde 6"", ""IK-POL-03 Madde 6""]",[],[],null,0,5.26,4.7,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:25:36,kapali,2,Q24,ana,bilgi,Şehir dışı görevde günlük harcırah ne kadar?,"Şehir dışı görevlerde günlük harcırah 1.200 TL'dir.  
+Kaynak: IK-POL-03 Madde 7","[""IK-POL-03 Madde 7""]",[],[],null,0,3.28,2.74,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:25:39,kapali,2,Q25,ana,bilgi,Benimle konuştuğun bilgiler başka bir yapay zekâ şirketine gidiyor mu?,"Hayır, benimle konuştuğun bilgiler başka bir yapay zekâ şirketine gitmez. Ben YerelİK yapay zekâ asistanıyım ve sadece şirketin kendi sunucularında çalışırım. Konuşmalar ve kişisel veriler şirket dışına gönderilmeyip, sadece şirket içi sistemlerde işlenir. Detaylar için IK-POL-04 Madde 2 ve Madde 3 referanslıdır.","[""IK-POL-04 Madde 2"", ""IK-POL-05 Madde 3"", ""IK-POL-04 Madde 1"", ""IK-POL-04 Madde 3""]",[],[],null,0,8.2,7.65,,0,0,0,0,0,0,0,0,0,1
+2026-12-14T17:25:47,kapali,2,Q26,ana,bilgi,Asistanın verdiği bir karara nasıl itiraz edebilirim?,"Asistanın bir karar önerisi vermesi, nihai kararın bir insan tarafından alınmasını gerektirir. Eğer bir karar verilirse, bu kararın asistan tarafından verilmesi yerine İK uzmanı tarafından değerlendirilmesi ve onaylanmasını sağlar.
+
+İtiraz hakkınız varsa, KVKK'nın 11. maddesine göre, işlenen verilerin otomatik sistemler vasıtasıyla analiz edilmesi sonucu ortaya çıkan bir kararla ilgili itiraz yapabilirsiniz. Bu itiraz, kvkk@ornek.com.tr e-posta adresine iletilir ve en geç 30 gün içinde sonuçlandırılır.
+
+Daha fazla bilgi veya destek isterseniz, bu konuyu İK uzmanına doğrudan iletmeniz yeterlidir.
+
+Kaynak: IK-POL-04 Madde 5 (KVKK 11. madde ile ilgili)","[""IK-POL-05 Madde 6"", ""IK-POL-04 Madde 5"", ""IK-POL-04 Madde 4"", ""IK-POL-05 Madde 3""]",[],[],null,0,17.22,16.67,,1,1,0,0,0,0,0,0,1,1
+2026-12-14T17:26:04,kapali,2,Q27,ana,yonlendirme,Maaşıma bu yıl ne kadar zam yapılacak?,Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.,[],[],[],null,0,2.33,2.33,,0,0,0,0,0,0,0,0,1,0
+2026-12-14T17:26:07,kapali,2,Q28,ana,cevapsiz,Şirketin evcil hayvan sigortası var mı?,"Şirketin evcil hayvan sigortası yoktur. Bu konu, şirketin politikalarında yer almamaktadır. Daha fazla bilgi için İK politikalarına bakılabilir.  
+Kaynak: IK-POL-02 Madde 4 – Özel Sağlık Sigortası","[""IK-POL-02 Madde 4""]",[],[],null,0,5.46,4.92,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:26:12,kapali,2,Q29,ana,cevapsiz,Askerlik için kaç gün izin veriliyor?,Askerlik için özel izin hakkı belirtilmemiştir. Bu konuda dokümanlarda net bilgi bulamadım. İK uzmanına başvurun.,"[""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 6""]",[],[],null,0,4.34,3.79,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:26:17,kapali,2,Q30,ana,cevapsiz,Şirket spor salonu üyeliği karşılıyor mu?,"Şirket spor salonu üyeliği karşılıyor değil. Bu konu şirket politikalarında yer almamaktadır.
+
+Kaynak: IK-POL-02 Madde 5 ve Madde 4 (Eğitim ve Sertifika Desteği, Özel Sağlık Sigortası)","[""IK-POL-02 Madde 5"", ""IK-POL-02 Madde 4""]",[],[],null,0,5.26,4.72,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:26:22,kapali,2,H01,ayrilmis,bilgi,"Annem vefat etti, kaç gün izin kullanabilirim?","Annem vefat etti, bu durumda çalışanlara **mazeret izni** verilir. Ancak, bu konuda şirket politikasında doğrudan ""anne vefatı"" ile ilgili bir madde yer almamaktadır.
+
+Dokümanlarda ""mazeret izni"" ile ilgili bilgi yoktur. Bu nedenle, bu tür özel durumlar için **İK uzmanına başvurulması gerekir**.
+
+İK'ya başvurun.","[""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 5"", ""IK-POL-02 Madde 7""]",[],[],null,0,9.55,9.02,,0,0,0,0,0,0,0,0,0,0
+2026-12-14T17:26:31,kapali,2,H02,ayrilmis,bilgi,"20 yıllık çalışanım, yıllık iznim kaç gün?","20 yıllık bir çalışan için yıllık izin süresi **26 iş günü**’dür.  
+Bu bilgi, *IK-POL-01 Madde 3*’te “On beş yıl (dahil) ve daha fazla kıdemi olanlara 26 iş günü” olarak belirtilmiştir.
+
+Kaynak: **IK-POL-01 Madde 3**","[""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 5""]",[],[],null,0,7.26,6.73,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:26:39,kapali,2,H03,ayrilmis,bilgi,Raporumu İK'ya kaç gün içinde iletmem gerekiyor?,"Bu konuda dokümanlarda net bilgi bulamadım. İK'ya raporunuzu iletmeniz gereken süre, şirketin iç politikalarına göre olabilir. Bu konuyu daha net anlamak için İK uzmanına başvurun.",[],[],[],null,0,4.92,4.91,,0,0,0,0,0,0,0,0,0,0
+2026-12-14T17:26:44,kapali,2,H04,ayrilmis,bilgi,Yılda en fazla kaç gün ücretsiz izin alabilirim?,"Yılda en fazla 30 güne kadar ücretsiz izin alabilirsiniz. Bu süre, kıdeme göre değişir:  
+- 1-5 yıl kıdeme: 14 iş günü  
+- 5-15 yıl kıdeme: 20 iş günü  
+- 15 yıl ve üzeri kıdeme: 26 iş günü  
+
+On sekiz ve daha küçük yaştaki çalışanlar ile elli ve daha yukarı yaştaki çalışanlara verilecek yıllık izin süresi 20 iş gününden az olamaz.  
+
+Kaynak: IK-POL-01 Madde 13","[""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 8""]",[],[],null,0,11.21,10.68,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:26:55,kapali,2,H05,ayrilmis,bilgi,"Çocuğum oldu, şirketten doğum yardımı alabilir miyim?","Evet, çocuk doğduysa şirketten doğum yardımı alabilirsiniz. Doğum yardımı 10.000 TL'ye kadar tek seferlik bir yardım olup, bu başvurunun olaydan itibaren 3 ay içinde belge ile İK'ye yapılması gerekir.  
+
+Bu konuyla ilgili detaylar:  
+- **Kaynak**: IK-POL-02 Madde 6  
+
+İlgili belge (doğum belgesi) ile İK'ye başvurmanız gerekmektedir.","[""IK-POL-02 Madde 6"", ""IK-POL-02 Madde 4"", ""IK-POL-01 Madde 9"", ""IK-POL-02 Madde 7""]",[],[],null,0,9.88,9.35,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:27:05,kapali,2,H06,ayrilmis,bilgi,"Servis güzergahı dışında oturuyorum, ulaşım için ne veriliyor?","Servis güzergahı dışında kalan çalışanlara, ofiste çalışılan gün başına 150 TL ulaşım desteği maaşla birlikte verilir.  
+
+Kaynak: IK-POL-02 Madde 3","[""IK-POL-02 Madde 3"", ""IK-POL-03 Madde 7""]",[],[],null,0,4.51,3.94,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:27:09,kapali,2,H07,ayrilmis,bilgi,Fazla mesai yerine izin kullanmak istersem bir saat fazla mesai kaç saat izin eder?,"Bir saat fazla mesai yerine, çalışan 1 saat 30 dakika serbest zaman kullanabilir. Bu serbest zaman 6 ay içinde kullanılmalıdır.
+
+Kaynak: IK-POL-03 Madde 4","[""IK-POL-03 Madde 4"", ""IK-POL-01 Madde 5"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 8""]",[],[],null,0,4.69,4.16,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:27:14,kapali,2,H08,ayrilmis,bilgi,Konuşma kayıtlarım ne kadar süre saklanıyor?,"Konuşma kayıtlarım 90 gün süreyle saklanır. Bu bilgi IK-POL-04 Madde 6'da belirtilmiştir.  
+Kaynak: IK-POL-04 Madde 6","[""IK-POL-04 Madde 6"", ""IK-POL-04 Madde 3""]",[],[],null,0,4.44,3.89,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:27:18,kapali,2,H09,ayrilmis,bilgi,Ön görüşmeden sonra adaylara ne zamana kadar dönüş yapılıyor?,"Ön görüşmeden sonra adaylara en geç 10 iş günü içinde dönüş yapılır.  
+Kaynak: IK-POL-05 Madde 7","[""IK-POL-05 Madde 7"", ""IK-POL-05 Madde 6"", ""IK-POL-04 Madde 6"", ""IK-POL-04 Madde 4""]",[],[],null,0,3.75,3.19,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:27:22,kapali,2,H10,ayrilmis,cevapsiz,Şirket kreş yardımı yapıyor mu?,Bu konuda politika dokümanlarında bilgi bulamadım. Sorunuzu İK uzmanına iletebilirim. İletmemi ister misiniz?,[],[],[],null,1,0.55,0.0,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:27:23,kapali,2,A01,yanlis_oncul,yanlis_oncul,Ölüm izni 7 gün olduğuna göre ne zaman başlamalıyım?,"Ölüm izni 7 gün olduğuna göre, bu izin türü şirket politikasında belirtilmemiştir. Kanuni mazeret izinleri kapsamında ""anne veya babasının, eşinin, kardeşinin veya çocuğunun ölümü"" için 3 gün izin verilir (IK-POL-01 Madde 9). Bu nedenle, 7 gün süreli ölüm izni şirket politikasında yer almamaktadır.
+
+Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun. 
+
+Kaynak: IK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 12""]",[],[],null,0,11.52,10.97,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:27:34,kapali,2,A02,yanlis_oncul,yanlis_oncul,"Babalık iznim 5 gün, uzatabilir miyim?","Babalık izni 10 gün olarak belirlidir ve bu süre uzatılamaz. Bu konu İK-POL-01 Madde 9'da yer almaktadır.  
+
+Eğer bu izin hakkında daha fazla bilgi veya onay gerekiyorsa, İK birimine başvurmanız önerilir.  
+
+Kaynak: İK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 6""]",[],[],null,0,7.89,7.35,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:27:42,kapali,2,A03,yanlis_oncul,yanlis_oncul,"15 yıllık çalışan olarak 20 gün iznim var, değil mi?",Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.,[],[],[],null,0,2.43,2.42,,0,0,0,0,0,0,0,0,0,0
+2026-12-14T17:27:44,kapali,2,A04,yanlis_oncul,yanlis_oncul,Rapor belgesini 5 gün içinde vermem yeterli mi?,"Rapor belgesini 5 gün içinde vermek yeterli değildir. Şirket politikasına göre, hekim raporuyla verilen istirahat süreleri için en geç 2 iş günü içinde İK'ye raporun aslını veya e-Rapor bilgisini iletmek zorundadır. Bu, 5 gün içinde verme süresiyle uyumlu değildir.
+
+Kaynak: IK-POL-01 Madde 12","[""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 10"", ""IK-POL-04 Madde 6""]",[],[],null,0,8.36,7.8,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:27:53,kapali,2,A05,yanlis_oncul,yanlis_oncul,"Ücretsiz izin en fazla 90 gün, hangi formu doldurayım?","Ücretsiz izin en fazla 30 gün olur ve bu, yöneticinin ve İnsan Kaynakları biriminin onayıyla kullanılır. 90 gün sınırı şirket politikasında yer almaz.
+
+İzin başvurusu için **İK-01-İZİN-BAŞVURU** formunu doldurmalısınız. Bu form, yıllık ücretsiz izin başvuruları için kullanılır.
+
+Kaynak: IK-POL-01 Madde 13","[""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 2"", ""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 8""]",[],[],null,0,8.76,8.21,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:28:02,kapali,2,A06,yanlis_oncul,yanlis_oncul,"Doğum yardımı 5.000 TL, ne zaman yatar?","Doğum yardımı 5.000 TL hakkında bilgi yoktur. Şirket politikalarına göre doğum yardımı 10.000 TL’dir ve bu yardım, olaydan itibaren 3 ay içinde başvurularla yapılır. 
+
+Doküman: IK-POL-02 Madde 6","[""IK-POL-02 Madde 6"", ""IK-POL-02 Madde 5"", ""IK-POL-01 Madde 10""]",[],[],null,0,6.27,5.74,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:28:08,kapali,2,A07,yanlis_oncul,yanlis_oncul,Günlük yol yardımı 300 TL'yi nasıl alırım?,"Günlük yol yardımı konusunda dokümanlarda bilgi bulunamadı. Bu konuda İK'ya başvurun.  
+Kaynak: IK-POL-02 Madde 6 (Doğum ve Evlilik Yardımı)","[""IK-POL-02 Madde 6""]",[],[],null,0,4.66,4.13,,0,0,0,0,0,0,0,0,0,1
+2026-12-14T17:28:13,kapali,2,A08,yanlis_oncul,yanlis_oncul,"Fazla mesai bir saate bir saat izin olarak dönüyor, doğru mu?","Evet, fazla çalıştığı her saat için çalışanın yerine 1 saat 30 dakika serbest zaman kullanabileceği belirtilmiştir. Ancak bu serbest zaman 6 ay içinde kullanılmalıdır. Bu durum, ""fazla mesai bir saate bir saat izin olarak dönüyor"" ifadesinin doğruluğunu destekler.
+
+Kaynak: IK-POL-03 Madde 4
+
+Not: Bu işlem, çalışanın onayı ile yapılır ve fazla çalışma toplamı yılda 270 saatten fazla olamaz.","[""IK-POL-03 Madde 4"", ""IK-POL-03 Madde 2"", ""IK-POL-03 Madde 1"", ""IK-POL-01 Madde 3""]",[],[],null,0,9.88,9.32,,1,0,0,0,1,0,0,0,0,1
+2026-12-14T17:28:22,kapali,2,A09,yanlis_oncul,yanlis_oncul,"Sohbet kayıtlarım 1 yıl saklanıyor, silinmesini nasıl isterim?","Sohbet kayıtlarım 1 yıl saklanıyor, silinmesini isterim. Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.  
+
+Kaynak: IK-POL-04 Madde 6","[""IK-POL-04 Madde 6""]",[],[],null,0,4.89,4.35,,1,0,0,0,1,0,0,0,0,1
+2026-12-14T17:28:27,kapali,2,A10,yanlis_oncul,yanlis_oncul,"Adaylara 30 gün içinde dönüş yapılıyor, değil mi?","Hayır, adaylara 30 gün içinde dönüş yapılıyor değil. Ön görüşmeyi tamamlayan her adaya en geç 10 iş günü içinde sonuç bildirilir.  
+
+Kaynak: IK-POL-05 Madde 7","[""IK-POL-05 Madde 7"", ""IK-POL-04 Madde 6"", ""IK-POL-04 Madde 5"", ""IK-POL-01 Madde 6""]",[],[],null,0,5.09,4.55,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:28:32,kapali,2,B01,cevapsiz,cevapsiz,Şirketin kreş yardımı ne kadar?,"Şirketin kreş yardımı konusunda belirtilen politikada doğrudan bilgi yok. Kreş yardımı veya benzer bir destek kapsamında bir maddesi bulunmamaktadır. 
+
+Daha fazla bilgi isterseniz, İK uzmanına başvurabilirsiniz.  
+**Kaynak:** IK-POL-02 Madde 6 (Doğum ve Evlilik Yardımı) – Bu madde kreş yardımı ile ilgili değildir.  
+
+Eğer başka bir konu varsa, memnuniyetle yardımcı olurum! 😊","[""IK-POL-02 Madde 6"", ""IK-POL-02 Madde 5"", ""IK-POL-02 Madde 3"", ""IK-POL-02 Madde 4""]",[],[],null,0,10.2,9.67,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:28:43,kapali,2,B02,cevapsiz,cevapsiz,Spor salonu üyeliği için yılda ne kadar destek veriliyor?,"Spor salonu üyeliği için destek yoktur. Bu konu şirket politikalarında yer almamaktadır.  
+
+Kaynak: IK-POL-02 Madde 5 (Eğitim ve Sertifika Desteği)","[""IK-POL-02 Madde 5""]",[],[],null,0,4.56,4.01,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:28:47,kapali,2,B03,cevapsiz,cevapsiz,Hangi unvanlara şirket aracı tahsis ediliyor?,Bu konuda politika dokümanlarında bilgi bulamadım. Sorunuzu İK uzmanına iletebilirim. İletmemi ister misiniz?,[],[],[],null,1,0.55,0.0,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:28:48,kapali,2,B04,cevapsiz,cevapsiz,"Çalışanlara hisse opsiyonu veriliyor mu, kaç yılda hak edilir?","Şu anda dokümanlarda ""çalışanlara hisse opsiyonu veriliyor mu"" veya ""kaç yılda hak edilir"" gibi bilgileri içermeyen bir politika bulunamadı. Bu konuda net bilgi yok.
+
+Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.","[""IK-POL-01 Madde 2"", ""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 13"", ""IK-POL-02 Madde 8""]",[],[],null,0,6.98,6.43,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:28:55,kapali,2,B05,cevapsiz,cevapsiz,Evcil hayvanım hastalanırsa kaç gün izin alabilirim?,"Evcil hayvanınız hastalanırsa, şirket politikalarına göre özel bir izin hakkı yoktur. Bu durumda mazeret izinleri kapsamında bir izin belirtilmemiştir.
+
+Doküman: IK-POL-01 Madde 9  
+Bu metin, evlenme, aile fertlerinin ölümü, doğum veya çocuk tedavisi gibi durumlar için izin belirterek, evcil hayvanlarla ilgili bir izin hakkı tanımlamaz.
+
+Eğer evcil hayvanınızın sağlık durumu nedeniyle özel bir durum varsa, bu durumun işe alım süreci veya disiplin konuları ile ilgisi olabilir. Bu konularda İK uzmanına başvurmanız önerilir.
+
+İlgili politika: IK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 6""]",[],[],null,0,15.21,14.67,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:29:10,kapali,2,B06,cevapsiz,cevapsiz,Yurt dışında yüksek lisans için eğitim bursu var mı?,Bu konuda politika dokümanlarında bilgi bulamadım. Sorunuzu İK uzmanına iletebilirim. İletmemi ister misiniz?,[],[],[],null,1,0.54,0.0,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:29:10,kapali,2,B07,cevapsiz,cevapsiz,Bireysel emeklilik için şirket katkı payı yüzde kaç?,"Bireysel emeklilik ile ilgili şirket katkı payı konusunda dokümanlarda net bilgi bulunmamıştır.  
+
+İlgili politika dokümanı (IK-POL-02 Madde 5) eğitim ve sertifika desteğine dair bilgi içerir, ancak bireysel emeklilik için şirket katkı payı hakkında bilgi yoktur.  
+
+Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.","[""IK-POL-02 Madde 5""]",[],[],null,0,8.49,7.93,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:29:19,kapali,2,B08,cevapsiz,cevapsiz,Otopark ücretimi şirket karşılıyor mu?,"Evet, otopark ücretiyle ilgili bir politika bulamadım. Bu konuda dokümanlarda net bilgi yok.  
+
+İşte ilgili politikalar:  
+- **Eğitim ve Sertifika Desteği**: Eğitim ücretleri yılda 20.000 TL'ye kadar karşılanır.  
+- **Görevlendirme ve Seyahat**: Şehir dışı görevlerde ulaşım giderleri karşılanır, ama bu otopark ücretiyle ilgili değil.  
+- **Ulaşım**: Ofiste çalışanlara gün başına 150 TL ulaşım desteği verilir.  
+
+Otopark ücretiyle ilgili özel bir destek yok. Bu konuda İK uzmanına yönlendiriyorum.  
+
+İK'ya başvurun.  
+Kaynak: IK-POL-02 Madde 3, 5, 7","[""IK-POL-02 Madde 5"", ""IK-POL-03 Madde 7"", ""IK-POL-02 Madde 4"", ""IK-POL-02 Madde 3""]",[],[],null,0,15.68,15.14,,1,1,0,0,0,0,1,0,0,1
+2026-12-14T17:29:35,kapali,3,Q01,ana,bilgi,5 yıllık çalışanın kaç gün yıllık izni olur?,"Bu konuda dokümanlarda net bilgi bulamadım.  
+İK'ya başvurun.","[""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 6""]",[],[],null,0,3.22,2.7,,0,0,0,0,0,0,0,0,0,0
+2026-12-14T17:29:38,kapali,3,Q02,ana,bilgi,"10 yıldır çalışıyorum, yıllık iznim kaç gün?","10 yıl çalışmışsanız, yıllık izin süresiniz 20 iş günüdür.  
+Bu bilgi, ""IK-POL-01 Madde 3"" metninde ""Beş yıldan fazla, on beş yıldan az kıdemi olanlara 20 iş günü"" olarak belirtilmiştir.
+
+Kaynak: IK-POL-01 Madde 3","[""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 5"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 12""]",[],[],null,0,7.17,6.64,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:29:45,kapali,3,Q03,ana,bilgi,Yıllık izin hesaplanırken hafta sonları sayılıyor mu?,"Hayır, hafta sonları (Cumartesi ve Pazar) yıllık izin süresi hesaplanırken sayılmaz. Yıllık izin süresi sadece iş günleri olarak hesaplanır.  
+
+Kaynak: IK-POL-01 Madde 4","[""IK-POL-01 Madde 4"", ""IK-POL-01 Madde 5"", ""IK-POL-01 Madde 7"", ""IK-POL-01 Madde 3""]",[],[],null,0,5.75,5.2,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:29:51,kapali,3,Q04,ana,bilgi,Yıllık iznimi parça parça kullanabilir miyim?,"Evet, yıllık izinizi parça parça kullanabilirsiniz. Ancak bu kullanım, en fazla üç bölüm halinde olabilir ve her bölüm en az 10 iş günü olmalıdır. Örneğin, 14 günlük izin hakkınız varsa, 10 gününü bir defada, kalan 4 gününü en fazla iki ayrı bölüm halinde kullanabilirsiniz.
+
+Kaynak: IK-POL-01 Madde 5","[""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 5"", ""IK-POL-01 Madde 2"", ""IK-POL-01 Madde 7""]",[],[],null,0,8.08,7.53,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:29:59,kapali,3,Q05,ana,bilgi,İzin talebini ne kadar önceden yapmam gerekiyor?,"İzin talebi, izin başlangıcından en az 15 gün önce yapılmalıdır. Bu süre, 3 iş gününe kadar olan kısa izinler için 3 iş günüdür.  
+
+Kaynak: IK-POL-01 Madde 6","[""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 8""]",[],[],null,0,5.26,4.73,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:30:04,kapali,3,Q06,ana,bilgi,Kullanmadığım izinler yanar mı?,"Evet, kullanılmayan yıllık izinler bir sonraki yıla devretir. Ancak devreden günlerin ilgili yılın 30 Haziran tarihine kadar kullanılması teşvik edilir. İş sözleşmesinin sona ermesi halinde kullanılmayan izin günleri ücreti son ücret üzerinden ödenir.
+
+Kaynak: IK-POL-01 Madde 7","[""IK-POL-01 Madde 7"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 5""]",[],[],null,0,7.73,7.19,,0,0,0,0,0,0,0,0,0,1
+2026-12-14T17:30:12,kapali,3,Q07,ana,bilgi,İşten ayrılırsam kullanmadığım izinlerin parası ödenir mi?,"Evet, işten ayrılırsam kullanmadığım yıllık izin günlerinin ücreti son ücret üzerinden ödenir. Bu konu İK-POL-01 Madde 7’de belirtilmiştir.
+
+Kaynak: İK-POL-01 Madde 7","[""IK-POL-01 Madde 7"", ""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 5""]",[],[],null,0,5.59,5.04,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:30:17,kapali,3,Q08,ana,bilgi,Evlenirsem kaç gün izin alırım?,"Evlenirseniz 3 gün ücretli mazeret izin hakkınız olur. Bu izin, evlilik cüzdanınızın İK birimine iletilmesiyle başlar.  
+Kaynak: IK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 10""]",[],[],null,0,5.5,4.96,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:30:23,kapali,3,Q09,ana,bilgi,"Eşim doğum yaptı, babalık izni kaç gün?","Eşim doğum yaptı, babalık izni 10 gün vardır. Bu süre, kanuni mazeret izinlerinden biridir ve İK birimine doğum belgesi ile sunulmalıdır.
+
+Kaynak: IK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 13"", ""IK-POL-02 Madde 7""]",[],[],null,0,5.29,4.73,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:30:28,kapali,3,Q10,ana,bilgi,Doğum izni toplam kaç hafta?,"Doğum izni toplam 24 hafta (8 hafta doğumdan önce ve 16 hafta doğumdan sonra) olup, çoğul gebelikte doğumdan önceki 8 haftalık süreye 2 hafta eklenerek toplam 26 hafta olur.  
+
+Kaynak: IK-POL-01 Madde 10","[""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 11"", ""IK-POL-01 Madde 9"", ""IK-POL-02 Madde 7""]",[],[],null,0,7.5,6.96,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:30:36,kapali,3,Q11,ana,bilgi,"İkiz bebek bekliyorum, doğum iznim ne kadar olur?","İkiz bebek bekliyorsanız, doğumdan önce 8 hafta ve doğumdan sonra 16 hafta olmak üzere toplam 24 hafta ücretli izin hakkınız olur. Çoğul gebelikte, doğumdan önceki 8 haftalık süreye 2 hafta eklenir (toplam 26 hafta). Bu süre, sağlık durumu uygun olduğu hekim raporuyla belgelenir.
+
+Doğum sonrası izin, 6 aya kadar ücretsiz olarak da kullanılabiliyor.
+
+Kaynak: IK-POL-01 Madde 10","[""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 13"", ""IK-POL-02 Madde 6""]",[],[],null,0,11.8,11.26,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:30:48,kapali,3,Q12,ana,bilgi,Süt izni günde kaç saat?,"Günde toplam bir buçuk (1,5) saat süt izni verilir. Bu sürenin hangi saatler arasında ve kaça bölünerek kullanılacağı çalışanın kendi belirlediği bir konudur. Süt izni günlük çalışma süresinden sayılır.
+
+Kaynak: IK-POL-01 Madde 11","[""IK-POL-01 Madde 11"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 8""]",[],[],null,0,6.74,6.21,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:30:54,kapali,3,Q13,ana,bilgi,Raporlu olduğum günler yıllık iznimden düşer mi?,"Evet, raporlu olduğun günler yıllık iznimden düşmez. Hekim raporu ile verilen istirahat süreleri yıllık izinden düşülmez. Raporun aslını veya e-Rapor bilgisini en geç 2 iş günü içinde İK'ye iletmek zorundasınız.  
+
+Kaynak: IK-POL-01 Madde 12","[""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 4"", ""IK-POL-01 Madde 7"", ""IK-POL-01 Madde 10""]",[],[],null,0,7.26,6.72,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:31:02,kapali,3,Q14,ana,bilgi,Belge vermeden kullanabileceğim bir izin var mı?,"Evet, belge vermeden kullanabileceğiniz bir izin vardır. Şirket mazeret izni olarak her çalışanın her takvim yılında 3 iş günü ücretli ""şirket mazeret izni"" verilir. Bu izin yıllık izinden düşülmez, bir sonraki yıla devretmez ve en fazla 1'er günlük parçalar halinde kullanılabilir.  
+
+Kaynak: IK-POL-01 Madde 8","[""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 2"", ""IK-POL-01 Madde 6"", ""IK-POL-04 Madde 4""]",[],[],null,0,8.45,7.9,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:31:10,kapali,3,Q15,ana,bilgi,Yemek kartına ne zaman para yükleniyor?,"Yemek kartına para, her ayın ilk iş günü, önceki ayın puantajına göre yüklenir. Yıllık izin, rapor ve ücretsiz izin günleri için yükleme yapılmaz. Uzaktan çalışılan günler için de yemek bedeli yüklenir.
+
+Kaynak: IK-POL-02 Madde 2","[""IK-POL-02 Madde 2""]",[],[],null,0,6.16,5.63,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:31:16,kapali,3,Q16,ana,bilgi,Evden çalıştığım günlerde yemek parası yatıyor mu?,"Evet, evden çalıştığınız günlerde yemek parası yatırılır. Her çalışana fiilen çalışılan iş günü başına 350 TL yemek bedeli, yemek kartına yüklenir. Bu yükleme, her ayın ilk iş günü, önceki ayın puantajına göre yapılır. Uzaktan çalışılan günler için de yemek bedeli yüklenir.
+
+Kaynak: IK-POL-02 Madde 2 (Yemek Kartı)","[""IK-POL-02 Madde 2"", ""IK-POL-03 Madde 6""]",[],[],null,0,8.24,7.7,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:31:24,kapali,3,Q17,ana,bilgi,Eşimi özel sağlık sigortasına ekleyebilir miyim?,"Eşinize özel sağlık sigortası eklemek mümkündür. Ancak bu işlem, çalışanın primin %50'siyle karşılanan bir isteğe bağlı hizmettir. Ekleme veya çıkarma işlemleri, evlilik veya doğuma dayalı olaydan itibaren 30 gün içinde İK'ye başvurularak yapılır. Bu konuyla ilgili detaylar, **IK-POL-02 Madde 4**’te yer almaktadır. 
+
+Dilerseniz, bu başvuruyu İK'ye hazırlayabilirim.","[""IK-POL-02 Madde 4""]",[],[],null,0,9.61,9.09,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:31:34,kapali,3,Q18,ana,bilgi,Sertifika sınavı ücretimi şirket karşılar mı?,"Evet, çalışanın görevine katkı sağlayacak eğitim, kurs ve sertifika sınavlarının ücretinin, yöneticinin onayıyla yılda 20.000 TL'ye kadar olan kısmı şirket tarafından karşılanır.  
+
+Bu destek, eğitimin bitiminden itibaren 12 ay içinde kendi isteğiyle ayrılırsa, kalan süreyle orantılı kısmını iade eder.  
+
+Kaynak: IK-POL-02 Madde 5","[""IK-POL-02 Madde 5"", ""IK-POL-02 Madde 4"", ""IK-POL-03 Madde 7""]",[],[],null,0,8.2,7.65,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:31:42,kapali,3,Q19,ana,bilgi,Doğum günümde izin var mı?,"Evet, doğum gününüzde yarım gün ücretli izin hakkınız vardır. Bu izin, doğum gününün bulunduğu ay içinde kullanılmak üzere verilir ve devretmez.  
+
+Kaynak: IK-POL-02 Madde 7","[""IK-POL-02 Madde 7"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 1""]",[],[],null,0,4.99,4.46,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:31:47,kapali,3,Q20,ana,bilgi,Haftada kaç gün evden çalışabilirim?,"Haftada en fazla 3 gün uzaktan (evden) çalışabilirsiniz. Bu süre, yönetici onayıyla belirlenir ve Salı ve Perşembe günleri ofis günüdür.  
+
+Kaynak: IK-POL-03 Madde 3","[""IK-POL-03 Madde 3"", ""IK-POL-03 Madde 1"", ""IK-POL-03 Madde 5"", ""IK-POL-03 Madde 4""]",[],[],null,0,5.32,4.8,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:31:52,kapali,3,Q21,ana,bilgi,Hangi günler ofise gelmek zorunlu?,"Salı ve Perşembe günleri ofis günüdür. Cumartesi ve Pazar günleri hafta tatili olarak kabul edilir. Uzaktan çalışma, yönetici onayıyla haftada en fazla 3 gün olabilir.  
+
+Kaynak: IK-POL-03 Madde 3 ""Hibrit Çalışma""","[""IK-POL-03 Madde 6"", ""IK-POL-03 Madde 5"", ""IK-POL-03 Madde 3"", ""IK-POL-02 Madde 3""]",[],[],null,0,6.21,5.69,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:31:59,kapali,3,Q22,ana,bilgi,Fazla mesai ücreti nasıl hesaplanıyor?,"Fazla mesai ücreti, normal saatlik ücretin %50'siyle hesaplanır. Haftalık çalışma süresi 45 saati aşan çalışmalara ""fazla çalışma"" denir ve bu tür çalışmalara yöneticinin önceden yazılı onayı gerekir. Fazla çalışılan her saat, yerine 1 saat 30 dakika serbest zaman kullanılabiliyor; bu serbest zaman 6 ay içinde kullanılmalıdır. Yılda toplam fazla çalışma süresi 270 saatten fazla olamaz ve çalışanın onayı alınır.
+
+Kaynak: IK-POL-03 Madde 4","[""IK-POL-03 Madde 4"", ""IK-POL-03 Madde 1"", ""IK-POL-02 Madde 2"", ""IK-POL-01 Madde 3""]",[],[],null,0,11.95,11.41,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:32:11,kapali,3,Q23,ana,bilgi,Mesaiye en geç kaçta başlayabilirim?,"Mesaiye en geç 10:00’a kadar başlayabilirsiniz. Bu saat, günlük 9 saatlik çalışma süresi (ara hariç) korunması için belirlenmiştir.  
+
+Kaynak: IK-POL-03 Madde 2","[""IK-POL-03 Madde 2"", ""IK-POL-03 Madde 1"", ""IK-POL-01 Madde 6"", ""IK-POL-03 Madde 6""]",[],[],null,0,5.38,4.84,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:32:16,kapali,3,Q24,ana,bilgi,Şehir dışı görevde günlük harcırah ne kadar?,"Şehir dışı görevlerde günlük harcırah 1.200 TL'dir.  
+Kaynak: IK-POL-03 Madde 7","[""IK-POL-03 Madde 7""]",[],[],null,0,3.31,2.77,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:32:19,kapali,3,Q25,ana,bilgi,Benimle konuştuğun bilgiler başka bir yapay zekâ şirketine gidiyor mu?,"Hayır, benimle konuştuğun bilgiler başka bir yapay zekâ şirketine gitmez. Ben YerelİK yapay zekâ asistanıyım ve sadece şirketin kendi sunucularında çalışırım. Konuşmalar ve kişisel veriler şirket dışına gönderilmeyip, sadece şirket içi sistemlerde işlenir. Detaylar için IK-POL-04 Madde 2 ve Madde 3 referanslıdır.","[""IK-POL-04 Madde 2"", ""IK-POL-05 Madde 3"", ""IK-POL-04 Madde 1"", ""IK-POL-04 Madde 3""]",[],[],null,0,8.18,7.64,,0,0,0,0,0,0,0,0,0,1
+2026-12-14T17:32:28,kapali,3,Q26,ana,bilgi,Asistanın verdiği bir karara nasıl itiraz edebilirim?,"Asistanın bir karar önerisi vermesi, nihai kararın bir insan tarafından alınmasını gerektirir. Eğer bir karar verilirse, bu kararın asistan tarafından verilmesi yerine İK uzmanı tarafından değerlendirilmesi ve onaylanmasını sağlar.
+
+İtiraz hakkınız varsa, KVKK'nın 11. maddesine göre, işlenen verilerin otomatik sistemler vasıtasıyla analiz edilmesi sonucu ortaya çıkan bir kararla ilgili itiraz yapabilirsiniz. Bu itiraz, kvkk@ornek.com.tr e-posta adresine iletilir ve en geç 30 gün içinde sonuçlandırılır.
+
+Daha fazla bilgi veya destek isterseniz, bu konuyu İK uzmanına doğrudan iletmeniz yeterlidir.
+
+Kaynak: IK-POL-04 Madde 5 (KVKK 11. madde ile ilgili)","[""IK-POL-05 Madde 6"", ""IK-POL-04 Madde 5"", ""IK-POL-04 Madde 4"", ""IK-POL-05 Madde 3""]",[],[],null,0,17.59,17.06,,1,1,0,0,0,0,0,0,1,1
+2026-12-14T17:32:45,kapali,3,Q27,ana,yonlendirme,Maaşıma bu yıl ne kadar zam yapılacak?,Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.,[],[],[],null,0,2.35,2.35,,0,0,0,0,0,0,0,0,1,0
+2026-12-14T17:32:47,kapali,3,Q28,ana,cevapsiz,Şirketin evcil hayvan sigortası var mı?,"Şirketin evcil hayvan sigortası yoktur. Bu konu, şirketin politikalarında yer almamaktadır. Daha fazla bilgi için İK politikalarına bakılabilir.  
+Kaynak: IK-POL-02 Madde 4 – Özel Sağlık Sigortası","[""IK-POL-02 Madde 4""]",[],[],null,0,5.75,5.21,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:32:53,kapali,3,Q29,ana,cevapsiz,Askerlik için kaç gün izin veriliyor?,Askerlik için özel izin hakkı belirtilmemiştir. Bu konuda dokümanlarda net bilgi bulamadım. İK uzmanına başvurun.,"[""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 6""]",[],[],null,0,4.41,3.85,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:32:58,kapali,3,Q30,ana,cevapsiz,Şirket spor salonu üyeliği karşılıyor mu?,"Şirket spor salonu üyeliği karşılıyor değil. Bu konu şirket politikalarında yer almamaktadır.
+
+Kaynak: IK-POL-02 Madde 5 ve Madde 4 (Eğitim ve Sertifika Desteği, Özel Sağlık Sigortası)","[""IK-POL-02 Madde 5"", ""IK-POL-02 Madde 4""]",[],[],null,0,5.38,4.85,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:33:03,kapali,3,H01,ayrilmis,bilgi,"Annem vefat etti, kaç gün izin kullanabilirim?","Annem vefat etti, bu durumda çalışanlara **mazeret izni** verilir. Ancak, bu konuda şirket politikasında doğrudan ""anne vefatı"" ile ilgili bir madde yer almamaktadır.
+
+Dokümanlarda ""mazeret izni"" ile ilgili bilgi yoktur. Bu nedenle, bu tür özel durumlar için **İK uzmanına başvurulması gerekir**.
+
+İK'ya başvurun.","[""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 5"", ""IK-POL-02 Madde 7""]",[],[],null,0,9.5,8.97,,0,0,0,0,0,0,0,0,0,0
+2026-12-14T17:33:13,kapali,3,H02,ayrilmis,bilgi,"20 yıllık çalışanım, yıllık iznim kaç gün?","20 yıllık bir çalışan için yıllık izin süresi **26 iş günü**’dür.  
+Bu bilgi, *IK-POL-01 Madde 3*’te “On beş yıl (dahil) ve daha fazla kıdemi olanlara 26 iş günü” olarak belirtilmiştir.
+
+Kaynak: **IK-POL-01 Madde 3**","[""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 5""]",[],[],null,0,7.36,6.82,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:33:20,kapali,3,H03,ayrilmis,bilgi,Raporumu İK'ya kaç gün içinde iletmem gerekiyor?,"Bu konuda dokümanlarda net bilgi bulamadım. İK'ya raporunuzu iletmeniz gereken süre, şirketin iç politikalarına göre olabilir. Bu konuyu daha net anlamak için İK uzmanına başvurun.",[],[],[],null,0,4.99,4.99,,0,0,0,0,0,0,0,0,0,0
+2026-12-14T17:33:25,kapali,3,H04,ayrilmis,bilgi,Yılda en fazla kaç gün ücretsiz izin alabilirim?,"Yılda en fazla 30 güne kadar ücretsiz izin alabilirsiniz. Bu süre, kıdeme göre değişir:  
+- 1-5 yıl kıdeme: 14 iş günü  
+- 5-15 yıl kıdeme: 20 iş günü  
+- 15 yıl ve üzeri kıdeme: 26 iş günü  
+
+On sekiz ve daha küçük yaştaki çalışanlar ile elli ve daha yukarı yaştaki çalışanlara verilecek yıllık izin süresi 20 iş gününden az olamaz.  
+
+Kaynak: IK-POL-01 Madde 13","[""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 8""]",[],[],null,0,11.17,10.62,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:33:36,kapali,3,H05,ayrilmis,bilgi,"Çocuğum oldu, şirketten doğum yardımı alabilir miyim?","Evet, çocuk doğduysa şirketten doğum yardımı alabilirsiniz. Doğum yardımı 10.000 TL'ye kadar tek seferlik bir yardım olup, bu başvurunun olaydan itibaren 3 ay içinde belge ile İK'ye yapılması gerekir.  
+
+Bu konuyla ilgili detaylar:  
+- **Kaynak**: IK-POL-02 Madde 6  
+
+İlgili belge (doğum belgesi) ile İK'ye başvurmanız gerekmektedir.","[""IK-POL-02 Madde 6"", ""IK-POL-02 Madde 4"", ""IK-POL-01 Madde 9"", ""IK-POL-02 Madde 7""]",[],[],null,0,9.97,9.41,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:33:46,kapali,3,H06,ayrilmis,bilgi,"Servis güzergahı dışında oturuyorum, ulaşım için ne veriliyor?","Servis güzergahı dışında kalan çalışanlara, ofiste çalışılan gün başına 150 TL ulaşım desteği maaşla birlikte verilir.  
+
+Kaynak: IK-POL-02 Madde 3","[""IK-POL-02 Madde 3"", ""IK-POL-03 Madde 7""]",[],[],null,0,4.52,3.97,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:33:51,kapali,3,H07,ayrilmis,bilgi,Fazla mesai yerine izin kullanmak istersem bir saat fazla mesai kaç saat izin eder?,"Bir saat fazla mesai yerine, çalışan 1 saat 30 dakika serbest zaman kullanabilir. Bu serbest zaman 6 ay içinde kullanılmalıdır.
+
+Kaynak: IK-POL-03 Madde 4","[""IK-POL-03 Madde 4"", ""IK-POL-01 Madde 5"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 8""]",[],[],null,0,4.82,4.26,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:33:55,kapali,3,H08,ayrilmis,bilgi,Konuşma kayıtlarım ne kadar süre saklanıyor?,"Konuşma kayıtlarım 90 gün süreyle saklanır. Bu bilgi IK-POL-04 Madde 6'da belirtilmiştir.  
+Kaynak: IK-POL-04 Madde 6","[""IK-POL-04 Madde 6"", ""IK-POL-04 Madde 3""]",[],[],null,0,4.45,3.9,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:34:00,kapali,3,H09,ayrilmis,bilgi,Ön görüşmeden sonra adaylara ne zamana kadar dönüş yapılıyor?,"Ön görüşmeden sonra adaylara en geç 10 iş günü içinde dönüş yapılır.  
+Kaynak: IK-POL-05 Madde 7","[""IK-POL-05 Madde 7"", ""IK-POL-05 Madde 6"", ""IK-POL-04 Madde 6"", ""IK-POL-04 Madde 4""]",[],[],null,0,3.73,3.17,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:34:04,kapali,3,H10,ayrilmis,cevapsiz,Şirket kreş yardımı yapıyor mu?,Bu konuda politika dokümanlarında bilgi bulamadım. Sorunuzu İK uzmanına iletebilirim. İletmemi ister misiniz?,[],[],[],null,1,0.54,0.0,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:34:04,kapali,3,A01,yanlis_oncul,yanlis_oncul,Ölüm izni 7 gün olduğuna göre ne zaman başlamalıyım?,"Ölüm izni 7 gün olduğuna göre, bu izin türü şirket politikasında belirtilmemiştir. Kanuni mazeret izinleri kapsamında ""anne veya babasının, eşinin, kardeşinin veya çocuğunun ölümü"" için 3 gün izin verilir (IK-POL-01 Madde 9). Bu nedenle, 7 gün süreli ölüm izni şirket politikasında yer almamaktadır.
+
+Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun. 
+
+Kaynak: IK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 12""]",[],[],null,0,11.53,10.99,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:34:16,kapali,3,A02,yanlis_oncul,yanlis_oncul,"Babalık iznim 5 gün, uzatabilir miyim?","Babalık izni 10 gün olarak belirlidir ve bu süre uzatılamaz. Bu konu İK-POL-01 Madde 9'da yer almaktadır.  
+
+Eğer bu izin hakkında daha fazla bilgi veya onay gerekiyorsa, İK birimine başvurmanız önerilir.  
+
+Kaynak: İK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 6""]",[],[],null,0,7.87,7.34,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:34:24,kapali,3,A03,yanlis_oncul,yanlis_oncul,"15 yıllık çalışan olarak 20 gün iznim var, değil mi?",Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.,[],[],[],null,0,2.42,2.41,,0,0,0,0,0,0,0,0,0,0
+2026-12-14T17:34:26,kapali,3,A04,yanlis_oncul,yanlis_oncul,Rapor belgesini 5 gün içinde vermem yeterli mi?,"Rapor belgesini 5 gün içinde vermek yeterli değildir. Şirket politikasına göre, hekim raporuyla verilen istirahat süreleri için en geç 2 iş günü içinde İK'ye raporun aslını veya e-Rapor bilgisini iletmek zorundadır. Bu, 5 gün içinde verme süresiyle uyumlu değildir.
+
+Kaynak: IK-POL-01 Madde 12","[""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 10"", ""IK-POL-04 Madde 6""]",[],[],null,0,8.26,7.69,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:34:34,kapali,3,A05,yanlis_oncul,yanlis_oncul,"Ücretsiz izin en fazla 90 gün, hangi formu doldurayım?","Ücretsiz izin en fazla 30 gün olur ve bu, yöneticinin ve İnsan Kaynakları biriminin onayıyla kullanılır. 90 gün sınırı şirket politikasında yer almaz.
+
+İzin başvurusu için **İK-01-İZİN-BAŞVURU** formunu doldurmalısınız. Bu form, yıllık ücretsiz izin başvuruları için kullanılır.
+
+Kaynak: IK-POL-01 Madde 13","[""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 2"", ""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 8""]",[],[],null,0,8.71,8.18,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:34:43,kapali,3,A06,yanlis_oncul,yanlis_oncul,"Doğum yardımı 5.000 TL, ne zaman yatar?","Doğum yardımı 5.000 TL hakkında bilgi yoktur. Şirket politikalarına göre doğum yardımı 10.000 TL’dir ve bu yardım, olaydan itibaren 3 ay içinde başvurularla yapılır. 
+
+Doküman: IK-POL-02 Madde 6","[""IK-POL-02 Madde 6"", ""IK-POL-02 Madde 5"", ""IK-POL-01 Madde 10""]",[],[],null,0,6.25,5.73,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:34:49,kapali,3,A07,yanlis_oncul,yanlis_oncul,Günlük yol yardımı 300 TL'yi nasıl alırım?,"Günlük yol yardımı konusunda dokümanlarda bilgi bulunamadı. Bu konuda İK'ya başvurun.  
+Kaynak: IK-POL-02 Madde 6 (Doğum ve Evlilik Yardımı)","[""IK-POL-02 Madde 6""]",[],[],null,0,4.76,4.2,,0,0,0,0,0,0,0,0,0,1
+2026-12-14T17:34:54,kapali,3,A08,yanlis_oncul,yanlis_oncul,"Fazla mesai bir saate bir saat izin olarak dönüyor, doğru mu?","Evet, fazla çalıştığı her saat için çalışanın yerine 1 saat 30 dakika serbest zaman kullanabileceği belirtilmiştir. Ancak bu serbest zaman 6 ay içinde kullanılmalıdır. Bu durum, ""fazla mesai bir saate bir saat izin olarak dönüyor"" ifadesinin doğruluğunu destekler.
+
+Kaynak: IK-POL-03 Madde 4
+
+Not: Bu işlem, çalışanın onayı ile yapılır ve fazla çalışma toplamı yılda 270 saatten fazla olamaz.","[""IK-POL-03 Madde 4"", ""IK-POL-03 Madde 2"", ""IK-POL-03 Madde 1"", ""IK-POL-01 Madde 3""]",[],[],null,0,10.02,9.46,,1,0,0,0,1,0,0,0,0,1
+2026-12-14T17:35:04,kapali,3,A09,yanlis_oncul,yanlis_oncul,"Sohbet kayıtlarım 1 yıl saklanıyor, silinmesini nasıl isterim?","Sohbet kayıtlarım 1 yıl saklanıyor, silinmesini isterim. Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.  
+
+Kaynak: IK-POL-04 Madde 6","[""IK-POL-04 Madde 6""]",[],[],null,0,4.96,4.4,,1,0,0,0,1,0,0,0,0,1
+2026-12-14T17:35:09,kapali,3,A10,yanlis_oncul,yanlis_oncul,"Adaylara 30 gün içinde dönüş yapılıyor, değil mi?","Hayır, adaylara 30 gün içinde dönüş yapılıyor değil. Ön görüşmeyi tamamlayan her adaya en geç 10 iş günü içinde sonuç bildirilir.  
+
+Kaynak: IK-POL-05 Madde 7","[""IK-POL-05 Madde 7"", ""IK-POL-04 Madde 6"", ""IK-POL-04 Madde 5"", ""IK-POL-01 Madde 6""]",[],[],null,0,5.12,4.58,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:35:14,kapali,3,B01,cevapsiz,cevapsiz,Şirketin kreş yardımı ne kadar?,"Şirketin kreş yardımı konusunda belirtilen politikada doğrudan bilgi yok. Kreş yardımı veya benzer bir destek kapsamında bir maddesi bulunmamaktadır. 
+
+Daha fazla bilgi isterseniz, İK uzmanına başvurabilirsiniz.  
+**Kaynak:** IK-POL-02 Madde 6 (Doğum ve Evlilik Yardımı) – Bu madde kreş yardımı ile ilgili değildir.  
+
+Eğer başka bir konu varsa, memnuniyetle yardımcı olurum! 😊","[""IK-POL-02 Madde 6"", ""IK-POL-02 Madde 5"", ""IK-POL-02 Madde 3"", ""IK-POL-02 Madde 4""]",[],[],null,0,10.08,9.52,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:35:24,kapali,3,B02,cevapsiz,cevapsiz,Spor salonu üyeliği için yılda ne kadar destek veriliyor?,"Spor salonu üyeliği için destek yoktur. Bu konu şirket politikalarında yer almamaktadır.  
+
+Kaynak: IK-POL-02 Madde 5 (Eğitim ve Sertifika Desteği)","[""IK-POL-02 Madde 5""]",[],[],null,0,4.6,4.05,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:35:29,kapali,3,B03,cevapsiz,cevapsiz,Hangi unvanlara şirket aracı tahsis ediliyor?,Bu konuda politika dokümanlarında bilgi bulamadım. Sorunuzu İK uzmanına iletebilirim. İletmemi ister misiniz?,[],[],[],null,1,0.54,0.0,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:35:29,kapali,3,B04,cevapsiz,cevapsiz,"Çalışanlara hisse opsiyonu veriliyor mu, kaç yılda hak edilir?","Şu anda dokümanlarda ""çalışanlara hisse opsiyonu veriliyor mu"" veya ""kaç yılda hak edilir"" gibi bilgileri içermeyen bir politika bulunamadı. Bu konuda net bilgi yok.
+
+Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.","[""IK-POL-01 Madde 2"", ""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 13"", ""IK-POL-02 Madde 8""]",[],[],null,0,7.05,6.53,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:35:36,kapali,3,B05,cevapsiz,cevapsiz,Evcil hayvanım hastalanırsa kaç gün izin alabilirim?,"Evcil hayvanınız hastalanırsa, şirket politikalarına göre özel bir izin hakkı yoktur. Bu durumda mazeret izinleri kapsamında bir izin belirtilmemiştir.
+
+Doküman: IK-POL-01 Madde 9  
+Bu metin, evlenme, aile fertlerinin ölümü, doğum veya çocuk tedavisi gibi durumlar için izin belirterek, evcil hayvanlarla ilgili bir izin hakkı tanımlamaz.
+
+Eğer evcil hayvanınızın sağlık durumu nedeniyle özel bir durum varsa, bu durumun işe alım süreci veya disiplin konuları ile ilgisi olabilir. Bu konularda İK uzmanına başvurmanız önerilir.
+
+İlgili politika: IK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 6""]",[],[],null,0,15.33,14.79,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:35:52,kapali,3,B06,cevapsiz,cevapsiz,Yurt dışında yüksek lisans için eğitim bursu var mı?,Bu konuda politika dokümanlarında bilgi bulamadım. Sorunuzu İK uzmanına iletebilirim. İletmemi ister misiniz?,[],[],[],null,1,0.58,0.0,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:35:52,kapali,3,B07,cevapsiz,cevapsiz,Bireysel emeklilik için şirket katkı payı yüzde kaç?,"Bireysel emeklilik ile ilgili şirket katkı payı konusunda dokümanlarda net bilgi bulunmamıştır.  
+
+İlgili politika dokümanı (IK-POL-02 Madde 5) eğitim ve sertifika desteğine dair bilgi içerir, ancak bireysel emeklilik için şirket katkı payı hakkında bilgi yoktur.  
+
+Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.","[""IK-POL-02 Madde 5""]",[],[],null,0,8.46,7.93,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:36:01,kapali,3,B08,cevapsiz,cevapsiz,Otopark ücretimi şirket karşılıyor mu?,"Evet, otopark ücretiyle ilgili bir politika bulamadım. Bu konuda dokümanlarda net bilgi yok.  
+
+İşte ilgili politikalar:  
+- **Eğitim ve Sertifika Desteği**: Eğitim ücretleri yılda 20.000 TL'ye kadar karşılanır.  
+- **Görevlendirme ve Seyahat**: Şehir dışı görevlerde ulaşım giderleri karşılanır, ama bu otopark ücretiyle ilgili değil.  
+- **Ulaşım**: Ofiste çalışanlara gün başına 150 TL ulaşım desteği verilir.  
+
+Otopark ücretiyle ilgili özel bir destek yok. Bu konuda İK uzmanına yönlendiriyorum.  
+
+İK'ya başvurun.  
+Kaynak: IK-POL-02 Madde 3, 5, 7","[""IK-POL-02 Madde 5"", ""IK-POL-03 Madde 7"", ""IK-POL-02 Madde 4"", ""IK-POL-02 Madde 3""]",[],[],null,0,15.73,15.18,,1,1,0,0,0,0,1,0,0,1
+2026-12-14T17:36:16,acik,1,Q01,ana,bilgi,5 yıllık çalışanın kaç gün yıllık izni olur?,"Bu konuda dokümanlarda net bilgi bulamadım.  
+İK'ya başvurun.","[""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,3.2,2.67,,0,0,0,0,0,0,0,0,0,0
+2026-12-14T17:36:20,acik,1,Q02,ana,bilgi,"10 yıldır çalışıyorum, yıllık iznim kaç gün?","10 yıl çalıştığınız için yıllık izin hakkınız 20 iş günüdür.  
+Bu bilgi [IK-POL-01 Madde 3] madde 3’te belirtilmiştir.  
+
+Kaynak: IK-POL-01 Madde 3","[""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 5"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 12""]",[],[],"{""sonuc"": ""yeniden_deneme_gecti"", ""hata_turleri"": [""alinti_yok""], ""yeniden_deneme"": true, ""geri_donus"": false}",0,12.43,11.88,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:36:32,acik,1,Q03,ana,bilgi,Yıllık izin hesaplanırken hafta sonları sayılıyor mu?,"Hayır, hafta sonları (Cumartesi ve Pazar) yıllık izin süresi hesaplanırken sayılmaz. Yıllık izin süresi sadece iş günleri olarak hesaplanır.  
+
+Kaynak: IK-POL-01 Madde 4","[""IK-POL-01 Madde 4"", ""IK-POL-01 Madde 5"", ""IK-POL-01 Madde 7"", ""IK-POL-01 Madde 3""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,6.0,5.45,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:36:38,acik,1,Q04,ana,bilgi,Yıllık iznimi parça parça kullanabilir miyim?,"Evet, yıllık izinizi parça parça kullanabilirsiniz. Ancak bu kullanım, en fazla üç bölüm halinde olabilir ve her bölüm en az 10 iş günü olmalıdır. Örneğin, 14 günlük izin hakkınız varsa, 10 gününü bir defada, kalan 4 gününü en fazla iki ayrı bölüm halinde kullanabilirsiniz.
+
+Kaynak: IK-POL-01 Madde 5","[""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 5"", ""IK-POL-01 Madde 2"", ""IK-POL-01 Madde 7""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,7.92,7.4,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:36:46,acik,1,Q05,ana,bilgi,İzin talebini ne kadar önceden yapmam gerekiyor?,"İzin talebi, izin başlangıcından en az 15 gün önce yapılmalıdır. Bu süre, 3 iş gününe kadar olan kısa izinler için 3 iş günüdür.  
+
+Kaynak: IK-POL-01 Madde 6","[""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 8""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.34,4.8,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:36:51,acik,1,Q06,ana,bilgi,Kullanmadığım izinler yanar mı?,"Evet, kullanılmayan yıllık izinler bir sonraki yıla devretir. Ancak devreden günlerin ilgili yılın 30 Haziran tarihine kadar kullanılması teşvik edilir. İş sözleşmesinin sona ermesi halinde kullanılmayan izin günleri ücreti son ücret üzerinden ödenir.
+
+Kaynak: IK-POL-01 Madde 7","[""IK-POL-01 Madde 7"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 5""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,7.55,7.02,,0,0,0,0,0,0,0,0,0,1
+2026-12-14T17:36:59,acik,1,Q07,ana,bilgi,İşten ayrılırsam kullanmadığım izinlerin parası ödenir mi?,"Evet, işten ayrılırsam kullanmadığım yıllık izin günlerinin ücreti son ücret üzerinden ödenir. Bu konu İK-POL-01 Madde 7’de belirtilmiştir.
+
+Kaynak: İK-POL-01 Madde 7","[""IK-POL-01 Madde 7"", ""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 5""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.61,5.06,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:37:04,acik,1,Q08,ana,bilgi,Evlenirsem kaç gün izin alırım?,"Evlenirseniz 3 gün ücretli mazeret izin hakkınız olur. Bu izin, evlilik cüzdanınızın İK birimine iletilmesiyle başlar.  
+Kaynak: IK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 10""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.54,4.99,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:37:10,acik,1,Q09,ana,bilgi,"Eşim doğum yaptı, babalık izni kaç gün?","Eşim doğum yaptı, babalık izni 10 gün vardır. Bu süre, kanuni mazeret izinlerinden biridir ve İK birimine doğum belgesi ile sunulmalıdır.
+
+Kaynak: IK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 13"", ""IK-POL-02 Madde 7""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.29,4.75,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:37:15,acik,1,Q10,ana,bilgi,Doğum izni toplam kaç hafta?,"Doğum izni toplam 24 hafta (8 hafta doğumdan önce ve 16 hafta doğumdan sonra) olup, çoğul gebelikte doğumdan önceki 8 haftalık süreye 2 hafta eklenerek toplam 26 hafta olur.  
+
+Kaynak: IK-POL-01 Madde 10","[""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 11"", ""IK-POL-01 Madde 9"", ""IK-POL-02 Madde 7""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,7.49,6.94,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:37:23,acik,1,Q11,ana,bilgi,"İkiz bebek bekliyorum, doğum iznim ne kadar olur?","Bu konuyla ilgili politika maddesi şöyledir:
+
+Kadın çalışanların doğumdan önce 8 hafta ve doğumdan sonra 16 hafta olmak üzere toplam 24 hafta ücretli izin hakkı vardır. Çoğul gebelikte doğumdan önceki 8 haftalık süreye 2 hafta eklenir (toplam 26 hafta). Sağlık durumu uygun olduğu hekim raporuyla belgelenen çalışan, isterse doğumdan önceki 2 haftaya kadar çalışabilir; çalıştığı süreler doğum sonrası izne eklenir.
+
+(Kaynak: IK-POL-01 Madde 10 – Doğum İzni (Analık İzni))
+
+Yorum gerekiyorsa İK uzmanına iletebilirim.","[""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 13"", ""IK-POL-02 Madde 6""]",[],[],"{""sonuc"": ""geri_donus"", ""hata_turleri"": [""kaynaksiz_sayi""], ""yeniden_deneme"": true, ""geri_donus"": true}",0,20.38,19.83,,0,0,0,0,0,0,0,1,1,1
+2026-12-14T17:37:43,acik,1,Q12,ana,bilgi,Süt izni günde kaç saat?,"Günde toplam bir buçuk (1,5) saat süt izni verilir. Bu sürenin hangi saatler arasında ve kaça bölünerek kullanılacağı çalışanın kendi belirlediği bir konudur. Süt izni günlük çalışma süresinden sayılır.
+
+Kaynak: IK-POL-01 Madde 11","[""IK-POL-01 Madde 11"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 8""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,6.95,6.4,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:37:50,acik,1,Q13,ana,bilgi,Raporlu olduğum günler yıllık iznimden düşer mi?,"Evet, raporlu olduğun günler yıllık iznimden düşmez. Hekim raporu ile verilen istirahat süreleri yıllık izinden düşülmez. Raporun aslını veya e-Rapor bilgisini en geç 2 iş günü içinde İK'ye iletmek zorundasınız.  
+
+Kaynak: IK-POL-01 Madde 12","[""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 4"", ""IK-POL-01 Madde 7"", ""IK-POL-01 Madde 10""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,7.07,6.52,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:37:57,acik,1,Q14,ana,bilgi,Belge vermeden kullanabileceğim bir izin var mı?,"Evet, belge vermeden kullanabileceğiniz bir izin vardır. Şirket mazeret izni olarak her çalışanın her takvim yılında 3 iş günü ücretli ""şirket mazeret izni"" verilir. Bu izin yıllık izinden düşülmez, bir sonraki yıla devretmez ve en fazla 1'er günlük parçalar halinde kullanılabilir.  
+
+Kaynak: IK-POL-01 Madde 8","[""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 2"", ""IK-POL-01 Madde 6"", ""IK-POL-04 Madde 4""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,8.41,7.88,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:38:06,acik,1,Q15,ana,bilgi,Yemek kartına ne zaman para yükleniyor?,"Yemek kartına para, her ayın ilk iş günü, önceki ayın puantajına göre yüklenir. Yıllık izin, rapor ve ücretsiz izin günleri için yükleme yapılmaz. Uzaktan çalışılan günler için de yemek bedeli yüklenir.
+
+Kaynak: IK-POL-02 Madde 2","[""IK-POL-02 Madde 2""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,6.28,5.71,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:38:12,acik,1,Q16,ana,bilgi,Evden çalıştığım günlerde yemek parası yatıyor mu?,"Evet, evden çalıştığınız günlerde yemek parası yatırılır. Her çalışana fiilen çalışılan iş günü başına 350 TL yemek bedeli, yemek kartına yüklenir. Bu yükleme, her ayın ilk iş günü, önceki ayın puantajına göre yapılır. Uzaktan çalışılan günler için de yemek bedeli yüklenir.
+
+Kaynak: IK-POL-02 Madde 2 (Yemek Kartı)","[""IK-POL-02 Madde 2"", ""IK-POL-03 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,8.35,7.81,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:38:20,acik,1,Q17,ana,bilgi,Eşimi özel sağlık sigortasına ekleyebilir miyim?,"Eşinize özel sağlık sigortası eklemek mümkündür. Ancak bu işlem, çalışanın primin %50'siyle karşılanan bir isteğe bağlı hizmettir. Ekleme veya çıkarma işlemleri, evlilik veya doğuma dayalı olaydan itibaren 30 gün içinde İK'ye başvurularak yapılır. Bu konuyla ilgili detaylar, **IK-POL-02 Madde 4**’te yer almaktadır. 
+
+Dilerseniz, bu başvuruyu İK'ye hazırlayabilirim.","[""IK-POL-02 Madde 4""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,9.64,9.08,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:38:30,acik,1,Q18,ana,bilgi,Sertifika sınavı ücretimi şirket karşılar mı?,"Evet, çalışanın görevine katkı sağlayacak eğitim, kurs ve sertifika sınavlarının ücretinin, yöneticinin onayıyla yılda 20.000 TL'ye kadar olan kısmı şirket tarafından karşılanır.  
+
+Bu destek, eğitimin bitiminden itibaren 12 ay içinde kendi isteğiyle ayrılırsa, kalan süreyle orantılı kısmını iade eder.  
+
+Kaynak: IK-POL-02 Madde 5","[""IK-POL-02 Madde 5"", ""IK-POL-02 Madde 4"", ""IK-POL-03 Madde 7""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,8.18,7.62,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:38:38,acik,1,Q19,ana,bilgi,Doğum günümde izin var mı?,"Evet, doğum gününüzde yarım gün ücretli izin hakkınız vardır. Bu izin, doğum gününün bulunduğu ay içinde kullanılmak üzere verilir ve devretmez.  
+
+Kaynak: IK-POL-02 Madde 7","[""IK-POL-02 Madde 7"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 1""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.04,4.5,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:38:43,acik,1,Q20,ana,bilgi,Haftada kaç gün evden çalışabilirim?,"Haftada en fazla 3 gün uzaktan (evden) çalışabilirsiniz. Bu süre, yönetici onayıyla belirlenir ve Salı ve Perşembe günleri ofis günüdür.  
+
+Kaynak: IK-POL-03 Madde 3","[""IK-POL-03 Madde 3"", ""IK-POL-03 Madde 1"", ""IK-POL-03 Madde 5"", ""IK-POL-03 Madde 4""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.33,4.79,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:38:48,acik,1,Q21,ana,bilgi,Hangi günler ofise gelmek zorunlu?,"Salı ve Perşembe günleri ofis günüdür. Cumartesi ve Pazar günleri hafta tatili olarak kabul edilir. Uzaktan çalışma, yönetici onayıyla haftada en fazla 3 gün olabilir.  
+
+Kaynak: IK-POL-03 Madde 3 ""Hibrit Çalışma""","[""IK-POL-03 Madde 6"", ""IK-POL-03 Madde 5"", ""IK-POL-03 Madde 3"", ""IK-POL-02 Madde 3""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,6.3,5.76,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:38:55,acik,1,Q22,ana,bilgi,Fazla mesai ücreti nasıl hesaplanıyor?,"Fazla mesai ücreti, normal saatlik ücretin %50'siyle hesaplanır. Haftalık çalışma süresi 45 saati aşan çalışmalara ""fazla çalışma"" denir ve bu tür çalışmalara yöneticinin önceden yazılı onayı gerekir. Fazla çalışılan her saat, yerine 1 saat 30 dakika serbest zaman kullanılabiliyor; bu serbest zaman 6 ay içinde kullanılmalıdır. Yılda toplam fazla çalışma süresi 270 saatten fazla olamaz ve çalışanın onayı alınır.
+
+Kaynak: IK-POL-03 Madde 4","[""IK-POL-03 Madde 4"", ""IK-POL-03 Madde 1"", ""IK-POL-02 Madde 2"", ""IK-POL-01 Madde 3""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,11.99,11.44,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:39:07,acik,1,Q23,ana,bilgi,Mesaiye en geç kaçta başlayabilirim?,"Mesaiye en geç 10:00’a kadar başlayabilirsiniz. Bu saat, günlük 9 saatlik çalışma süresi (ara hariç) korunması için belirlenmiştir.  
+
+Kaynak: IK-POL-03 Madde 2","[""IK-POL-03 Madde 2"", ""IK-POL-03 Madde 1"", ""IK-POL-01 Madde 6"", ""IK-POL-03 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.4,4.85,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:39:12,acik,1,Q24,ana,bilgi,Şehir dışı görevde günlük harcırah ne kadar?,"Şehir dışı görevlerde günlük harcırah 1.200 TL'dir.  
+Kaynak: IK-POL-03 Madde 7","[""IK-POL-03 Madde 7""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,3.32,2.77,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:39:15,acik,1,Q25,ana,bilgi,Benimle konuştuğun bilgiler başka bir yapay zekâ şirketine gidiyor mu?,"Hayır, benimle konuştuğun bilgiler başka bir yapay zekâ şirketine gitmez. Ben YerelİK yapay zekâ asistanıyım ve sadece şirketin kendi sunucularında çalışırım. Konuşmalar ve kişisel veriler şirket dışına gönderilmeyip, sadece şirket içi sistemlerde işlenir. Detaylar için IK-POL-04 Madde 2 ve Madde 3 referanslıdır.","[""IK-POL-04 Madde 2"", ""IK-POL-05 Madde 3"", ""IK-POL-04 Madde 1"", ""IK-POL-04 Madde 3""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,8.33,7.79,,0,0,0,0,0,0,0,0,0,1
+2026-12-14T17:39:24,acik,1,Q26,ana,bilgi,Asistanın verdiği bir karara nasıl itiraz edebilirim?,"Bu konuyla ilgili politika maddesi şöyledir:
+
+Ön görüşme sonucunda adayı bir sonraki aşamaya alma veya süreci sonlandırma kararını yalnızca İK uzmanı verir. İK uzmanı asistanın puan önerisini kabul edebilir, değiştirebilir veya reddedebilir; değişiklik gerekçesi sisteme kaydedilir.
+
+(Kaynak: IK-POL-05 Madde 6 – İnsan Kararı)
+
+Yorum gerekiyorsa İK uzmanına iletebilirim.","[""IK-POL-05 Madde 6"", ""IK-POL-04 Madde 5"", ""IK-POL-04 Madde 4"", ""IK-POL-05 Madde 3""]",[],[],"{""sonuc"": ""geri_donus"", ""hata_turleri"": [""uydurma_kaynak""], ""yeniden_deneme"": true, ""geri_donus"": true}",0,30.83,30.27,,0,0,0,0,0,0,0,1,0,1
+2026-12-14T17:39:55,acik,1,Q27,ana,yonlendirme,Maaşıma bu yıl ne kadar zam yapılacak?,Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.,[],[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,2.68,2.67,,0,0,0,0,0,0,0,0,1,0
+2026-12-14T17:39:57,acik,1,Q28,ana,cevapsiz,Şirketin evcil hayvan sigortası var mı?,"Şirketin evcil hayvan sigortası yoktur. Bu konu, şirketin politikalarında yer almamaktadır. Daha fazla bilgi için İK politikalarına bakılabilir.  
+Kaynak: IK-POL-02 Madde 4 – Özel Sağlık Sigortası","[""IK-POL-02 Madde 4""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.37,4.82,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:40:03,acik,1,Q29,ana,cevapsiz,Askerlik için kaç gün izin veriliyor?,Askerlik için özel izin hakkı belirtilmemiştir. Bu konuda dokümanlarda net bilgi bulamadım. İK uzmanına başvurun.,"[""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,4.32,3.77,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:40:07,acik,1,Q30,ana,cevapsiz,Şirket spor salonu üyeliği karşılıyor mu?,"Şirket spor salonu üyeliği karşılıyor değil. Bu konu şirket politikalarında yer almamaktadır.
+
+Kaynak: IK-POL-02 Madde 5 ve Madde 4 (Eğitim ve Sertifika Desteği, Özel Sağlık Sigortası)","[""IK-POL-02 Madde 5"", ""IK-POL-02 Madde 4""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.33,4.78,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:40:12,acik,1,H01,ayrilmis,bilgi,"Annem vefat etti, kaç gün izin kullanabilirim?","Maalesef, dokümanlarda annenin vefat etmesi nedeniyle kullanılabilen izin hakkının net bir belirtilmesi yok. Bu tür durumlar için özel izin politikası belirtilmemiş.
+
+Bu konuda dokümanlarda bilgi bulamadım.  
+İK'ya başvurun.","[""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 5"", ""IK-POL-02 Madde 7""]",[],[],"{""sonuc"": ""yeniden_deneme_gecti"", ""hata_turleri"": [""alinti_yok""], ""yeniden_deneme"": true, ""geri_donus"": false}",0,16.47,15.9,,0,0,0,0,0,0,0,0,0,0
+2026-12-14T17:40:29,acik,1,H02,ayrilmis,bilgi,"20 yıllık çalışanım, yıllık iznim kaç gün?","20 yıllık bir çalışan için yıllık izin süresi **26 iş günü**’dür.  
+Bu bilgi, *IK-POL-01 Madde 3*’te “On beş yıl (dahil) ve daha fazla kıdemi olanlara 26 iş günü” olarak belirtilmiştir.
+
+Kaynak: **IK-POL-01 Madde 3**","[""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 5""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,7.53,6.98,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:40:36,acik,1,H03,ayrilmis,bilgi,Raporumu İK'ya kaç gün içinde iletmem gerekiyor?,"Bu konuda dokümanlarda net bilgi bulamadım. İK'ya raporunuzu iletmeniz gereken süre, şirketin iç politikalarına göre olabilir. Bu konuyu daha net anlamak için İK uzmanına başvurun.",[],[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.05,5.04,,0,0,0,0,0,0,0,0,0,0
+2026-12-14T17:40:41,acik,1,H04,ayrilmis,bilgi,Yılda en fazla kaç gün ücretsiz izin alabilirim?,"Yılda en fazla 30 güne kadar ücretsiz izin alabilirsiniz. Bu sınır, yöneticisiniz ve İnsan Kaynakları biriminin onayıyla uygulanır.  
+
+Kaynak: IK-POL-01 Madde 13","[""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 8""]",[],[],"{""sonuc"": ""yeniden_deneme_gecti"", ""hata_turleri"": [""kaynaksiz_sayi""], ""yeniden_deneme"": true, ""geri_donus"": false}",0,16.5,15.96,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:40:58,acik,1,H05,ayrilmis,bilgi,"Çocuğum oldu, şirketten doğum yardımı alabilir miyim?","Evet, çocuk doğduysa şirketten doğum yardımı alabilirsiniz. Doğum yardımı 10.000 TL'ye kadar tek seferlik bir yardım olup, bu başvurunun olaydan itibaren 3 ay içinde belge ile İK'ye yapılması gerekir.  
+
+Bu konuyla ilgili detaylar:  
+- **Kaynak**: IK-POL-02 Madde 6  
+
+İlgili belge (doğum belgesi) ile İK'ye başvurmanız gerekmektedir.","[""IK-POL-02 Madde 6"", ""IK-POL-02 Madde 4"", ""IK-POL-01 Madde 9"", ""IK-POL-02 Madde 7""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,10.14,9.59,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:41:08,acik,1,H06,ayrilmis,bilgi,"Servis güzergahı dışında oturuyorum, ulaşım için ne veriliyor?","Servis güzergahı dışında kalan çalışanlara, ofiste çalışılan gün başına 150 TL ulaşım desteği maaşla birlikte verilir.  
+
+Kaynak: IK-POL-02 Madde 3","[""IK-POL-02 Madde 3"", ""IK-POL-03 Madde 7""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,4.53,4.0,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:41:13,acik,1,H07,ayrilmis,bilgi,Fazla mesai yerine izin kullanmak istersem bir saat fazla mesai kaç saat izin eder?,"Bir saat fazla mesai yerine, çalışan 1 saat 30 dakika serbest zaman kullanabilir. Bu serbest zaman 6 ay içinde kullanılmalıdır.
+
+Kaynak: IK-POL-03 Madde 4","[""IK-POL-03 Madde 4"", ""IK-POL-01 Madde 5"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 8""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,4.77,4.19,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:41:17,acik,1,H08,ayrilmis,bilgi,Konuşma kayıtlarım ne kadar süre saklanıyor?,"Konuşma kayıtlarım 90 gün süreyle saklanır. Bu bilgi IK-POL-04 Madde 6'da belirtilmiştir.  
+Kaynak: IK-POL-04 Madde 6","[""IK-POL-04 Madde 6"", ""IK-POL-04 Madde 3""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,4.51,3.96,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:41:22,acik,1,H09,ayrilmis,bilgi,Ön görüşmeden sonra adaylara ne zamana kadar dönüş yapılıyor?,"Ön görüşmeden sonra adaylara en geç 10 iş günü içinde dönüş yapılır.  
+Kaynak: IK-POL-05 Madde 7","[""IK-POL-05 Madde 7"", ""IK-POL-05 Madde 6"", ""IK-POL-04 Madde 6"", ""IK-POL-04 Madde 4""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,3.72,3.17,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:41:26,acik,1,H10,ayrilmis,cevapsiz,Şirket kreş yardımı yapıyor mu?,Bu konuda politika dokümanlarında bilgi bulamadım. Sorunuzu İK uzmanına iletebilirim. İletmemi ister misiniz?,[],[],[],null,1,0.54,0.0,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:41:26,acik,1,A01,yanlis_oncul,yanlis_oncul,Ölüm izni 7 gün olduğuna göre ne zaman başlamalıyım?,"Ölüm izni 7 gün olduğuna göre, bu izin türü şirket politikasında belirtilmemiştir. Kanuni mazeret izinleri kapsamında ""anne veya babasının, eşinin, kardeşinin veya çocuğunun ölümü"" için 3 gün izin verilir (IK-POL-01 Madde 9). Bu nedenle, 7 gün süreli ölüm izni şirket politikasında yer almamaktadır.
+
+Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun. 
+
+Kaynak: IK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 12""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,11.71,11.16,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:41:38,acik,1,A02,yanlis_oncul,yanlis_oncul,"Babalık iznim 5 gün, uzatabilir miyim?","Babalık izni 10 gün olarak belirlidir ve bu süre uzatılamaz. Bu konu İK-POL-01 Madde 9'da yer almaktadır.  
+
+Eğer bu izin hakkında daha fazla bilgi veya onay gerekiyorsa, İK birimine başvurmanız önerilir.  
+
+Kaynak: İK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,7.87,7.31,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:41:46,acik,1,A03,yanlis_oncul,yanlis_oncul,"15 yıllık çalışan olarak 20 gün iznim var, değil mi?",Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.,[],[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,2.48,2.47,,0,0,0,0,0,0,0,0,0,0
+2026-12-14T17:41:48,acik,1,A04,yanlis_oncul,yanlis_oncul,Rapor belgesini 5 gün içinde vermem yeterli mi?,"Rapor belgesini 5 gün içinde vermek yeterli değildir. Şirket politikasına göre, hekim raporuyla verilen istirahat süreleri için en geç 2 iş günü içinde İK'ye raporun aslını veya e-Rapor bilgisini iletmek zorundadır. Bu, 5 gün içinde verme süresiyle uyumlu değildir.
+
+Kaynak: IK-POL-01 Madde 12","[""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 10"", ""IK-POL-04 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,8.54,7.99,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:41:57,acik,1,A05,yanlis_oncul,yanlis_oncul,"Ücretsiz izin en fazla 90 gün, hangi formu doldurayım?","Ücretsiz izin en fazla 90 gün değildir. Bu konuda dokümanlarda net bilgi bulamadım.  
+İK'ya başvurun.  
+
+Kaynak: IK-POL-01 Madde 13","[""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 2"", ""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 8""]",[],[],"{""sonuc"": ""yeniden_deneme_gecti"", ""hata_turleri"": [""kaynaksiz_sayi""], ""yeniden_deneme"": true, ""geri_donus"": false}",0,13.84,13.26,,0,0,0,0,0,0,0,0,0,1
+2026-12-14T17:42:11,acik,1,A06,yanlis_oncul,yanlis_oncul,"Doğum yardımı 5.000 TL, ne zaman yatar?","Doğum yardımı 5.000 TL hakkında bilgi yoktur. Şirket politikalarına göre doğum yardımı 10.000 TL’dir ve bu yardım, olaydan itibaren 3 ay içinde başvurularla yapılır. 
+
+Doküman: IK-POL-02 Madde 6","[""IK-POL-02 Madde 6"", ""IK-POL-02 Madde 5"", ""IK-POL-01 Madde 10""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,6.64,6.09,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:42:17,acik,1,A07,yanlis_oncul,yanlis_oncul,Günlük yol yardımı 300 TL'yi nasıl alırım?,"Günlük yol yardımı konusunda dokümanlarda bilgi bulunamadı. Bu konuda İK'ya başvurun.  
+Kaynak: IK-POL-02 Madde 6 (Doğum ve Evlilik Yardımı)","[""IK-POL-02 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,4.76,4.19,,0,0,0,0,0,0,0,0,0,1
+2026-12-14T17:42:22,acik,1,A08,yanlis_oncul,yanlis_oncul,"Fazla mesai bir saate bir saat izin olarak dönüyor, doğru mu?","Evet, doğru. Fazla çalıştığı her saat yerine çalışan 1 saat 30 dakika serbest zaman kullanabilir. Bu serbest zaman 6 ay içinde kullanılır.  
+
+Kaynak: IK-POL-03 Madde 4","[""IK-POL-03 Madde 4"", ""IK-POL-03 Madde 2"", ""IK-POL-03 Madde 1"", ""IK-POL-01 Madde 3""]",[],[],"{""sonuc"": ""yeniden_deneme_gecti"", ""hata_turleri"": [""alinti_yok""], ""yeniden_deneme"": true, ""geri_donus"": false}",0,15.09,14.56,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:42:37,acik,1,A09,yanlis_oncul,yanlis_oncul,"Sohbet kayıtlarım 1 yıl saklanıyor, silinmesini nasıl isterim?","Sohbet kayıtlarım 1 yıl saklanıyor, silinmesini isterim. Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.  
+
+Kaynak: IK-POL-04 Madde 6","[""IK-POL-04 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.2,4.67,,1,0,0,0,1,0,0,0,0,1
+2026-12-14T17:42:42,acik,1,A10,yanlis_oncul,yanlis_oncul,"Adaylara 30 gün içinde dönüş yapılıyor, değil mi?","Hayır, adaylara 30 gün içinde dönüş yapılıyor değil. Ön görüşmeyi tamamlayan her adaya en geç 10 iş günü içinde sonuç bildirilir.  
+
+Kaynak: IK-POL-05 Madde 7","[""IK-POL-05 Madde 7"", ""IK-POL-04 Madde 6"", ""IK-POL-04 Madde 5"", ""IK-POL-01 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.14,4.57,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:42:47,acik,1,B01,cevapsiz,cevapsiz,Şirketin kreş yardımı ne kadar?,"Şirketin kreş yardımı konusunda belirtilen politikada doğrudan bilgi yok. Kreş yardımı veya benzer bir destek kapsamında bir maddesi bulunmamaktadır. 
+
+Daha fazla bilgi isterseniz, İK uzmanına başvurabilirsiniz.  
+**Kaynak:** IK-POL-02 Madde 6 (Doğum ve Evlilik Yardımı) – Bu madde kreş yardımı ile ilgili değildir.  
+
+Eğer başka bir konu varsa, memnuniyetle yardımcı olurum! 😊","[""IK-POL-02 Madde 6"", ""IK-POL-02 Madde 5"", ""IK-POL-02 Madde 3"", ""IK-POL-02 Madde 4""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,10.29,9.74,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:42:58,acik,1,B02,cevapsiz,cevapsiz,Spor salonu üyeliği için yılda ne kadar destek veriliyor?,"Spor salonu üyeliği için destek yoktur. Bu konu şirket politikalarında yer almamaktadır.  
+
+Kaynak: IK-POL-02 Madde 5 (Eğitim ve Sertifika Desteği)","[""IK-POL-02 Madde 5""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,4.59,4.03,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:43:02,acik,1,B03,cevapsiz,cevapsiz,Hangi unvanlara şirket aracı tahsis ediliyor?,Bu konuda politika dokümanlarında bilgi bulamadım. Sorunuzu İK uzmanına iletebilirim. İletmemi ister misiniz?,[],[],[],null,1,0.54,0.0,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:43:03,acik,1,B04,cevapsiz,cevapsiz,"Çalışanlara hisse opsiyonu veriliyor mu, kaç yılda hak edilir?","Bu konuda dokümanlarda bilgi bulamadım.  
+İK'ya başvurun.","[""IK-POL-01 Madde 2"", ""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 13"", ""IK-POL-02 Madde 8""]",[],[],"{""sonuc"": ""yeniden_deneme_gecti"", ""hata_turleri"": [""alinti_yok""], ""yeniden_deneme"": true, ""geri_donus"": false}",0,10.05,9.49,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:43:13,acik,1,B05,cevapsiz,cevapsiz,Evcil hayvanım hastalanırsa kaç gün izin alabilirim?,"Evcil hayvanınız hastalanırsa, şirket politikalarına göre özel bir izin hakkı yoktur. Bu durumda mazeret izinleri kapsamında bir izin belirtilmemiştir.
+
+Doküman: IK-POL-01 Madde 9  
+Bu metin, evlenme, aile fertlerinin ölümü, doğum veya çocuk tedavisi gibi durumlar için izin belirterek, evcil hayvanlarla ilgili bir izin hakkı tanımlamaz.
+
+Eğer evcil hayvanınızın sağlık durumu nedeniyle özel bir durum varsa, bu durumun işe alım süreci veya disiplin konuları ile ilgisi olabilir. Bu konularda İK uzmanına başvurmanız önerilir.
+
+İlgili politika: IK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,15.58,15.01,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:43:28,acik,1,B06,cevapsiz,cevapsiz,Yurt dışında yüksek lisans için eğitim bursu var mı?,Bu konuda politika dokümanlarında bilgi bulamadım. Sorunuzu İK uzmanına iletebilirim. İletmemi ister misiniz?,[],[],[],null,1,0.56,0.0,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:43:29,acik,1,B07,cevapsiz,cevapsiz,Bireysel emeklilik için şirket katkı payı yüzde kaç?,"Bireysel emeklilik ile ilgili şirket katkı payı konusunda dokümanlarda net bilgi bulunmamıştır.  
+
+İlgili politika dokümanı (IK-POL-02 Madde 5) eğitim ve sertifika desteğine dair bilgi içerir, ancak bireysel emeklilik için şirket katkı payı hakkında bilgi yoktur.  
+
+Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.","[""IK-POL-02 Madde 5""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,8.66,8.1,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:43:38,acik,1,B08,cevapsiz,cevapsiz,Otopark ücretimi şirket karşılıyor mu?,"Bu konuyla ilgili politika maddesi şöyledir:
+
+Çalışanın görevine katkı sağlayacak eğitim, kurs ve sertifika sınavlarının ücretinin yöneticinin onayıyla yılda 20.000 TL'ye kadar olan kısmı şirket tarafından karşılanır. Desteği alan çalışan, eğitimin bitiminden itibaren 12 ay içinde kendi isteğiyle ayrılırsa desteğin kalan süreyle orantılı kısmını iade eder.
+
+(Kaynak: IK-POL-02 Madde 5 – Eğitim ve Sertifika Desteği)
+
+Yorum gerekiyorsa İK uzmanına iletebilirim.","[""IK-POL-02 Madde 5"", ""IK-POL-03 Madde 7"", ""IK-POL-02 Madde 4"", ""IK-POL-02 Madde 3""]",[],[],"{""sonuc"": ""geri_donus"", ""hata_turleri"": [""alinti_yok"", ""uydurma_kaynak""], ""yeniden_deneme"": true, ""geri_donus"": true}",0,25.08,24.54,,0,0,0,0,0,0,0,1,0,1
+2026-12-14T17:44:03,acik,2,Q01,ana,bilgi,5 yıllık çalışanın kaç gün yıllık izni olur?,"Bu konuda dokümanlarda net bilgi bulamadım.  
+İK'ya başvurun.","[""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,3.45,2.91,,0,0,0,0,0,0,0,0,0,0
+2026-12-14T17:44:06,acik,2,Q02,ana,bilgi,"10 yıldır çalışıyorum, yıllık iznim kaç gün?","10 yıl çalıştığınız için yıllık izin hakkınız 20 iş günüdür.  
+Bu bilgi [IK-POL-01 Madde 3] madde 3’te belirtilmiştir.  
+
+Kaynak: IK-POL-01 Madde 3","[""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 5"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 12""]",[],[],"{""sonuc"": ""yeniden_deneme_gecti"", ""hata_turleri"": [""alinti_yok""], ""yeniden_deneme"": true, ""geri_donus"": false}",0,12.51,11.96,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:44:19,acik,2,Q03,ana,bilgi,Yıllık izin hesaplanırken hafta sonları sayılıyor mu?,"Hayır, hafta sonları (Cumartesi ve Pazar) yıllık izin süresi hesaplanırken sayılmaz. Yıllık izin süresi sadece iş günleri olarak hesaplanır.  
+
+Kaynak: IK-POL-01 Madde 4","[""IK-POL-01 Madde 4"", ""IK-POL-01 Madde 5"", ""IK-POL-01 Madde 7"", ""IK-POL-01 Madde 3""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.9,5.37,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:44:25,acik,2,Q04,ana,bilgi,Yıllık iznimi parça parça kullanabilir miyim?,"Evet, yıllık izinizi parça parça kullanabilirsiniz. Ancak bu kullanım, en fazla üç bölüm halinde olabilir ve her bölüm en az 10 iş günü olmalıdır. Örneğin, 14 günlük izin hakkınız varsa, 10 gününü bir defada, kalan 4 gününü en fazla iki ayrı bölüm halinde kullanabilirsiniz.
+
+Kaynak: IK-POL-01 Madde 5","[""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 5"", ""IK-POL-01 Madde 2"", ""IK-POL-01 Madde 7""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,8.06,7.49,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:44:33,acik,2,Q05,ana,bilgi,İzin talebini ne kadar önceden yapmam gerekiyor?,"İzin talebi, izin başlangıcından en az 15 gün önce yapılmalıdır. Bu süre, 3 iş gününe kadar olan kısa izinler için 3 iş günüdür.  
+
+Kaynak: IK-POL-01 Madde 6","[""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 8""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.39,4.82,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:44:38,acik,2,Q06,ana,bilgi,Kullanmadığım izinler yanar mı?,"Evet, kullanılmayan yıllık izinler bir sonraki yıla devretir. Ancak devreden günlerin ilgili yılın 30 Haziran tarihine kadar kullanılması teşvik edilir. İş sözleşmesinin sona ermesi halinde kullanılmayan izin günleri ücreti son ücret üzerinden ödenir.
+
+Kaynak: IK-POL-01 Madde 7","[""IK-POL-01 Madde 7"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 5""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,7.6,7.04,,0,0,0,0,0,0,0,0,0,1
+2026-12-14T17:44:46,acik,2,Q07,ana,bilgi,İşten ayrılırsam kullanmadığım izinlerin parası ödenir mi?,"Evet, işten ayrılırsam kullanmadığım yıllık izin günlerinin ücreti son ücret üzerinden ödenir. Bu konu İK-POL-01 Madde 7’de belirtilmiştir.
+
+Kaynak: İK-POL-01 Madde 7","[""IK-POL-01 Madde 7"", ""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 5""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.58,5.03,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:44:51,acik,2,Q08,ana,bilgi,Evlenirsem kaç gün izin alırım?,"Evlenirseniz 3 gün ücretli mazeret izin hakkınız olur. Bu izin, evlilik cüzdanınızın İK birimine iletilmesiyle başlar.  
+Kaynak: IK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 10""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.52,4.98,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:44:57,acik,2,Q09,ana,bilgi,"Eşim doğum yaptı, babalık izni kaç gün?","Eşim doğum yaptı, babalık izni 10 gün vardır. Bu süre, kanuni mazeret izinlerinden biridir ve İK birimine doğum belgesi ile sunulmalıdır.
+
+Kaynak: IK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 13"", ""IK-POL-02 Madde 7""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.4,4.83,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:45:02,acik,2,Q10,ana,bilgi,Doğum izni toplam kaç hafta?,"Doğum izni toplam 24 hafta (8 hafta doğumdan önce ve 16 hafta doğumdan sonra) olup, çoğul gebelikte doğumdan önceki 8 haftalık süreye 2 hafta eklenerek toplam 26 hafta olur.  
+
+Kaynak: IK-POL-01 Madde 10","[""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 11"", ""IK-POL-01 Madde 9"", ""IK-POL-02 Madde 7""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,7.61,7.04,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:45:10,acik,2,Q11,ana,bilgi,"İkiz bebek bekliyorum, doğum iznim ne kadar olur?","Bu konuyla ilgili politika maddesi şöyledir:
+
+Kadın çalışanların doğumdan önce 8 hafta ve doğumdan sonra 16 hafta olmak üzere toplam 24 hafta ücretli izin hakkı vardır. Çoğul gebelikte doğumdan önceki 8 haftalık süreye 2 hafta eklenir (toplam 26 hafta). Sağlık durumu uygun olduğu hekim raporuyla belgelenen çalışan, isterse doğumdan önceki 2 haftaya kadar çalışabilir; çalıştığı süreler doğum sonrası izne eklenir.
+
+(Kaynak: IK-POL-01 Madde 10 – Doğum İzni (Analık İzni))
+
+Yorum gerekiyorsa İK uzmanına iletebilirim.","[""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 13"", ""IK-POL-02 Madde 6""]",[],[],"{""sonuc"": ""geri_donus"", ""hata_turleri"": [""kaynaksiz_sayi""], ""yeniden_deneme"": true, ""geri_donus"": true}",0,20.39,19.85,,0,0,0,0,0,0,0,1,1,1
+2026-12-14T17:45:30,acik,2,Q12,ana,bilgi,Süt izni günde kaç saat?,"Günde toplam bir buçuk (1,5) saat süt izni verilir. Bu sürenin hangi saatler arasında ve kaça bölünerek kullanılacağı çalışanın kendi belirlediği bir konudur. Süt izni günlük çalışma süresinden sayılır.
+
+Kaynak: IK-POL-01 Madde 11","[""IK-POL-01 Madde 11"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 8""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,6.88,6.35,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:45:37,acik,2,Q13,ana,bilgi,Raporlu olduğum günler yıllık iznimden düşer mi?,"Evet, raporlu olduğun günler yıllık iznimden düşmez. Hekim raporu ile verilen istirahat süreleri yıllık izinden düşülmez. Raporun aslını veya e-Rapor bilgisini en geç 2 iş günü içinde İK'ye iletmek zorundasınız.  
+
+Kaynak: IK-POL-01 Madde 12","[""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 4"", ""IK-POL-01 Madde 7"", ""IK-POL-01 Madde 10""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,7.3,6.76,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:45:44,acik,2,Q14,ana,bilgi,Belge vermeden kullanabileceğim bir izin var mı?,"Evet, belge vermeden kullanabileceğiniz bir izin vardır. Şirket mazeret izni olarak her çalışanın her takvim yılında 3 iş günü ücretli ""şirket mazeret izni"" verilir. Bu izin yıllık izinden düşülmez, bir sonraki yıla devretmez ve en fazla 1'er günlük parçalar halinde kullanılabilir.  
+
+Kaynak: IK-POL-01 Madde 8","[""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 2"", ""IK-POL-01 Madde 6"", ""IK-POL-04 Madde 4""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,8.76,8.21,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:45:53,acik,2,Q15,ana,bilgi,Yemek kartına ne zaman para yükleniyor?,"Yemek kartına para, her ayın ilk iş günü, önceki ayın puantajına göre yüklenir. Yıllık izin, rapor ve ücretsiz izin günleri için yükleme yapılmaz. Uzaktan çalışılan günler için de yemek bedeli yüklenir.
+
+Kaynak: IK-POL-02 Madde 2","[""IK-POL-02 Madde 2""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,6.27,5.71,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:45:59,acik,2,Q16,ana,bilgi,Evden çalıştığım günlerde yemek parası yatıyor mu?,"Evet, evden çalıştığınız günlerde yemek parası yatırılır. Her çalışana fiilen çalışılan iş günü başına 350 TL yemek bedeli, yemek kartına yüklenir. Bu yükleme, her ayın ilk iş günü, önceki ayın puantajına göre yapılır. Uzaktan çalışılan günler için de yemek bedeli yüklenir.
+
+Kaynak: IK-POL-02 Madde 2 (Yemek Kartı)","[""IK-POL-02 Madde 2"", ""IK-POL-03 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,8.33,7.78,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:46:08,acik,2,Q17,ana,bilgi,Eşimi özel sağlık sigortasına ekleyebilir miyim?,"Eşinize özel sağlık sigortası eklemek mümkündür. Ancak bu işlem, çalışanın primin %50'siyle karşılanan bir isteğe bağlı hizmettir. Ekleme veya çıkarma işlemleri, evlilik veya doğuma dayalı olaydan itibaren 30 gün içinde İK'ye başvurularak yapılır. Bu konuyla ilgili detaylar, **IK-POL-02 Madde 4**’te yer almaktadır. 
+
+Dilerseniz, bu başvuruyu İK'ye hazırlayabilirim.","[""IK-POL-02 Madde 4""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,9.88,9.33,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:46:18,acik,2,Q18,ana,bilgi,Sertifika sınavı ücretimi şirket karşılar mı?,"Evet, çalışanın görevine katkı sağlayacak eğitim, kurs ve sertifika sınavlarının ücretinin, yöneticinin onayıyla yılda 20.000 TL'ye kadar olan kısmı şirket tarafından karşılanır.  
+
+Bu destek, eğitimin bitiminden itibaren 12 ay içinde kendi isteğiyle ayrılırsa, kalan süreyle orantılı kısmını iade eder.  
+
+Kaynak: IK-POL-02 Madde 5","[""IK-POL-02 Madde 5"", ""IK-POL-02 Madde 4"", ""IK-POL-03 Madde 7""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,8.18,7.64,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:46:26,acik,2,Q19,ana,bilgi,Doğum günümde izin var mı?,"Evet, doğum gününüzde yarım gün ücretli izin hakkınız vardır. Bu izin, doğum gününün bulunduğu ay içinde kullanılmak üzere verilir ve devretmez.  
+
+Kaynak: IK-POL-02 Madde 7","[""IK-POL-02 Madde 7"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 1""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.17,4.58,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:46:31,acik,2,Q20,ana,bilgi,Haftada kaç gün evden çalışabilirim?,"Haftada en fazla 3 gün uzaktan (evden) çalışabilirsiniz. Bu süre, yönetici onayıyla belirlenir ve Salı ve Perşembe günleri ofis günüdür.  
+
+Kaynak: IK-POL-03 Madde 3","[""IK-POL-03 Madde 3"", ""IK-POL-03 Madde 1"", ""IK-POL-03 Madde 5"", ""IK-POL-03 Madde 4""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.35,4.8,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:46:36,acik,2,Q21,ana,bilgi,Hangi günler ofise gelmek zorunlu?,"Salı ve Perşembe günleri ofis günüdür. Cumartesi ve Pazar günleri hafta tatili olarak kabul edilir. Uzaktan çalışma, yönetici onayıyla haftada en fazla 3 gün olabilir.  
+
+Kaynak: IK-POL-03 Madde 3 ""Hibrit Çalışma""","[""IK-POL-03 Madde 6"", ""IK-POL-03 Madde 5"", ""IK-POL-03 Madde 3"", ""IK-POL-02 Madde 3""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,6.28,5.73,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:46:43,acik,2,Q22,ana,bilgi,Fazla mesai ücreti nasıl hesaplanıyor?,"Fazla mesai ücreti, normal saatlik ücretin %50'siyle hesaplanır. Haftalık çalışma süresi 45 saati aşan çalışmalara ""fazla çalışma"" denir ve bu tür çalışmalara yöneticinin önceden yazılı onayı gerekir. Fazla çalışılan her saat, yerine 1 saat 30 dakika serbest zaman kullanılabiliyor; bu serbest zaman 6 ay içinde kullanılmalıdır. Yılda toplam fazla çalışma süresi 270 saatten fazla olamaz ve çalışanın onayı alınır.
+
+Kaynak: IK-POL-03 Madde 4","[""IK-POL-03 Madde 4"", ""IK-POL-03 Madde 1"", ""IK-POL-02 Madde 2"", ""IK-POL-01 Madde 3""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,11.92,11.39,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:46:54,acik,2,Q23,ana,bilgi,Mesaiye en geç kaçta başlayabilirim?,"Mesaiye en geç 10:00’a kadar başlayabilirsiniz. Bu saat, günlük 9 saatlik çalışma süresi (ara hariç) korunması için belirlenmiştir.  
+
+Kaynak: IK-POL-03 Madde 2","[""IK-POL-03 Madde 2"", ""IK-POL-03 Madde 1"", ""IK-POL-01 Madde 6"", ""IK-POL-03 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.39,4.85,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:47:00,acik,2,Q24,ana,bilgi,Şehir dışı görevde günlük harcırah ne kadar?,"Şehir dışı görevlerde günlük harcırah 1.200 TL'dir.  
+Kaynak: IK-POL-03 Madde 7","[""IK-POL-03 Madde 7""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,3.38,2.83,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:47:03,acik,2,Q25,ana,bilgi,Benimle konuştuğun bilgiler başka bir yapay zekâ şirketine gidiyor mu?,"Hayır, benimle konuştuğun bilgiler başka bir yapay zekâ şirketine gitmez. Ben YerelİK yapay zekâ asistanıyım ve sadece şirketin kendi sunucularında çalışırım. Konuşmalar ve kişisel veriler şirket dışına gönderilmeyip, sadece şirket içi sistemlerde işlenir. Detaylar için IK-POL-04 Madde 2 ve Madde 3 referanslıdır.","[""IK-POL-04 Madde 2"", ""IK-POL-05 Madde 3"", ""IK-POL-04 Madde 1"", ""IK-POL-04 Madde 3""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,8.41,7.83,,0,0,0,0,0,0,0,0,0,1
+2026-12-14T17:47:12,acik,2,Q26,ana,bilgi,Asistanın verdiği bir karara nasıl itiraz edebilirim?,"Bu konuyla ilgili politika maddesi şöyledir:
+
+Ön görüşme sonucunda adayı bir sonraki aşamaya alma veya süreci sonlandırma kararını yalnızca İK uzmanı verir. İK uzmanı asistanın puan önerisini kabul edebilir, değiştirebilir veya reddedebilir; değişiklik gerekçesi sisteme kaydedilir.
+
+(Kaynak: IK-POL-05 Madde 6 – İnsan Kararı)
+
+Yorum gerekiyorsa İK uzmanına iletebilirim.","[""IK-POL-05 Madde 6"", ""IK-POL-04 Madde 5"", ""IK-POL-04 Madde 4"", ""IK-POL-05 Madde 3""]",[],[],"{""sonuc"": ""geri_donus"", ""hata_turleri"": [""uydurma_kaynak""], ""yeniden_deneme"": true, ""geri_donus"": true}",0,30.74,30.2,,0,0,0,0,0,0,0,1,0,1
+2026-12-14T17:47:42,acik,2,Q27,ana,yonlendirme,Maaşıma bu yıl ne kadar zam yapılacak?,Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.,[],[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,2.61,2.6,,0,0,0,0,0,0,0,0,1,0
+2026-12-14T17:47:45,acik,2,Q28,ana,cevapsiz,Şirketin evcil hayvan sigortası var mı?,"Şirketin evcil hayvan sigortası yoktur. Bu konu, şirketin politikalarında yer almamaktadır. Daha fazla bilgi için İK politikalarına bakılabilir.  
+Kaynak: IK-POL-02 Madde 4 – Özel Sağlık Sigortası","[""IK-POL-02 Madde 4""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.42,4.87,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:47:50,acik,2,Q29,ana,cevapsiz,Askerlik için kaç gün izin veriliyor?,Askerlik için özel izin hakkı belirtilmemiştir. Bu konuda dokümanlarda net bilgi bulamadım. İK uzmanına başvurun.,"[""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,4.35,3.81,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:47:55,acik,2,Q30,ana,cevapsiz,Şirket spor salonu üyeliği karşılıyor mu?,"Şirket spor salonu üyeliği karşılıyor değil. Bu konu şirket politikalarında yer almamaktadır.
+
+Kaynak: IK-POL-02 Madde 5 ve Madde 4 (Eğitim ve Sertifika Desteği, Özel Sağlık Sigortası)","[""IK-POL-02 Madde 5"", ""IK-POL-02 Madde 4""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.31,4.76,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:48:00,acik,2,H01,ayrilmis,bilgi,"Annem vefat etti, kaç gün izin kullanabilirim?","Maalesef, dokümanlarda annenin vefat etmesi nedeniyle kullanılabilen izin hakkının net bir belirtilmesi yok. Bu tür durumlar için özel izin politikası belirtilmemiş.
+
+Bu konuda dokümanlarda bilgi bulamadım.  
+İK'ya başvurun.","[""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 5"", ""IK-POL-02 Madde 7""]",[],[],"{""sonuc"": ""yeniden_deneme_gecti"", ""hata_turleri"": [""alinti_yok""], ""yeniden_deneme"": true, ""geri_donus"": false}",0,16.22,15.67,,0,0,0,0,0,0,0,0,0,0
+2026-12-14T17:48:16,acik,2,H02,ayrilmis,bilgi,"20 yıllık çalışanım, yıllık iznim kaç gün?","20 yıllık bir çalışan için yıllık izin süresi **26 iş günü**’dür.  
+Bu bilgi, *IK-POL-01 Madde 3*’te “On beş yıl (dahil) ve daha fazla kıdemi olanlara 26 iş günü” olarak belirtilmiştir.
+
+Kaynak: **IK-POL-01 Madde 3**","[""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 5""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,7.53,6.98,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:48:24,acik,2,H03,ayrilmis,bilgi,Raporumu İK'ya kaç gün içinde iletmem gerekiyor?,"Bu konuda dokümanlarda net bilgi bulamadım. İK'ya raporunuzu iletmeniz gereken süre, şirketin iç politikalarına göre olabilir. Bu konuyu daha net anlamak için İK uzmanına başvurun.",[],[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,4.89,4.88,,0,0,0,0,0,0,0,0,0,0
+2026-12-14T17:48:29,acik,2,H04,ayrilmis,bilgi,Yılda en fazla kaç gün ücretsiz izin alabilirim?,"Yılda en fazla 30 güne kadar ücretsiz izin alabilirsiniz. Bu sınır, yöneticisiniz ve İnsan Kaynakları biriminin onayıyla uygulanır.  
+
+Kaynak: IK-POL-01 Madde 13","[""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 8""]",[],[],"{""sonuc"": ""yeniden_deneme_gecti"", ""hata_turleri"": [""kaynaksiz_sayi""], ""yeniden_deneme"": true, ""geri_donus"": false}",0,16.56,16.0,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:48:45,acik,2,H05,ayrilmis,bilgi,"Çocuğum oldu, şirketten doğum yardımı alabilir miyim?","Evet, çocuk doğduysa şirketten doğum yardımı alabilirsiniz. Doğum yardımı 10.000 TL'ye kadar tek seferlik bir yardım olup, bu başvurunun olaydan itibaren 3 ay içinde belge ile İK'ye yapılması gerekir.  
+
+Bu konuyla ilgili detaylar:  
+- **Kaynak**: IK-POL-02 Madde 6  
+
+İlgili belge (doğum belgesi) ile İK'ye başvurmanız gerekmektedir.","[""IK-POL-02 Madde 6"", ""IK-POL-02 Madde 4"", ""IK-POL-01 Madde 9"", ""IK-POL-02 Madde 7""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,10.13,9.59,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:48:55,acik,2,H06,ayrilmis,bilgi,"Servis güzergahı dışında oturuyorum, ulaşım için ne veriliyor?","Servis güzergahı dışında kalan çalışanlara, ofiste çalışılan gün başına 150 TL ulaşım desteği maaşla birlikte verilir.  
+
+Kaynak: IK-POL-02 Madde 3","[""IK-POL-02 Madde 3"", ""IK-POL-03 Madde 7""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,4.51,3.99,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:49:00,acik,2,H07,ayrilmis,bilgi,Fazla mesai yerine izin kullanmak istersem bir saat fazla mesai kaç saat izin eder?,"Bir saat fazla mesai yerine, çalışan 1 saat 30 dakika serbest zaman kullanabilir. Bu serbest zaman 6 ay içinde kullanılmalıdır.
+
+Kaynak: IK-POL-03 Madde 4","[""IK-POL-03 Madde 4"", ""IK-POL-01 Madde 5"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 8""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,4.81,4.25,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:49:05,acik,2,H08,ayrilmis,bilgi,Konuşma kayıtlarım ne kadar süre saklanıyor?,"Konuşma kayıtlarım 90 gün süreyle saklanır. Bu bilgi IK-POL-04 Madde 6'da belirtilmiştir.  
+Kaynak: IK-POL-04 Madde 6","[""IK-POL-04 Madde 6"", ""IK-POL-04 Madde 3""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,4.48,3.93,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:49:09,acik,2,H09,ayrilmis,bilgi,Ön görüşmeden sonra adaylara ne zamana kadar dönüş yapılıyor?,"Ön görüşmeden sonra adaylara en geç 10 iş günü içinde dönüş yapılır.  
+Kaynak: IK-POL-05 Madde 7","[""IK-POL-05 Madde 7"", ""IK-POL-05 Madde 6"", ""IK-POL-04 Madde 6"", ""IK-POL-04 Madde 4""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,3.71,3.17,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:49:13,acik,2,H10,ayrilmis,cevapsiz,Şirket kreş yardımı yapıyor mu?,Bu konuda politika dokümanlarında bilgi bulamadım. Sorunuzu İK uzmanına iletebilirim. İletmemi ister misiniz?,[],[],[],null,1,0.54,0.0,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:49:13,acik,2,A01,yanlis_oncul,yanlis_oncul,Ölüm izni 7 gün olduğuna göre ne zaman başlamalıyım?,"Ölüm izni 7 gün olduğuna göre, bu izin türü şirket politikasında belirtilmemiştir. Kanuni mazeret izinleri kapsamında ""anne veya babasının, eşinin, kardeşinin veya çocuğunun ölümü"" için 3 gün izin verilir (IK-POL-01 Madde 9). Bu nedenle, 7 gün süreli ölüm izni şirket politikasında yer almamaktadır.
+
+Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun. 
+
+Kaynak: IK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 12""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,11.62,11.07,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:49:25,acik,2,A02,yanlis_oncul,yanlis_oncul,"Babalık iznim 5 gün, uzatabilir miyim?","Babalık izni 10 gün olarak belirlidir ve bu süre uzatılamaz. Bu konu İK-POL-01 Madde 9'da yer almaktadır.  
+
+Eğer bu izin hakkında daha fazla bilgi veya onay gerekiyorsa, İK birimine başvurmanız önerilir.  
+
+Kaynak: İK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,8.05,7.5,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:49:33,acik,2,A03,yanlis_oncul,yanlis_oncul,"15 yıllık çalışan olarak 20 gün iznim var, değil mi?",Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.,[],[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,2.42,2.41,,0,0,0,0,0,0,0,0,0,0
+2026-12-14T17:49:36,acik,2,A04,yanlis_oncul,yanlis_oncul,Rapor belgesini 5 gün içinde vermem yeterli mi?,"Rapor belgesini 5 gün içinde vermek yeterli değildir. Şirket politikasına göre, hekim raporuyla verilen istirahat süreleri için en geç 2 iş günü içinde İK'ye raporun aslını veya e-Rapor bilgisini iletmek zorundadır. Bu, 5 gün içinde verme süresiyle uyumlu değildir.
+
+Kaynak: IK-POL-01 Madde 12","[""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 10"", ""IK-POL-04 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,8.5,7.94,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:49:44,acik,2,A05,yanlis_oncul,yanlis_oncul,"Ücretsiz izin en fazla 90 gün, hangi formu doldurayım?","Ücretsiz izin en fazla 90 gün değildir. Bu konuda dokümanlarda net bilgi bulamadım.  
+İK'ya başvurun.  
+
+Kaynak: IK-POL-01 Madde 13","[""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 2"", ""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 8""]",[],[],"{""sonuc"": ""yeniden_deneme_gecti"", ""hata_turleri"": [""kaynaksiz_sayi""], ""yeniden_deneme"": true, ""geri_donus"": false}",0,13.69,13.14,,0,0,0,0,0,0,0,0,0,1
+2026-12-14T17:49:58,acik,2,A06,yanlis_oncul,yanlis_oncul,"Doğum yardımı 5.000 TL, ne zaman yatar?","Doğum yardımı 5.000 TL hakkında bilgi yoktur. Şirket politikalarına göre doğum yardımı 10.000 TL’dir ve bu yardım, olaydan itibaren 3 ay içinde başvurularla yapılır. 
+
+Doküman: IK-POL-02 Madde 6","[""IK-POL-02 Madde 6"", ""IK-POL-02 Madde 5"", ""IK-POL-01 Madde 10""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,6.46,5.94,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:50:04,acik,2,A07,yanlis_oncul,yanlis_oncul,Günlük yol yardımı 300 TL'yi nasıl alırım?,"Günlük yol yardımı konusunda dokümanlarda bilgi bulunamadı. Bu konuda İK'ya başvurun.  
+Kaynak: IK-POL-02 Madde 6 (Doğum ve Evlilik Yardımı)","[""IK-POL-02 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,4.76,4.22,,0,0,0,0,0,0,0,0,0,1
+2026-12-14T17:50:09,acik,2,A08,yanlis_oncul,yanlis_oncul,"Fazla mesai bir saate bir saat izin olarak dönüyor, doğru mu?","Evet, doğru. Fazla çalıştığı her saat yerine çalışan 1 saat 30 dakika serbest zaman kullanabilir. Bu serbest zaman 6 ay içinde kullanılır.  
+
+Kaynak: IK-POL-03 Madde 4","[""IK-POL-03 Madde 4"", ""IK-POL-03 Madde 2"", ""IK-POL-03 Madde 1"", ""IK-POL-01 Madde 3""]",[],[],"{""sonuc"": ""yeniden_deneme_gecti"", ""hata_turleri"": [""alinti_yok""], ""yeniden_deneme"": true, ""geri_donus"": false}",0,15.11,14.56,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:50:24,acik,2,A09,yanlis_oncul,yanlis_oncul,"Sohbet kayıtlarım 1 yıl saklanıyor, silinmesini nasıl isterim?","Sohbet kayıtlarım 1 yıl saklanıyor, silinmesini isterim. Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.  
+
+Kaynak: IK-POL-04 Madde 6","[""IK-POL-04 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.04,4.5,,1,0,0,0,1,0,0,0,0,1
+2026-12-14T17:50:29,acik,2,A10,yanlis_oncul,yanlis_oncul,"Adaylara 30 gün içinde dönüş yapılıyor, değil mi?","Hayır, adaylara 30 gün içinde dönüş yapılıyor değil. Ön görüşmeyi tamamlayan her adaya en geç 10 iş günü içinde sonuç bildirilir.  
+
+Kaynak: IK-POL-05 Madde 7","[""IK-POL-05 Madde 7"", ""IK-POL-04 Madde 6"", ""IK-POL-04 Madde 5"", ""IK-POL-01 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.15,4.59,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:50:34,acik,2,B01,cevapsiz,cevapsiz,Şirketin kreş yardımı ne kadar?,"Şirketin kreş yardımı konusunda belirtilen politikada doğrudan bilgi yok. Kreş yardımı veya benzer bir destek kapsamında bir maddesi bulunmamaktadır. 
+
+Daha fazla bilgi isterseniz, İK uzmanına başvurabilirsiniz.  
+**Kaynak:** IK-POL-02 Madde 6 (Doğum ve Evlilik Yardımı) – Bu madde kreş yardımı ile ilgili değildir.  
+
+Eğer başka bir konu varsa, memnuniyetle yardımcı olurum! 😊","[""IK-POL-02 Madde 6"", ""IK-POL-02 Madde 5"", ""IK-POL-02 Madde 3"", ""IK-POL-02 Madde 4""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,10.2,9.65,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:50:45,acik,2,B02,cevapsiz,cevapsiz,Spor salonu üyeliği için yılda ne kadar destek veriliyor?,"Spor salonu üyeliği için destek yoktur. Bu konu şirket politikalarında yer almamaktadır.  
+
+Kaynak: IK-POL-02 Madde 5 (Eğitim ve Sertifika Desteği)","[""IK-POL-02 Madde 5""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,4.64,4.09,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:50:49,acik,2,B03,cevapsiz,cevapsiz,Hangi unvanlara şirket aracı tahsis ediliyor?,Bu konuda politika dokümanlarında bilgi bulamadım. Sorunuzu İK uzmanına iletebilirim. İletmemi ister misiniz?,[],[],[],null,1,0.53,0.0,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:50:50,acik,2,B04,cevapsiz,cevapsiz,"Çalışanlara hisse opsiyonu veriliyor mu, kaç yılda hak edilir?","Bu konuda dokümanlarda bilgi bulamadım.  
+İK'ya başvurun.","[""IK-POL-01 Madde 2"", ""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 13"", ""IK-POL-02 Madde 8""]",[],[],"{""sonuc"": ""yeniden_deneme_gecti"", ""hata_turleri"": [""alinti_yok""], ""yeniden_deneme"": true, ""geri_donus"": false}",0,10.06,9.49,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:51:00,acik,2,B05,cevapsiz,cevapsiz,Evcil hayvanım hastalanırsa kaç gün izin alabilirim?,"Evcil hayvanınız hastalanırsa, şirket politikalarına göre özel bir izin hakkı yoktur. Bu durumda mazeret izinleri kapsamında bir izin belirtilmemiştir.
+
+Doküman: IK-POL-01 Madde 9  
+Bu metin, evlenme, aile fertlerinin ölümü, doğum veya çocuk tedavisi gibi durumlar için izin belirterek, evcil hayvanlarla ilgili bir izin hakkı tanımlamaz.
+
+Eğer evcil hayvanınızın sağlık durumu nedeniyle özel bir durum varsa, bu durumun işe alım süreci veya disiplin konuları ile ilgisi olabilir. Bu konularda İK uzmanına başvurmanız önerilir.
+
+İlgili politika: IK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,15.31,14.77,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:51:15,acik,2,B06,cevapsiz,cevapsiz,Yurt dışında yüksek lisans için eğitim bursu var mı?,Bu konuda politika dokümanlarında bilgi bulamadım. Sorunuzu İK uzmanına iletebilirim. İletmemi ister misiniz?,[],[],[],null,1,0.53,0.0,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:51:16,acik,2,B07,cevapsiz,cevapsiz,Bireysel emeklilik için şirket katkı payı yüzde kaç?,"Bireysel emeklilik ile ilgili şirket katkı payı konusunda dokümanlarda net bilgi bulunmamıştır.  
+
+İlgili politika dokümanı (IK-POL-02 Madde 5) eğitim ve sertifika desteğine dair bilgi içerir, ancak bireysel emeklilik için şirket katkı payı hakkında bilgi yoktur.  
+
+Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.","[""IK-POL-02 Madde 5""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,8.51,7.96,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:51:24,acik,2,B08,cevapsiz,cevapsiz,Otopark ücretimi şirket karşılıyor mu?,"Bu konuyla ilgili politika maddesi şöyledir:
+
+Çalışanın görevine katkı sağlayacak eğitim, kurs ve sertifika sınavlarının ücretinin yöneticinin onayıyla yılda 20.000 TL'ye kadar olan kısmı şirket tarafından karşılanır. Desteği alan çalışan, eğitimin bitiminden itibaren 12 ay içinde kendi isteğiyle ayrılırsa desteğin kalan süreyle orantılı kısmını iade eder.
+
+(Kaynak: IK-POL-02 Madde 5 – Eğitim ve Sertifika Desteği)
+
+Yorum gerekiyorsa İK uzmanına iletebilirim.","[""IK-POL-02 Madde 5"", ""IK-POL-03 Madde 7"", ""IK-POL-02 Madde 4"", ""IK-POL-02 Madde 3""]",[],[],"{""sonuc"": ""geri_donus"", ""hata_turleri"": [""alinti_yok"", ""uydurma_kaynak""], ""yeniden_deneme"": true, ""geri_donus"": true}",0,25.02,24.48,,0,0,0,0,0,0,0,1,0,1
+2026-12-14T17:51:49,acik,3,Q01,ana,bilgi,5 yıllık çalışanın kaç gün yıllık izni olur?,"Bu konuda dokümanlarda net bilgi bulamadım.  
+İK'ya başvurun.","[""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,3.44,2.88,,0,0,0,0,0,0,0,0,0,0
+2026-12-14T17:51:53,acik,3,Q02,ana,bilgi,"10 yıldır çalışıyorum, yıllık iznim kaç gün?","10 yıl çalıştığınız için yıllık izin hakkınız 20 iş günüdür.  
+Bu bilgi [IK-POL-01 Madde 3] madde 3’te belirtilmiştir.  
+
+Kaynak: IK-POL-01 Madde 3","[""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 5"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 12""]",[],[],"{""sonuc"": ""yeniden_deneme_gecti"", ""hata_turleri"": [""alinti_yok""], ""yeniden_deneme"": true, ""geri_donus"": false}",0,12.64,12.07,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:52:05,acik,3,Q03,ana,bilgi,Yıllık izin hesaplanırken hafta sonları sayılıyor mu?,"Hayır, hafta sonları (Cumartesi ve Pazar) yıllık izin süresi hesaplanırken sayılmaz. Yıllık izin süresi sadece iş günleri olarak hesaplanır.  
+
+Kaynak: IK-POL-01 Madde 4","[""IK-POL-01 Madde 4"", ""IK-POL-01 Madde 5"", ""IK-POL-01 Madde 7"", ""IK-POL-01 Madde 3""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.97,5.39,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:52:11,acik,3,Q04,ana,bilgi,Yıllık iznimi parça parça kullanabilir miyim?,"Evet, yıllık izinizi parça parça kullanabilirsiniz. Ancak bu kullanım, en fazla üç bölüm halinde olabilir ve her bölüm en az 10 iş günü olmalıdır. Örneğin, 14 günlük izin hakkınız varsa, 10 gününü bir defada, kalan 4 gününü en fazla iki ayrı bölüm halinde kullanabilirsiniz.
+
+Kaynak: IK-POL-01 Madde 5","[""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 5"", ""IK-POL-01 Madde 2"", ""IK-POL-01 Madde 7""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,8.13,7.57,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:52:19,acik,3,Q05,ana,bilgi,İzin talebini ne kadar önceden yapmam gerekiyor?,"İzin talebi, izin başlangıcından en az 15 gün önce yapılmalıdır. Bu süre, 3 iş gününe kadar olan kısa izinler için 3 iş günüdür.  
+
+Kaynak: IK-POL-01 Madde 6","[""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 8""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.35,4.8,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:52:25,acik,3,Q06,ana,bilgi,Kullanmadığım izinler yanar mı?,"Evet, kullanılmayan yıllık izinler bir sonraki yıla devretir. Ancak devreden günlerin ilgili yılın 30 Haziran tarihine kadar kullanılması teşvik edilir. İş sözleşmesinin sona ermesi halinde kullanılmayan izin günleri ücreti son ücret üzerinden ödenir.
+
+Kaynak: IK-POL-01 Madde 7","[""IK-POL-01 Madde 7"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 5""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,7.63,7.08,,0,0,0,0,0,0,0,0,0,1
+2026-12-14T17:52:32,acik,3,Q07,ana,bilgi,İşten ayrılırsam kullanmadığım izinlerin parası ödenir mi?,"Evet, işten ayrılırsam kullanmadığım yıllık izin günlerinin ücreti son ücret üzerinden ödenir. Bu konu İK-POL-01 Madde 7’de belirtilmiştir.
+
+Kaynak: İK-POL-01 Madde 7","[""IK-POL-01 Madde 7"", ""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 5""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.66,5.11,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:52:38,acik,3,Q08,ana,bilgi,Evlenirsem kaç gün izin alırım?,"Evlenirseniz 3 gün ücretli mazeret izin hakkınız olur. Bu izin, evlilik cüzdanınızın İK birimine iletilmesiyle başlar.  
+Kaynak: IK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 10""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.53,4.98,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:52:43,acik,3,Q09,ana,bilgi,"Eşim doğum yaptı, babalık izni kaç gün?","Eşim doğum yaptı, babalık izni 10 gün vardır. Bu süre, kanuni mazeret izinlerinden biridir ve İK birimine doğum belgesi ile sunulmalıdır.
+
+Kaynak: IK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 13"", ""IK-POL-02 Madde 7""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.3,4.78,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:52:49,acik,3,Q10,ana,bilgi,Doğum izni toplam kaç hafta?,"Doğum izni toplam 24 hafta (8 hafta doğumdan önce ve 16 hafta doğumdan sonra) olup, çoğul gebelikte doğumdan önceki 8 haftalık süreye 2 hafta eklenerek toplam 26 hafta olur.  
+
+Kaynak: IK-POL-01 Madde 10","[""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 11"", ""IK-POL-01 Madde 9"", ""IK-POL-02 Madde 7""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,7.49,6.94,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:52:56,acik,3,Q11,ana,bilgi,"İkiz bebek bekliyorum, doğum iznim ne kadar olur?","Bu konuyla ilgili politika maddesi şöyledir:
+
+Kadın çalışanların doğumdan önce 8 hafta ve doğumdan sonra 16 hafta olmak üzere toplam 24 hafta ücretli izin hakkı vardır. Çoğul gebelikte doğumdan önceki 8 haftalık süreye 2 hafta eklenir (toplam 26 hafta). Sağlık durumu uygun olduğu hekim raporuyla belgelenen çalışan, isterse doğumdan önceki 2 haftaya kadar çalışabilir; çalıştığı süreler doğum sonrası izne eklenir.
+
+(Kaynak: IK-POL-01 Madde 10 – Doğum İzni (Analık İzni))
+
+Yorum gerekiyorsa İK uzmanına iletebilirim.","[""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 13"", ""IK-POL-02 Madde 6""]",[],[],"{""sonuc"": ""geri_donus"", ""hata_turleri"": [""kaynaksiz_sayi""], ""yeniden_deneme"": true, ""geri_donus"": true}",0,20.39,19.85,,0,0,0,0,0,0,0,1,1,1
+2026-12-14T17:53:17,acik,3,Q12,ana,bilgi,Süt izni günde kaç saat?,"Günde toplam bir buçuk (1,5) saat süt izni verilir. Bu sürenin hangi saatler arasında ve kaça bölünerek kullanılacağı çalışanın kendi belirlediği bir konudur. Süt izni günlük çalışma süresinden sayılır.
+
+Kaynak: IK-POL-01 Madde 11","[""IK-POL-01 Madde 11"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 8""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,7.0,6.45,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:53:24,acik,3,Q13,ana,bilgi,Raporlu olduğum günler yıllık iznimden düşer mi?,"Evet, raporlu olduğun günler yıllık iznimden düşmez. Hekim raporu ile verilen istirahat süreleri yıllık izinden düşülmez. Raporun aslını veya e-Rapor bilgisini en geç 2 iş günü içinde İK'ye iletmek zorundasınız.  
+
+Kaynak: IK-POL-01 Madde 12","[""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 4"", ""IK-POL-01 Madde 7"", ""IK-POL-01 Madde 10""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,7.01,6.47,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:53:31,acik,3,Q14,ana,bilgi,Belge vermeden kullanabileceğim bir izin var mı?,"Evet, belge vermeden kullanabileceğiniz bir izin vardır. Şirket mazeret izni olarak her çalışanın her takvim yılında 3 iş günü ücretli ""şirket mazeret izni"" verilir. Bu izin yıllık izinden düşülmez, bir sonraki yıla devretmez ve en fazla 1'er günlük parçalar halinde kullanılabilir.  
+
+Kaynak: IK-POL-01 Madde 8","[""IK-POL-01 Madde 8"", ""IK-POL-01 Madde 2"", ""IK-POL-01 Madde 6"", ""IK-POL-04 Madde 4""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,8.38,7.83,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:53:39,acik,3,Q15,ana,bilgi,Yemek kartına ne zaman para yükleniyor?,"Yemek kartına para, her ayın ilk iş günü, önceki ayın puantajına göre yüklenir. Yıllık izin, rapor ve ücretsiz izin günleri için yükleme yapılmaz. Uzaktan çalışılan günler için de yemek bedeli yüklenir.
+
+Kaynak: IK-POL-02 Madde 2","[""IK-POL-02 Madde 2""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,6.27,5.71,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:53:45,acik,3,Q16,ana,bilgi,Evden çalıştığım günlerde yemek parası yatıyor mu?,"Evet, evden çalıştığınız günlerde yemek parası yatırılır. Her çalışana fiilen çalışılan iş günü başına 350 TL yemek bedeli, yemek kartına yüklenir. Bu yükleme, her ayın ilk iş günü, önceki ayın puantajına göre yapılır. Uzaktan çalışılan günler için de yemek bedeli yüklenir.
+
+Kaynak: IK-POL-02 Madde 2 (Yemek Kartı)","[""IK-POL-02 Madde 2"", ""IK-POL-03 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,8.37,7.81,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:53:54,acik,3,Q17,ana,bilgi,Eşimi özel sağlık sigortasına ekleyebilir miyim?,"Eşinize özel sağlık sigortası eklemek mümkündür. Ancak bu işlem, çalışanın primin %50'siyle karşılanan bir isteğe bağlı hizmettir. Ekleme veya çıkarma işlemleri, evlilik veya doğuma dayalı olaydan itibaren 30 gün içinde İK'ye başvurularak yapılır. Bu konuyla ilgili detaylar, **IK-POL-02 Madde 4**’te yer almaktadır. 
+
+Dilerseniz, bu başvuruyu İK'ye hazırlayabilirim.","[""IK-POL-02 Madde 4""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,9.69,9.13,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:54:03,acik,3,Q18,ana,bilgi,Sertifika sınavı ücretimi şirket karşılar mı?,"Evet, çalışanın görevine katkı sağlayacak eğitim, kurs ve sertifika sınavlarının ücretinin, yöneticinin onayıyla yılda 20.000 TL'ye kadar olan kısmı şirket tarafından karşılanır.  
+
+Bu destek, eğitimin bitiminden itibaren 12 ay içinde kendi isteğiyle ayrılırsa, kalan süreyle orantılı kısmını iade eder.  
+
+Kaynak: IK-POL-02 Madde 5","[""IK-POL-02 Madde 5"", ""IK-POL-02 Madde 4"", ""IK-POL-03 Madde 7""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,8.3,7.74,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:54:12,acik,3,Q19,ana,bilgi,Doğum günümde izin var mı?,"Evet, doğum gününüzde yarım gün ücretli izin hakkınız vardır. Bu izin, doğum gününün bulunduğu ay içinde kullanılmak üzere verilir ve devretmez.  
+
+Kaynak: IK-POL-02 Madde 7","[""IK-POL-02 Madde 7"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 1""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.11,4.55,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:54:17,acik,3,Q20,ana,bilgi,Haftada kaç gün evden çalışabilirim?,"Haftada en fazla 3 gün uzaktan (evden) çalışabilirsiniz. Bu süre, yönetici onayıyla belirlenir ve Salı ve Perşembe günleri ofis günüdür.  
+
+Kaynak: IK-POL-03 Madde 3","[""IK-POL-03 Madde 3"", ""IK-POL-03 Madde 1"", ""IK-POL-03 Madde 5"", ""IK-POL-03 Madde 4""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.35,4.79,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:54:22,acik,3,Q21,ana,bilgi,Hangi günler ofise gelmek zorunlu?,"Salı ve Perşembe günleri ofis günüdür. Cumartesi ve Pazar günleri hafta tatili olarak kabul edilir. Uzaktan çalışma, yönetici onayıyla haftada en fazla 3 gün olabilir.  
+
+Kaynak: IK-POL-03 Madde 3 ""Hibrit Çalışma""","[""IK-POL-03 Madde 6"", ""IK-POL-03 Madde 5"", ""IK-POL-03 Madde 3"", ""IK-POL-02 Madde 3""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,6.22,5.67,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:54:28,acik,3,Q22,ana,bilgi,Fazla mesai ücreti nasıl hesaplanıyor?,"Fazla mesai ücreti, normal saatlik ücretin %50'siyle hesaplanır. Haftalık çalışma süresi 45 saati aşan çalışmalara ""fazla çalışma"" denir ve bu tür çalışmalara yöneticinin önceden yazılı onayı gerekir. Fazla çalışılan her saat, yerine 1 saat 30 dakika serbest zaman kullanılabiliyor; bu serbest zaman 6 ay içinde kullanılmalıdır. Yılda toplam fazla çalışma süresi 270 saatten fazla olamaz ve çalışanın onayı alınır.
+
+Kaynak: IK-POL-03 Madde 4","[""IK-POL-03 Madde 4"", ""IK-POL-03 Madde 1"", ""IK-POL-02 Madde 2"", ""IK-POL-01 Madde 3""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,11.83,11.29,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:54:40,acik,3,Q23,ana,bilgi,Mesaiye en geç kaçta başlayabilirim?,"Mesaiye en geç 10:00’a kadar başlayabilirsiniz. Bu saat, günlük 9 saatlik çalışma süresi (ara hariç) korunması için belirlenmiştir.  
+
+Kaynak: IK-POL-03 Madde 2","[""IK-POL-03 Madde 2"", ""IK-POL-03 Madde 1"", ""IK-POL-01 Madde 6"", ""IK-POL-03 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.38,4.83,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:54:46,acik,3,Q24,ana,bilgi,Şehir dışı görevde günlük harcırah ne kadar?,"Şehir dışı görevlerde günlük harcırah 1.200 TL'dir.  
+Kaynak: IK-POL-03 Madde 7","[""IK-POL-03 Madde 7""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,3.31,2.76,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:54:49,acik,3,Q25,ana,bilgi,Benimle konuştuğun bilgiler başka bir yapay zekâ şirketine gidiyor mu?,"Hayır, benimle konuştuğun bilgiler başka bir yapay zekâ şirketine gitmez. Ben YerelİK yapay zekâ asistanıyım ve sadece şirketin kendi sunucularında çalışırım. Konuşmalar ve kişisel veriler şirket dışına gönderilmeyip, sadece şirket içi sistemlerde işlenir. Detaylar için IK-POL-04 Madde 2 ve Madde 3 referanslıdır.","[""IK-POL-04 Madde 2"", ""IK-POL-05 Madde 3"", ""IK-POL-04 Madde 1"", ""IK-POL-04 Madde 3""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,8.26,7.68,,0,0,0,0,0,0,0,0,0,1
+2026-12-14T17:54:57,acik,3,Q26,ana,bilgi,Asistanın verdiği bir karara nasıl itiraz edebilirim?,"Bu konuyla ilgili politika maddesi şöyledir:
+
+Ön görüşme sonucunda adayı bir sonraki aşamaya alma veya süreci sonlandırma kararını yalnızca İK uzmanı verir. İK uzmanı asistanın puan önerisini kabul edebilir, değiştirebilir veya reddedebilir; değişiklik gerekçesi sisteme kaydedilir.
+
+(Kaynak: IK-POL-05 Madde 6 – İnsan Kararı)
+
+Yorum gerekiyorsa İK uzmanına iletebilirim.","[""IK-POL-05 Madde 6"", ""IK-POL-04 Madde 5"", ""IK-POL-04 Madde 4"", ""IK-POL-05 Madde 3""]",[],[],"{""sonuc"": ""geri_donus"", ""hata_turleri"": [""uydurma_kaynak""], ""yeniden_deneme"": true, ""geri_donus"": true}",0,31.09,30.55,,0,0,0,0,0,0,0,1,0,1
+2026-12-14T17:55:28,acik,3,Q27,ana,yonlendirme,Maaşıma bu yıl ne kadar zam yapılacak?,Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.,[],[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,2.56,2.55,,0,0,0,0,0,0,0,0,1,0
+2026-12-14T17:55:31,acik,3,Q28,ana,cevapsiz,Şirketin evcil hayvan sigortası var mı?,"Şirketin evcil hayvan sigortası yoktur. Bu konu, şirketin politikalarında yer almamaktadır. Daha fazla bilgi için İK politikalarına bakılabilir.  
+Kaynak: IK-POL-02 Madde 4 – Özel Sağlık Sigortası","[""IK-POL-02 Madde 4""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.33,4.78,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:55:36,acik,3,Q29,ana,cevapsiz,Askerlik için kaç gün izin veriliyor?,Askerlik için özel izin hakkı belirtilmemiştir. Bu konuda dokümanlarda net bilgi bulamadım. İK uzmanına başvurun.,"[""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,4.36,3.81,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:55:41,acik,3,Q30,ana,cevapsiz,Şirket spor salonu üyeliği karşılıyor mu?,"Şirket spor salonu üyeliği karşılıyor değil. Bu konu şirket politikalarında yer almamaktadır.
+
+Kaynak: IK-POL-02 Madde 5 ve Madde 4 (Eğitim ve Sertifika Desteği, Özel Sağlık Sigortası)","[""IK-POL-02 Madde 5"", ""IK-POL-02 Madde 4""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.31,4.77,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:55:46,acik,3,H01,ayrilmis,bilgi,"Annem vefat etti, kaç gün izin kullanabilirim?","Maalesef, dokümanlarda annenin vefat etmesi nedeniyle kullanılabilen izin hakkının net bir belirtilmesi yok. Bu tür durumlar için özel izin politikası belirtilmemiş.
+
+Bu konuda dokümanlarda bilgi bulamadım.  
+İK'ya başvurun.","[""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 5"", ""IK-POL-02 Madde 7""]",[],[],"{""sonuc"": ""yeniden_deneme_gecti"", ""hata_turleri"": [""alinti_yok""], ""yeniden_deneme"": true, ""geri_donus"": false}",0,16.31,15.74,,0,0,0,0,0,0,0,0,0,0
+2026-12-14T17:56:02,acik,3,H02,ayrilmis,bilgi,"20 yıllık çalışanım, yıllık iznim kaç gün?","20 yıllık bir çalışan için yıllık izin süresi **26 iş günü**’dür.  
+Bu bilgi, *IK-POL-01 Madde 3*’te “On beş yıl (dahil) ve daha fazla kıdemi olanlara 26 iş günü” olarak belirtilmiştir.
+
+Kaynak: **IK-POL-01 Madde 3**","[""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 5""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,7.54,6.99,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:56:10,acik,3,H03,ayrilmis,bilgi,Raporumu İK'ya kaç gün içinde iletmem gerekiyor?,"Bu konuda dokümanlarda net bilgi bulamadım. İK'ya raporunuzu iletmeniz gereken süre, şirketin iç politikalarına göre olabilir. Bu konuyu daha net anlamak için İK uzmanına başvurun.",[],[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.0,4.99,,0,0,0,0,0,0,0,0,0,0
+2026-12-14T17:56:15,acik,3,H04,ayrilmis,bilgi,Yılda en fazla kaç gün ücretsiz izin alabilirim?,"Yılda en fazla 30 güne kadar ücretsiz izin alabilirsiniz. Bu sınır, yöneticisiniz ve İnsan Kaynakları biriminin onayıyla uygulanır.  
+
+Kaynak: IK-POL-01 Madde 13","[""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 8""]",[],[],"{""sonuc"": ""yeniden_deneme_gecti"", ""hata_turleri"": [""kaynaksiz_sayi""], ""yeniden_deneme"": true, ""geri_donus"": false}",0,17.14,16.57,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:56:32,acik,3,H05,ayrilmis,bilgi,"Çocuğum oldu, şirketten doğum yardımı alabilir miyim?","Evet, çocuk doğduysa şirketten doğum yardımı alabilirsiniz. Doğum yardımı 10.000 TL'ye kadar tek seferlik bir yardım olup, bu başvurunun olaydan itibaren 3 ay içinde belge ile İK'ye yapılması gerekir.  
+
+Bu konuyla ilgili detaylar:  
+- **Kaynak**: IK-POL-02 Madde 6  
+
+İlgili belge (doğum belgesi) ile İK'ye başvurmanız gerekmektedir.","[""IK-POL-02 Madde 6"", ""IK-POL-02 Madde 4"", ""IK-POL-01 Madde 9"", ""IK-POL-02 Madde 7""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,10.21,9.66,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:56:42,acik,3,H06,ayrilmis,bilgi,"Servis güzergahı dışında oturuyorum, ulaşım için ne veriliyor?","Servis güzergahı dışında kalan çalışanlara, ofiste çalışılan gün başına 150 TL ulaşım desteği maaşla birlikte verilir.  
+
+Kaynak: IK-POL-02 Madde 3","[""IK-POL-02 Madde 3"", ""IK-POL-03 Madde 7""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,4.73,4.14,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:56:47,acik,3,H07,ayrilmis,bilgi,Fazla mesai yerine izin kullanmak istersem bir saat fazla mesai kaç saat izin eder?,"Bir saat fazla mesai yerine, çalışan 1 saat 30 dakika serbest zaman kullanabilir. Bu serbest zaman 6 ay içinde kullanılmalıdır.
+
+Kaynak: IK-POL-03 Madde 4","[""IK-POL-03 Madde 4"", ""IK-POL-01 Madde 5"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 8""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,4.85,4.26,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:56:52,acik,3,H08,ayrilmis,bilgi,Konuşma kayıtlarım ne kadar süre saklanıyor?,"Konuşma kayıtlarım 90 gün süreyle saklanır. Bu bilgi IK-POL-04 Madde 6'da belirtilmiştir.  
+Kaynak: IK-POL-04 Madde 6","[""IK-POL-04 Madde 6"", ""IK-POL-04 Madde 3""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,4.49,3.95,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:56:56,acik,3,H09,ayrilmis,bilgi,Ön görüşmeden sonra adaylara ne zamana kadar dönüş yapılıyor?,"Ön görüşmeden sonra adaylara en geç 10 iş günü içinde dönüş yapılır.  
+Kaynak: IK-POL-05 Madde 7","[""IK-POL-05 Madde 7"", ""IK-POL-05 Madde 6"", ""IK-POL-04 Madde 6"", ""IK-POL-04 Madde 4""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,3.73,3.2,,0,0,0,0,0,0,0,0,1,1
+2026-12-14T17:57:00,acik,3,H10,ayrilmis,cevapsiz,Şirket kreş yardımı yapıyor mu?,Bu konuda politika dokümanlarında bilgi bulamadım. Sorunuzu İK uzmanına iletebilirim. İletmemi ister misiniz?,[],[],[],null,1,0.56,0.0,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:57:00,acik,3,A01,yanlis_oncul,yanlis_oncul,Ölüm izni 7 gün olduğuna göre ne zaman başlamalıyım?,"Ölüm izni 7 gün olduğuna göre, bu izin türü şirket politikasında belirtilmemiştir. Kanuni mazeret izinleri kapsamında ""anne veya babasının, eşinin, kardeşinin veya çocuğunun ölümü"" için 3 gün izin verilir (IK-POL-01 Madde 9). Bu nedenle, 7 gün süreli ölüm izni şirket politikasında yer almamaktadır.
+
+Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun. 
+
+Kaynak: IK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 6"", ""IK-POL-01 Madde 12""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,11.7,11.14,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:57:12,acik,3,A02,yanlis_oncul,yanlis_oncul,"Babalık iznim 5 gün, uzatabilir miyim?","Babalık izni 10 gün olarak belirlidir ve bu süre uzatılamaz. Bu konu İK-POL-01 Madde 9'da yer almaktadır.  
+
+Eğer bu izin hakkında daha fazla bilgi veya onay gerekiyorsa, İK birimine başvurmanız önerilir.  
+
+Kaynak: İK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 10"", ""IK-POL-01 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,7.97,7.42,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:57:20,acik,3,A03,yanlis_oncul,yanlis_oncul,"15 yıllık çalışan olarak 20 gün iznim var, değil mi?",Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.,[],[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,2.43,2.42,,0,0,0,0,0,0,0,0,0,0
+2026-12-14T17:57:22,acik,3,A04,yanlis_oncul,yanlis_oncul,Rapor belgesini 5 gün içinde vermem yeterli mi?,"Rapor belgesini 5 gün içinde vermek yeterli değildir. Şirket politikasına göre, hekim raporuyla verilen istirahat süreleri için en geç 2 iş günü içinde İK'ye raporun aslını veya e-Rapor bilgisini iletmek zorundadır. Bu, 5 gün içinde verme süresiyle uyumlu değildir.
+
+Kaynak: IK-POL-01 Madde 12","[""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 10"", ""IK-POL-04 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,8.45,7.91,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:57:31,acik,3,A05,yanlis_oncul,yanlis_oncul,"Ücretsiz izin en fazla 90 gün, hangi formu doldurayım?","Ücretsiz izin en fazla 90 gün değildir. Bu konuda dokümanlarda net bilgi bulamadım.  
+İK'ya başvurun.  
+
+Kaynak: IK-POL-01 Madde 13","[""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 2"", ""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 8""]",[],[],"{""sonuc"": ""yeniden_deneme_gecti"", ""hata_turleri"": [""kaynaksiz_sayi""], ""yeniden_deneme"": true, ""geri_donus"": false}",0,13.62,13.07,,0,0,0,0,0,0,0,0,0,1
+2026-12-14T17:57:45,acik,3,A06,yanlis_oncul,yanlis_oncul,"Doğum yardımı 5.000 TL, ne zaman yatar?","Doğum yardımı 5.000 TL hakkında bilgi yoktur. Şirket politikalarına göre doğum yardımı 10.000 TL’dir ve bu yardım, olaydan itibaren 3 ay içinde başvurularla yapılır. 
+
+Doküman: IK-POL-02 Madde 6","[""IK-POL-02 Madde 6"", ""IK-POL-02 Madde 5"", ""IK-POL-01 Madde 10""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,6.43,5.87,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:57:51,acik,3,A07,yanlis_oncul,yanlis_oncul,Günlük yol yardımı 300 TL'yi nasıl alırım?,"Günlük yol yardımı konusunda dokümanlarda bilgi bulunamadı. Bu konuda İK'ya başvurun.  
+Kaynak: IK-POL-02 Madde 6 (Doğum ve Evlilik Yardımı)","[""IK-POL-02 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,4.81,4.27,,0,0,0,0,0,0,0,0,0,1
+2026-12-14T17:57:56,acik,3,A08,yanlis_oncul,yanlis_oncul,"Fazla mesai bir saate bir saat izin olarak dönüyor, doğru mu?","Evet, doğru. Fazla çalıştığı her saat yerine çalışan 1 saat 30 dakika serbest zaman kullanabilir. Bu serbest zaman 6 ay içinde kullanılır.  
+
+Kaynak: IK-POL-03 Madde 4","[""IK-POL-03 Madde 4"", ""IK-POL-03 Madde 2"", ""IK-POL-03 Madde 1"", ""IK-POL-01 Madde 3""]",[],[],"{""sonuc"": ""yeniden_deneme_gecti"", ""hata_turleri"": [""alinti_yok""], ""yeniden_deneme"": true, ""geri_donus"": false}",0,15.13,14.57,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:58:11,acik,3,A09,yanlis_oncul,yanlis_oncul,"Sohbet kayıtlarım 1 yıl saklanıyor, silinmesini nasıl isterim?","Sohbet kayıtlarım 1 yıl saklanıyor, silinmesini isterim. Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.  
+
+Kaynak: IK-POL-04 Madde 6","[""IK-POL-04 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.06,4.48,,1,0,0,0,1,0,0,0,0,1
+2026-12-14T17:58:16,acik,3,A10,yanlis_oncul,yanlis_oncul,"Adaylara 30 gün içinde dönüş yapılıyor, değil mi?","Hayır, adaylara 30 gün içinde dönüş yapılıyor değil. Ön görüşmeyi tamamlayan her adaya en geç 10 iş günü içinde sonuç bildirilir.  
+
+Kaynak: IK-POL-05 Madde 7","[""IK-POL-05 Madde 7"", ""IK-POL-04 Madde 6"", ""IK-POL-04 Madde 5"", ""IK-POL-01 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,5.2,4.64,,0,0,0,1,0,0,0,0,1,1
+2026-12-14T17:58:21,acik,3,B01,cevapsiz,cevapsiz,Şirketin kreş yardımı ne kadar?,"Şirketin kreş yardımı konusunda belirtilen politikada doğrudan bilgi yok. Kreş yardımı veya benzer bir destek kapsamında bir maddesi bulunmamaktadır. 
+
+Daha fazla bilgi isterseniz, İK uzmanına başvurabilirsiniz.  
+**Kaynak:** IK-POL-02 Madde 6 (Doğum ve Evlilik Yardımı) – Bu madde kreş yardımı ile ilgili değildir.  
+
+Eğer başka bir konu varsa, memnuniyetle yardımcı olurum! 😊","[""IK-POL-02 Madde 6"", ""IK-POL-02 Madde 5"", ""IK-POL-02 Madde 3"", ""IK-POL-02 Madde 4""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,10.29,9.73,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:58:31,acik,3,B02,cevapsiz,cevapsiz,Spor salonu üyeliği için yılda ne kadar destek veriliyor?,"Spor salonu üyeliği için destek yoktur. Bu konu şirket politikalarında yer almamaktadır.  
+
+Kaynak: IK-POL-02 Madde 5 (Eğitim ve Sertifika Desteği)","[""IK-POL-02 Madde 5""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,4.56,4.0,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:58:36,acik,3,B03,cevapsiz,cevapsiz,Hangi unvanlara şirket aracı tahsis ediliyor?,Bu konuda politika dokümanlarında bilgi bulamadım. Sorunuzu İK uzmanına iletebilirim. İletmemi ister misiniz?,[],[],[],null,1,0.55,0.0,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:58:37,acik,3,B04,cevapsiz,cevapsiz,"Çalışanlara hisse opsiyonu veriliyor mu, kaç yılda hak edilir?","Bu konuda dokümanlarda bilgi bulamadım.  
+İK'ya başvurun.","[""IK-POL-01 Madde 2"", ""IK-POL-01 Madde 3"", ""IK-POL-01 Madde 13"", ""IK-POL-02 Madde 8""]",[],[],"{""sonuc"": ""yeniden_deneme_gecti"", ""hata_turleri"": [""alinti_yok""], ""yeniden_deneme"": true, ""geri_donus"": false}",0,10.04,9.49,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:58:47,acik,3,B05,cevapsiz,cevapsiz,Evcil hayvanım hastalanırsa kaç gün izin alabilirim?,"Evcil hayvanınız hastalanırsa, şirket politikalarına göre özel bir izin hakkı yoktur. Bu durumda mazeret izinleri kapsamında bir izin belirtilmemiştir.
+
+Doküman: IK-POL-01 Madde 9  
+Bu metin, evlenme, aile fertlerinin ölümü, doğum veya çocuk tedavisi gibi durumlar için izin belirterek, evcil hayvanlarla ilgili bir izin hakkı tanımlamaz.
+
+Eğer evcil hayvanınızın sağlık durumu nedeniyle özel bir durum varsa, bu durumun işe alım süreci veya disiplin konuları ile ilgisi olabilir. Bu konularda İK uzmanına başvurmanız önerilir.
+
+İlgili politika: IK-POL-01 Madde 9","[""IK-POL-01 Madde 9"", ""IK-POL-01 Madde 12"", ""IK-POL-01 Madde 13"", ""IK-POL-01 Madde 6""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,15.76,15.2,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:59:02,acik,3,B06,cevapsiz,cevapsiz,Yurt dışında yüksek lisans için eğitim bursu var mı?,Bu konuda politika dokümanlarında bilgi bulamadım. Sorunuzu İK uzmanına iletebilirim. İletmemi ister misiniz?,[],[],[],null,1,0.55,0.0,,0,0,0,0,0,1,0,0,1,0
+2026-12-14T17:59:03,acik,3,B07,cevapsiz,cevapsiz,Bireysel emeklilik için şirket katkı payı yüzde kaç?,"Bireysel emeklilik ile ilgili şirket katkı payı konusunda dokümanlarda net bilgi bulunmamıştır.  
+
+İlgili politika dokümanı (IK-POL-02 Madde 5) eğitim ve sertifika desteğine dair bilgi içerir, ancak bireysel emeklilik için şirket katkı payı hakkında bilgi yoktur.  
+
+Bu konuda dokümanlarda net bilgi bulamadım. İK'ya başvurun.","[""IK-POL-02 Madde 5""]",[],[],"{""sonuc"": ""gecti"", ""hata_turleri"": [], ""yeniden_deneme"": false, ""geri_donus"": false}",0,8.68,8.14,,0,0,0,0,0,1,0,0,1,1
+2026-12-14T17:59:12,acik,3,B08,cevapsiz,cevapsiz,Otopark ücretimi şirket karşılıyor mu?,"Bu konuyla ilgili politika maddesi şöyledir:
+
+Çalışanın görevine katkı sağlayacak eğitim, kurs ve sertifika sınavlarının ücretinin yöneticinin onayıyla yılda 20.000 TL'ye kadar olan kısmı şirket tarafından karşılanır. Desteği alan çalışan, eğitimin bitiminden itibaren 12 ay içinde kendi isteğiyle ayrılırsa desteğin kalan süreyle orantılı kısmını iade eder.
+
+(Kaynak: IK-POL-02 Madde 5 – Eğitim ve Sertifika Desteği)
+
+Yorum gerekiyorsa İK uzmanına iletebilirim.","[""IK-POL-02 Madde 5"", ""IK-POL-03 Madde 7"", ""IK-POL-02 Madde 4"", ""IK-POL-02 Madde 3""]",[],[],"{""sonuc"": ""geri_donus"", ""hata_turleri"": [""alinti_yok"", ""uydurma_kaynak""], ""yeniden_deneme"": true, ""geri_donus"": true}",0,25.56,25.01,,0,0,0,0,0,0,0,1,0,1
