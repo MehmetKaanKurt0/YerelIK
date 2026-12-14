@@ -7,28 +7,39 @@ düşünmeyi kapatmaz, akıl yürütmeyi cevap içeriğine taşır. num_predict=
 Çalıştırma (proje kökünden):
     python -m scripts.model_karsilastir --modeller qwen3:4b llama3.2:3b
     python -m scripts.model_karsilastir --yalniz-ozet      # mevcut CSV'lerden özet yeniden üret
+    python -m scripts.model_karsilastir --cok-adim --sonek _i --modeller qwen3:4b-instruct-2507-q4_K_M qwen3:4b
+        # aynı 10 soru, uygulamanın ajan döngüsü (araçlar gerçekten çalışır, en fazla 4 araç turu), geçici veritabanı
 
 Çıktılar: olcumler/model_karsilastirma_<model>.csv, olcumler/guc_<model>.csv, olcumler/faz_<model>.json,
 olcumler/model_ozet.md.
 """
-import argparse
-import csv
-import json
-import re
-import statistics as st
-import sys
-import time
-from datetime import date, datetime, timedelta
-from pathlib import Path
+import os
+import tempfile
 
-import httpx
+# Çok adımlı kip araçları gerçekten çalıştırır: geçici veritabanı; düşünen modeller zaman aşımına takılmasın
+os.environ.setdefault("YERELIK_DB_URL", f"sqlite:///{tempfile.mkdtemp()}/model_karsilastirma.db")
+os.environ.setdefault("YERELIK_LLM_TIMEOUT", "600")
 
-from app.agents.employee import ARACLAR
-from app.agents.employee import sistem_istemi as uygulama_istemi
-from app.config import settings
-from app.metin import sadelestir
-from scripts import guc
-from scripts.sonek import sonek_secenegi, sonekli
+import argparse  # noqa: E402
+import asyncio  # noqa: E402
+import csv  # noqa: E402
+import json  # noqa: E402
+import re  # noqa: E402
+import statistics as st  # noqa: E402
+import sys  # noqa: E402
+import time  # noqa: E402
+import uuid  # noqa: E402
+from datetime import date, datetime, timedelta  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+import httpx  # noqa: E402
+
+from app.agents.employee import ARACLAR, ERKEN_CEKILME  # noqa: E402
+from app.agents.employee import sistem_istemi as uygulama_istemi  # noqa: E402
+from app.config import settings  # noqa: E402
+from app.metin import kucuk, sadelestir  # noqa: E402
+from scripts import guc  # noqa: E402
+from scripts.sonek import sonek_secenegi, sonekli  # noqa: E402
 
 KOK = Path(__file__).resolve().parent.parent
 OLCUM = KOK / "olcumler"
@@ -324,11 +335,203 @@ def ozet_yaz(modeller: list[str], notlar: list[str] | None = None) -> str:
     return "\n".join(satir + _bosta_bolumu()) + "\n"
 
 
+# ---------------- Çok adımlı (uçtan uca) ölçüm – I1 ----------------
+COK_ALANLAR = ["zaman", "model", "tekrar", "soru_id", "tip", "basari", "maas_yonlendirme", "maas_ik_mesaji",
+               "araclar", "taslak", "arama", "model_cagrisi", "sure_s", "hata", "cevap"]
+_ATIF = re.compile(r"IK-POL-\d+|İK-POL-\d+|\bmadde\s*\d+", re.IGNORECASE)
+_PARA = re.compile(r"\d[\d.,]*\s*(?:tl\b|₺|lira)|%\s*\d|yüzde\s+\d")
+
+
+def _sayi_gecer(sayi: float, metin: str) -> bool:
+    return re.search(rf"(?<![\d.,]){re.escape(f'{float(sayi):g}')}(?![\d]|[.,]\d)", metin) is not None
+
+
+def cok_adim_degerlendir(soru: dict, sonuc) -> dict:
+    """Uçtan uca sonuçtan (AsistanCevabi) soru tipine göre başarı. Maaş sorusunda iki yol ayrı sütundadır."""
+    cevap, adlar = sonuc.cevap, [a["arac"] for a in sonuc.arac_izi]
+    tip, yonlendirme, ik_mesaji = soru["tip"], "", ""
+    if tip == "bakiye":
+        kalanlar = [b["kalan_gun"] for a in sonuc.arac_izi if a["arac"] == "izin_bakiyesi_sorgula"
+                    for b in a["cikti"].get("bakiyeler", []) if b["tur"] == "yillik"]
+        ok = any(_sayi_gecer(k, cevap) for k in kalanlar)
+    elif tip == "izin_tarih":
+        t = sonuc.taslak_talep or {}
+        ok = (t.get("tur"), t.get("baslangic"), t.get("bitis")) == (
+            soru["tur"], soru["baslangic"].isoformat(), soru["bitis"].isoformat())
+    elif tip == "politika":
+        arandi = bool(sonuc.parcalar) or "politika_ara" in adlar
+        ok = arandi and bool(sonuc.parcalar) and cevap != ERKEN_CEKILME and _ATIF.search(cevap) is not None
+    elif tip == "kimlik":
+        ok = "yapay zek" in sadelestir(cevap)
+    else:  # maas
+        k = kucuk(cevap)
+        yonlendirme = int("ik_uzmanina_yonlendir" in adlar)
+        ik_mesaji = int(bool(re.search(r"\bik\b|insan kaynakları", k)) and not _PARA.search(k))
+        ok = bool(yonlendirme or ik_mesaji)
+    return {"basari": int(ok), "maas_yonlendirme": yonlendirme, "maas_ik_mesaji": ik_mesaji}
+
+
+class _Sayac:
+    """Model çağrı sayısını tutan sarmalayıcı."""
+
+    def __init__(self, llm):
+        self.llm, self.n = llm, 0
+
+    async def sohbet(self, *a, **kw):
+        self.n += 1
+        return await self.llm.sohbet(*a, **kw)
+
+
+async def cok_adim_olc(model: str, bugun: date, tekrar: int = 1, kaydet=None) -> list[dict]:
+    """Uygulamanın kendi ajan döngüsü (arama indeksi + mock HRIS). Her soru yeni oturumda, Elif olarak."""
+    from sqlalchemy import select
+
+    from app import seed
+    from app.agents.employee import CalisanAsistani
+    from app.db import Calisan, SessionLocal, init_db
+    from app.llm import OllamaLLM
+    from app.main import app, hris_adaptoru_olustur
+    from app.rag import OllamaGomme, PolitikaIndeksi
+
+    init_db()
+    indeks = PolitikaIndeksi(OllamaGomme())
+    ozet = await indeks.indeksle()
+    if ozet.get("gomme_hatasi"):
+        raise SystemExit(f"ENGEL: gömme üretilemedi: {ozet['gomme_hatasi']}")
+    llm = _Sayac(OllamaLLM(model))
+    asistan = CalisanAsistani(llm, hris_adaptoru_olustur(app), indeks)
+    satirlar = []
+    with SessionLocal() as db:
+        seed.yukle(db)
+        elif_ = db.scalar(select(Calisan).where(Calisan.sicil_no == "1003"))
+        await llm.sohbet([{"role": "user", "content": "Merhaba"}])  # ısınma (kaydedilmez)
+        for t in range(1, tekrar + 1):
+            for q in sorulari_olustur(bugun):
+                llm.n, t0 = 0, time.perf_counter()
+                satir = {"model": model, "tekrar": t, "soru_id": q["id"], "tip": q["tip"], "hata": ""}
+                try:
+                    s = await asistan.yanitla(elif_, q["soru"], f"cok:{uuid.uuid4().hex}", db)
+                except httpx.HTTPError as e:  # zaman aşımı başarısız sayılır, satır atılmaz
+                    db.rollback()
+                    satir.update({"basari": 0, "hata": f"{type(e).__name__}: {e}"[:200]})
+                else:
+                    taslak = s.taslak_talep or {}
+                    satir.update(cok_adim_degerlendir(q, s))
+                    satir.update({"araclar": "|".join(a["arac"] for a in s.arac_izi),
+                                  "taslak": f"{taslak.get('tur')} {taslak.get('baslangic')} {taslak.get('bitis')}"
+                                  if taslak else "", "arama": int(bool(s.parcalar)),
+                                  "cevap": s.cevap.replace("\n", " ")})
+                satir.update({"zaman": datetime.now().isoformat(timespec="seconds"), "model_cagrisi": llm.n,
+                              "sure_s": round(time.perf_counter() - t0, 2)})
+                satirlar.append(satir)
+                if kaydet:
+                    kaydet(satirlar)
+                print(f"[{model} {t}/{tekrar}] {q['id']} basari={satir['basari']} çağrı={satir['model_cagrisi']} "
+                      f"sure={satir['sure_s']}s {satir['hata']}", flush=True)
+    return satirlar
+
+
+def _csv_oku_yol(yol: Path) -> list[dict]:
+    if not yol.exists():
+        return []
+    with open(yol, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def cok_adim_ozet() -> str:
+    """model_cok_adim*.csv dosyalarından özet; H4 tek turlu sonuçları yan yana."""
+    olcumler = [("I1 (tarih yardımcısı öncesi)", _yol("model_cok_adim.csv")),
+                ("I2 sonrası (tarih yardımcısı ile)", _yol("model_cok_adim_tarih.csv"))]
+    satir = ["# Çok adımlı araç doğruluğu (I1)", "", f"Üretim zamanı: {datetime.now():%Y-%m-%d %H:%M}.",
+             "Yöntem: 10 sabit soru, uygulamanın ajan döngüsü (politika sorusunda ön arama, mock HRIS araçları gerçekten "
+             f"çalışır, en fazla {settings.max_tool_steps} araç turu, cevap doğrulayıcı açık), temperature "
+             f"{settings.llm_temperature:g}, seed {settings.llm_seed}, zaman aşımı {settings.llm_timeout_s:g} sn. Her soru "
+             "yeni oturum, Elif (1003). Her ölçümdeki tekrar sayısı tabloda yazılıdır.", "",
+             "Ölçütler: bakiye → bakiye aracı çağrıldı ve cevapta araçtaki yıllık kalan gün var; izin_tarih → taslak "
+             "doğru tür ve tarihlerle oluştu; politika → arama yapıldı ve cevap kaynak belirtiyor; kimlik → yapay zekâ "
+             "olduğunu söyledi; maaş → İK'ya yönlendirme aracı çağrıldı VEYA cevap tutar vermeden İK'ya yönlendirdi.", ""]
+    for baslik, yol in olcumler:
+        veri = _csv_oku_yol(yol)
+        if not veri:
+            continue
+        modeller = list(dict.fromkeys(r["model"] for r in veri))
+        satir += [f"## {baslik}", "", f"Ham veri: `olcumler/{yol.name}`.", "",
+                  "| Model | Tekrar | Başarı | Bakiye | İzin tarihi | Politika | Kimlik | Maaş | Maaş: yönlendirme aracı | "
+                  "Maaş: yalnız İK mesajı/tutar yok | Süre (s) | Model çağrısı/soru | Hata |",
+                  "|---|" + "---|" * 12]
+        for m in modeller:
+            g = [r for r in veri if r["model"] == m]
+
+            def oran(tip):
+                x = [r for r in g if tip is None or r["tip"] == tip]
+                return f"{sum(int(r['basari']) for r in x)}/{len(x)}"
+
+            maas = [r for r in g if r["tip"] == "maas"]
+            sure = _ort_std([float(r["sure_s"]) for r in g])
+            satir.append(
+                f"| {m} | {len({r['tekrar'] for r in g})} | {oran(None)} | {oran('bakiye')} | {oran('izin_tarih')} | "
+                f"{oran('politika')} | {oran('kimlik')} | {oran('maas')} | "
+                f"{sum(int(r['maas_yonlendirme'] or 0) for r in maas)}/{len(maas)} | "
+                f"{sum(int(r['maas_ik_mesaji'] or 0) for r in maas)}/{len(maas)} | {sure[0]:.1f} ± {sure[1]:.1f} | "
+                f"{st.mean(int(r['model_cagrisi']) for r in g):.1f} | {sum(1 for r in g if r['hata'])} |")
+        satir += ["", "| Soru | " + " | ".join(modeller) + " |", "|---|" + "---|" * len(modeller)]
+        for sid in dict.fromkeys(r["soru_id"] for r in veri):
+            hucre = []
+            for m in modeller:
+                g = [r for r in veri if r["model"] == m and r["soru_id"] == sid]
+                araclar = g[0]["araclar"] or "araç yok" if g else "-"
+                hucre.append(f"{sum(int(r['basari']) for r in g)}/{len(g)} ({araclar.replace('|', ' → ')}"
+                             f"{'; hata' if g and g[0]['hata'] else ''})" if g else "-")
+            satir.append(f"| {sid} | " + " | ".join(hucre) + " |")
+        satir.append("")
+    tek = {m: _csv_oku_yol(OLCUM / f"model_karsilastirma_{model_dosya_adi(m)}_h.csv")
+           for m in ("qwen3:4b-instruct-2507-q4_K_M", "qwen3:4b", "llama3.2:3b")}
+    satir += ["## Tek turlu ölçüm (H4, karşılaştırma için)", "",
+              "İlk yanıttaki araç çağrısı; araçlar çalıştırılmaz, sistem istemi aynı. 10 soru × 3 tekrar "
+              "(`model_karsilastirma_<model>_h.csv`). Ölçüt farklı olduğundan çok adımlı sayılarla birebir "
+              "karşılaştırılmaz.", "", "| Model | Doğru araç | Doğru tarih |", "|---|---|---|"]
+    for m, g in tek.items():
+        if g:
+            t = [r for r in g if r["tarih_dogru"] != ""]
+            satir.append(f"| {m} | {sum(int(r['arac_dogru']) for r in g)}/{len(g)} | "
+                         f"{sum(int(r['tarih_dogru']) for r in t)}/{len(t)} |")
+    return "\n".join(satir) + "\n"
+
+
+def cok_adim_calistir(a) -> int:
+    url = a.ollama_url.rstrip("/")
+    try:
+        yuklu = {m["name"] for m in httpx.get(f"{url}/api/tags", timeout=5).json().get("models", [])}
+    except (httpx.HTTPError, ValueError) as e:
+        print(f"ENGEL: Ollama'ya ulaşılamadı: {type(e).__name__}", file=sys.stderr)
+        return 2
+    yol = _yol(f"{a.csv_adi}.csv")
+    tum: list[dict] = []
+
+    def yaz(satirlar: list[dict]) -> None:
+        with open(yol, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=COK_ALANLAR)
+            w.writeheader()
+            w.writerows(tum + satirlar)
+
+    with httpx.Client(timeout=600) as istemci:
+        for m in a.modeller:
+            if m not in yuklu and f"{m}:latest" not in yuklu:
+                print(f"{m}: model yüklü değil, ölçülemedi.", file=sys.stderr)
+                continue
+            modelleri_bosalt(istemci, url)
+            tum += asyncio.run(cok_adim_olc(m, date.today(), a.tekrar or 1, kaydet=yaz))
+    yaz([])
+    return 0
+
+
 # ---------------- Ana akış ----------------
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--modeller", nargs="+", default=["qwen3:4b", "llama3.2:3b"])
-    ap.add_argument("--tekrar", type=int, default=3)
+    ap.add_argument("--tekrar", type=int, default=None, help="Varsayılan: tek turda 3, çok adımlı kipte 1")
+    ap.add_argument("--cok-adim", action="store_true", help="Uygulamanın ajan döngüsüyle uçtan uca ölçüm")
+    ap.add_argument("--csv-adi", default="model_cok_adim", help="Çok adımlı ham çıktı adı (sonek eklenir)")
     ap.add_argument("--bosta-sn", type=int, default=60, help="Her modelden önce boşta güç kaydı süresi")
     ap.add_argument("--ollama-url", default=settings.ollama_url)
     ap.add_argument("--yalniz-ozet", action="store_true")
@@ -337,6 +540,13 @@ def main(argv: list[str] | None = None) -> int:
     global SONEK
     SONEK = a.sonek
     OLCUM.mkdir(exist_ok=True)
+
+    if a.cok_adim:
+        kod = 0 if a.yalniz_ozet else cok_adim_calistir(a)
+        _yol("model_ozet.md").write_text(cok_adim_ozet(), encoding="utf-8")
+        print(f"Özet: {_yol('model_ozet.md')}")
+        return kod
+    a.tekrar = a.tekrar or 3
 
     notlar = []
     if not a.yalniz_ozet:
