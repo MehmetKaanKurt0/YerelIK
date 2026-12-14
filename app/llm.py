@@ -31,7 +31,7 @@ class OllamaLLM:
 
     async def sohbet(self, mesajlar: list[dict], araclar: list[dict] | None = None, bicim: str | None = None) -> LLMYanit:
         govde = {"model": self.model, "messages": mesajlar, "stream": False,
-                 "options": {"temperature": settings.llm_temperature}}
+                 "options": {"temperature": settings.llm_temperature, "seed": settings.llm_seed}}
         if araclar:
             govde["tools"] = araclar
         # 'think' sohbette GÖNDERİLMEZ: Ollama düşünme çıktısını ayrı alana koyar ve burada yok sayılır. Yalnız-düşünen

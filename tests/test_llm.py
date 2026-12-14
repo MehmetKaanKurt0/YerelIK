@@ -41,3 +41,12 @@ async def test_yapilandirilmis_ciktida_dusunme_kapali_istenir():
 async def test_icerikteki_dusunme_blogu_temizlenir(ham):
     y = await _llm({"content": ham}, []).sohbet([])
     assert y.icerik == "Sekiz gün."
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("bicim", [None, "json"])
+async def test_uretim_deterministik_ayarlarla_istenir(bicim):
+    """HE1: tüm sohbet çağrıları temperature 0 ve sabit seed ile gider."""
+    istekler = []
+    await _llm({"content": "{}"}, istekler).sohbet([], bicim=bicim)
+    assert istekler[0]["options"] == {"temperature": 0, "seed": 42}

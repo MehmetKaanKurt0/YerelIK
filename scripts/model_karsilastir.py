@@ -1,6 +1,6 @@
 """P1 – Yerel model karşılaştırması (B2/B3).
 
-Her modele 10 sabit Türkçe soru sorulur (Ollama /api/chat, stream=false, temperature 0.2),
+Her modele 10 sabit Türkçe soru sorulur (Ollama /api/chat, stream=false; temperature ve seed uygulama ayarlarından),
 her soru 3 tekrar, önce 1 ısınma isteği. 'think' uygulamadaki gibi GÖNDERİLMEZ: yalnız-düşünen modellerde think=false
 düşünmeyi kapatmaz, akıl yürütmeyi cevap içeriğine taşır. num_predict=4096 kaçak üretime karşı üst sınırdır. Sistem istemi ve araç tanımları uygulamanın kendisinden alınır.
 
@@ -127,7 +127,7 @@ def degerlendir(soru: dict, icerik: str, cagrilar: list[dict]) -> dict:
 
 def sohbet(istemci: httpx.Client, url: str, model: str, mesajlar: list[dict]) -> tuple[dict, float]:
     govde = {"model": model, "messages": mesajlar, "tools": ARACLAR, "stream": False,
-             "options": {"temperature": 0.2, "num_predict": 4096}}
+             "options": {"temperature": settings.llm_temperature, "seed": settings.llm_seed, "num_predict": 4096}}
     t0 = time.perf_counter()
     r = istemci.post(f"{url}/api/chat", json=govde)
     r.raise_for_status()
@@ -273,7 +273,7 @@ def ozet_yaz(modeller: list[str], notlar: list[str] | None = None) -> str:
     satir = ["# Model karşılaştırma özeti (P1)", "",
              f"Üretim zamanı: {datetime.now():%Y-%m-%d %H:%M}. Ham veri: `olcumler/model_karsilastirma_<model>.csv`.",
              "Yöntem: 10 sabit Türkçe soru × 3 tekrar (her model için 1 ısınma isteği ayrı), Ollama /api/chat, "
-             "stream=false, temperature 0,2. `think` parametresi uygulamadaki gibi gönderilmez (yalnız-düşünen modellerde "
+             f"stream=false, temperature {settings.llm_temperature:g}, seed {settings.llm_seed}. `think` parametresi uygulamadaki gibi gönderilmez (yalnız-düşünen modellerde "
              "think=false düşünmeyi kapatmaz, İngilizce akıl yürütmeyi cevaba taşır); üretilen token ve süre düşünmeyi içerir. "
              "Tek turluk ölçüm: modelin ilk yanıtındaki araç çağrısı "
              "değerlendirilir, araçlar çalıştırılmaz. ± değerleri standart sapmadır (n = tüm ölçümler). Her modelin "

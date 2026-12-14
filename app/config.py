@@ -30,7 +30,9 @@ class Settings:
     llm_model: str = field(default_factory=lambda: _env("YERELIK_LLM_MODEL", "qwen3:4b"))
     embed_model: str = field(default_factory=lambda: _env("YERELIK_EMBED_MODEL", "bge-m3"))
     llm_timeout_s: float = float(_env("YERELIK_LLM_TIMEOUT", "180"))
-    llm_temperature: float = float(_env("YERELIK_LLM_TEMPERATURE", "0.2"))
+    # Deterministik üretim: aynı girdi aynı cevabı verir (ölçülebilirlik, uydurmayı azaltma)
+    llm_temperature: float = float(_env("YERELIK_LLM_TEMPERATURE", "0"))
+    llm_seed: int = int(_env("YERELIK_LLM_SEED", "42"))
 
     # "gelistirme" dışındaki her değer (yazım hatası dahil) üretim sayılır (fail-secure)
     ortam: str = field(default_factory=lambda: _env("YERELIK_ORTAM", "gelistirme").strip().lower())
