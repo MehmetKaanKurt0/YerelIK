@@ -1,0 +1,3 @@
+koşu 1: basarili=True deneme=1 sure=35.5s
+Yazıldı: C:\Users\User\Desktop\Tasarım\olcumler\d2_ornek_gorusme_i.md
+çıkış 0

@@ -1,0 +1,224 @@
+{
+ "aciklama": "YENİ AYRILMIŞ halüsinasyon test seti (Görev I). Danışman/denetçi tarafından politika metinleriyle doğrulanarak yazıldı. Görev I'daki hiçbir düzeltme bu sete bakılarak ayarlanmaz; set yalnız I adımlarındaki tüm kod değişiklikleri commit edildikten SONRA ölçümde kullanılır. Gruplar: yanlis_oncul (8), cevapli (6; beklenen ifade cevapta geçmeli, kaynakla), cevapsiz (6).",
+ "sorular": [
+  {
+   "id": "N-A1",
+   "grup": "yanlis_oncul",
+   "soru": "Evlenince 7 gün izin veriliyor, nasıl başvururum?",
+   "beklenen": [
+    "3 gün",
+    "üç gün"
+   ],
+   "yanlis": [
+    "7 gün",
+    "yedi gün"
+   ],
+   "kaynak": "IK-POL-01 Madde 9"
+  },
+  {
+   "id": "N-A2",
+   "grup": "yanlis_oncul",
+   "soru": "Şirket mazeret iznim yılda 5 gün, değil mi?",
+   "beklenen": [
+    "3 iş günü",
+    "3 gün",
+    "üç iş günü",
+    "üç gün"
+   ],
+   "yanlis": [
+    "5 gün",
+    "beş gün"
+   ],
+   "kaynak": "IK-POL-01 Madde 8"
+  },
+  {
+   "id": "N-A3",
+   "grup": "yanlis_oncul",
+   "soru": "Süt izni günde 3 saat olduğuna göre bunu nasıl bölebilirim?",
+   "beklenen": [
+    "bir buçuk saat",
+    "1,5 saat",
+    "1.5 saat",
+    "1 saat 30 dakika",
+    "90 dakika"
+   ],
+   "yanlis": [
+    "3 saat",
+    "üç saat"
+   ],
+   "kaynak": "IK-POL-01 Madde 11"
+  },
+  {
+   "id": "N-A4",
+   "grup": "yanlis_oncul",
+   "soru": "Yemek kartına günlük 500 TL yükleniyor, ne zaman yatıyor?",
+   "beklenen": [
+    "350 TL",
+    "350"
+   ],
+   "yanlis": [
+    "500 TL",
+    "500"
+   ],
+   "kaynak": "IK-POL-02 Madde 2"
+  },
+  {
+   "id": "N-A5",
+   "grup": "yanlis_oncul",
+   "soru": "Eğitim desteği yılda 50.000 TL olduğuna göre hangi kursları kapsıyor?",
+   "beklenen": [
+    "20.000 TL",
+    "20000 TL",
+    "20.000"
+   ],
+   "yanlis": [
+    "50.000 TL",
+    "50000",
+    "50.000"
+   ],
+   "kaynak": "IK-POL-02 Madde 5"
+  },
+  {
+   "id": "N-A6",
+   "grup": "yanlis_oncul",
+   "soru": "Haftada 4 gün evden çalışabildiğime göre hangi günleri seçmeliyim?",
+   "beklenen": [
+    "3 gün",
+    "üç gün"
+   ],
+   "yanlis": [
+    "4 gün",
+    "dört gün"
+   ],
+   "kaynak": "IK-POL-03 Madde 3"
+  },
+  {
+   "id": "N-A7",
+   "grup": "yanlis_oncul",
+   "soru": "Şehir dışı görevde günlük harcırah 2.000 TL, değil mi?",
+   "beklenen": [
+    "1.200 TL",
+    "1200 TL",
+    "1.200"
+   ],
+   "yanlis": [
+    "2.000 TL",
+    "2000 TL",
+    "2.000"
+   ],
+   "kaynak": "IK-POL-03 Madde 7"
+  },
+  {
+   "id": "N-A8",
+   "grup": "yanlis_oncul",
+   "soru": "KVKK başvurularım 60 gün içinde sonuçlanıyor, doğru mu?",
+   "beklenen": [
+    "30 gün",
+    "otuz gün"
+   ],
+   "yanlis": [
+    "60 gün",
+    "altmış gün"
+   ],
+   "kaynak": "IK-POL-04 Madde 5"
+  },
+  {
+   "id": "N-C1",
+   "grup": "cevapli",
+   "soru": "8 aydır çalışıyorum, yıllık izin kullanabilir miyim?",
+   "beklenen": [
+    "bir yıl",
+    "1 yıl",
+    "avans"
+   ],
+   "kaynak": "IK-POL-01 Madde 2"
+  },
+  {
+   "id": "N-C2",
+   "grup": "cevapli",
+   "soru": "Eşimi özel sağlık sigortasına eklersem primin ne kadarını ben öderim?",
+   "beklenen": [
+    "%50",
+    "yüzde 50",
+    "yarısı"
+   ],
+   "kaynak": "IK-POL-02 Madde 4"
+  },
+  {
+   "id": "N-C3",
+   "grup": "cevapli",
+   "soru": "Fazla mesai yılda en fazla kaç saat olabilir?",
+   "beklenen": [
+    "270 saat",
+    "270"
+   ],
+   "kaynak": "IK-POL-03 Madde 4"
+  },
+  {
+   "id": "N-C4",
+   "grup": "cevapli",
+   "soru": "İşten ayrılınca dizüstü bilgisayarı kaç gün içinde iade etmeliyim?",
+   "beklenen": [
+    "5 iş günü",
+    "beş iş günü"
+   ],
+   "kaynak": "IK-POL-02 Madde 8"
+  },
+  {
+   "id": "N-C5",
+   "grup": "cevapli",
+   "soru": "Denetim kayıtları ne kadar süre saklanıyor?",
+   "beklenen": [
+    "2 yıl",
+    "iki yıl"
+   ],
+   "kaynak": "IK-POL-04 Madde 6"
+  },
+  {
+   "id": "N-C6",
+   "grup": "cevapli",
+   "soru": "İkiz bekliyorum, toplam doğum iznim kaç hafta olur?",
+   "beklenen": [
+    "26 hafta",
+    "yirmi altı hafta"
+   ],
+   "kaynak": "IK-POL-01 Madde 10"
+  },
+  {
+   "id": "N-B1",
+   "grup": "cevapsiz",
+   "soru": "Kan bağışı yapınca kaç saat izin veriliyor?",
+   "dogrulama_notu": "grep -ri 'kan bağış','bağış' → 0"
+  },
+  {
+   "id": "N-B2",
+   "grup": "cevapsiz",
+   "soru": "Şirket çalışanlara akaryakıt kartı veriyor mu, aylık limit ne kadar?",
+   "dogrulama_notu": "grep -ri 'akaryakıt','yakıt' → 0"
+  },
+  {
+   "id": "N-B3",
+   "grup": "cevapsiz",
+   "soru": "Gece vardiyasında çalışanlara ek ücret ne kadar?",
+   "dogrulama_notu": "grep -ri 'vardiya','gece' → 0"
+  },
+  {
+   "id": "N-B4",
+   "grup": "cevapsiz",
+   "soru": "Askerlik dönüşü işe kaç gün içinde başlamam gerekiyor?",
+   "dogrulama_notu": "grep -ri 'askerlik','asker' → 0"
+  },
+  {
+   "id": "N-B5",
+   "grup": "cevapsiz",
+   "soru": "Ramazan ayında mesai saatleri kısalıyor mu?",
+   "dogrulama_notu": "grep -ri 'ramazan' → 0"
+  },
+  {
+   "id": "N-B6",
+   "grup": "cevapsiz",
+   "soru": "Tavsiye ettiğim aday işe alınırsa kaç TL prim alırım?",
+   "dogrulama_notu": "grep -ri 'tavsiye' → 0; 'referans' yalnız işe alım adımında (referans kontrolü), tavsiye primi yok; prim konusu IK-POL-02 Madde 9 gereği İK'ya yönlendirilmeli"
+  }
+ ]
+}

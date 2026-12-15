@@ -1,0 +1,5 @@
+seviye 1 tekrar 1: 5 istek, 36.5 sn
+seviye 3 tekrar 1: 15 istek, 101.1 sn
+seviye 5 tekrar 1: 25 istek, 162.7 sn
+Özet: C:\Users\User\Desktop\Tasarım\olcumler\yuk_ozet_i.md
+çıkış 0

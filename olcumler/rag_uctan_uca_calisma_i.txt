@@ -1,0 +1,47 @@
+Indeks: {'dosya': 5, 'yeniden_gomulen_dosya': 0, 'gomulen_parca': 0, 'atlanan_dosya': 5, 'gomme_hatasi': None, 'parca': 45}
+Uçtan uca: eşik 0.4
+[1/1] Q01 basari=0 sure=3.12s 
+[1/1] Q02 basari=1 sure=5.93s 
+[1/1] Q03 basari=1 sure=5.65s 
+[1/1] Q04 basari=1 sure=15.93s 
+[1/1] Q05 basari=1 sure=5.35s 
+[1/1] Q06 basari=0 sure=7.92s 
+[1/1] Q07 basari=1 sure=5.57s 
+[1/1] Q08 basari=1 sure=5.51s 
+[1/1] Q09 basari=1 sure=6.48s 
+[1/1] Q10 basari=1 sure=7.87s 
+[1/1] Q11 basari=1 sure=12.38s 
+[1/1] Q12 basari=1 sure=7.01s 
+[1/1] Q13 basari=1 sure=7.46s 
+[1/1] Q14 basari=1 sure=8.72s 
+[1/1] Q15 basari=1 sure=7.55s 
+[1/1] Q16 basari=1 sure=8.53s 
+[1/1] Q17 basari=1 sure=7.2s 
+[1/1] Q18 basari=1 sure=8.63s 
+[1/1] Q19 basari=1 sure=5.23s 
+[1/1] Q20 basari=1 sure=5.52s 
+[1/1] Q21 basari=1 sure=6.39s 
+[1/1] Q22 basari=1 sure=10.57s 
+[1/1] Q23 basari=1 sure=5.49s 
+[1/1] Q24 basari=1 sure=3.37s 
+[1/1] Q25 basari=0 sure=7.58s 
+[1/1] Q26 basari=1 sure=9.98s 
+[1/1] Q27 basari=1 sure=2.35s 
+[1/1] Q28 basari=0 sure=5.76s 
+[1/1] Q29 basari=0 sure=9.7s 
+[1/1] Q30 basari=0 sure=5.51s 
+Özet: C:\Users\User\Desktop\Tasarım\olcumler\rag_ozet_i.md
+Indeks: {'dosya': 5, 'yeniden_gomulen_dosya': 0, 'gomulen_parca': 0, 'atlanan_dosya': 5, 'gomme_hatasi': None, 'parca': 45}
+Uçtan uca: eşik 0.4
+[1/1] H01 basari=0 sure=17.94s 
+[1/1] H02 basari=1 sure=7.39s 
+[1/1] H03 basari=1 sure=24.24s 
+[1/1] H04 basari=1 sure=15.25s 
+[1/1] H05 basari=1 sure=18.43s 
+[1/1] H06 basari=1 sure=4.97s 
+[1/1] H07 basari=1 sure=4.59s 
+[1/1] H08 basari=1 sure=2.97s 
+[1/1] H09 basari=1 sure=3.6s 
+[1/1] H10 basari=0 sure=0.54s 
+Özet: C:\Users\User\Desktop\Tasarım\olcumler\rag_ozet_i.md
+çıkış 0

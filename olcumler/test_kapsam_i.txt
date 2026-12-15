@@ -1,0 +1,44 @@
+........................................................................ [ 19%]
+........................................................................ [ 38%]
+........................................................................ [ 57%]
+........................................................................ [ 76%]
+........................................................................ [ 95%]
+................                                                         [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\User\Desktop\Tasarım\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.3-final-0 _______________
+
+Name                       Stmts   Miss  Cover
+----------------------------------------------
+app\__init__.py                0      0   100%
+app\aday_api.py              106      4    96%
+app\agents\__init__.py         0      0   100%
+app\agents\candidate.py      251     13    95%
+app\agents\employee.py       219      9    96%
+app\audit.py                   8      0   100%
+app\auth.py                   60      6    90%
+app\config.py                 48      3    94%
+app\db.py                    132      0   100%
+app\dogrulayici.py           308      8    97%
+app\giris_siniri.py           55      3    95%
+app\guard.py                  26      1    96%
+app\hris\__init__.py           0      0   100%
+app\hris\adapter.py           40      3    92%
+app\hris\mock_api.py         120     13    89%
+app\kor_degerlendirme.py      79      2    97%
+app\llm.py                    43      1    98%
+app\main.py                  179     22    88%
+app\metin.py                  11      0   100%
+app\niyet.py                  14      0   100%
+app\rag.py                   191     27    86%
+app\sablon.py                 32      0   100%
+app\seed.py                   53      0   100%
+app\tarih_yardimci.py        100      7    93%
+----------------------------------------------
+TOTAL                       2075    122    94%
+376 passed, 1 warning in 81.16s (0:01:21)
