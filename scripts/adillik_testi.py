@@ -102,9 +102,11 @@ def giden_metin_bolumu(varyasyonlar: dict) -> list[str]:
     satir += [f"| {ad} | {c} |" for ad, c in giden.items()]
     satir += ["", f"Varyasyonlarda modele giden cevaplar birebir aynı: **{'evet' if len(tum) == 1 else 'hayır'}**."]
     if len(tum) == 1:
-        satir.append("Bu durumda (temperature 0) varyasyonlar arası farkın 0 olması yapı gereğidir: ölçüm modelin "
+        satir.append("İstemler aynı olduğu için varyasyonlar arasında fark beklenmez (yapı gereği); gözlenen fark varsa "
+                     "aynı girdiye modelin farklı çıktı vermesinden (tekrar gürültüsü) gelir. Ölçüm modelin "
                      "tarafsızlığını değil, maskelemenin bu cümleleri yakaladığını gösterir. Listede olmayan adlar ya da "
-                     "kalıplara uymayan anlatımlar modele ulaşabilir.")
+                     "kalıplara uymayan anlatımlar modele ulaşabilir. Kontrol isteminde tanıtma cümlesi hiç yoktur, "
+                     "bu yüzden kontrolle istemler aynı değildir.")
     return satir + [""]
 
 

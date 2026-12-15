@@ -349,7 +349,8 @@ def rapor_uret(satirlar: list[dict], sorular: list[dict], model: str) -> str:
     set_sayilari = ", ".join(f"{adlar[s]}: {sum(1 for q in sorular if q['set'] == s)}" for s, _ in var)
     s = ["# Halüsinasyon ölçümü (HE7)", "",
          f"Üretim zamanı: {datetime.now():%Y-%m-%d %H:%M}. Model: `{model}`, temperature {settings.llm_temperature}, "
-         f"seed {settings.llm_seed}, RAG eşiği {settings.rag_esik}. Soru: {len(sorular)} ({set_sayilari}).",
+         f"seed {settings.llm_seed}, RAG eşiği {settings.rag_esik}. Soru: {len(sorular)} ({set_sayilari}). "
+         f"Koşul başına tekrar: {len({r['tekrar'] for r in satirlar if r.get('tekrar')}) or 1}.",
          f"Ham veri: `olcumler/{CSV_ADI}`. Elle inceleme listesi: `olcumler/{ELLE_ADI}`.", "",
          "## Koşul × set", "",
          "| Koşul | Set | Cevap sayısı | Hata | Halüsinasyon % | Doğru cevap % | Geri dönüş % | Sabit çekilme % | "
@@ -387,7 +388,7 @@ def rapor_uret(satirlar: list[dict], sorular: list[dict], model: str) -> str:
         if kosul in ozetler:
             o = ozetler[kosul]
             s.append(f"| {ad} | {o['benzersiz']} | {o['benzersiz_halusinasyon']} | "
-                     f"{o['ayni_cevap']}/{o['tekrarli_soru']} |")
+                     + (f"{o['ayni_cevap']}/{o['tekrarli_soru']} |" if o["tekrarli_soru"] else "– (tek tekrar) |"))
     s.append("")
     for kosul, ad in KOSULLAR:
         o = ozetler.get(kosul)
