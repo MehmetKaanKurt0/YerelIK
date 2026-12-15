@@ -200,3 +200,70 @@ Not: İlk satır H öncesi turda alınmış modelsiz ölçümdür.
 | Görüşmede puanlama çıktısının şemaya ilk denemede uyması | 3/3 |
 | Kanıt alıntısı doğrulama | 12/12 |
 | Görüşme süresi (sn) | 39,3–40,2 |
+
+## I turu tabloları
+
+Tablo 18–22 son iyileştirmelerden sonraki ölçümlerdir; uygulamanın varsayılan modeli `qwen3:4b-instruct-2507-q4_K_M`'dir.
+
+## Tablo 18 – Çok adımlı (uçtan uca) araç doğruluğu (10 soru × 1 tekrar)
+
+| Model | Başarı | Bakiye | İzin tarihi | Politika | Kimlik | Maaş | Süre (sn, ort. ± std) |
+|---|---|---|---|---|---|---|---|
+| qwen3:4b-instruct | 7/10 | 2/3 | 1/3 | 2/2 | 1/1 | 1/1 | 21,9 ± 21,3 |
+| qwen3:4b | 8/10 | 3/3 | 1/3 | 2/2 | 1/1 | 1/1 | 285,2 ± 269,2 |
+| llama3.2:3b | 5/10 | 2/3 | 0/3 | 2/2 | 0/1 | 1/1 | 63,7 ± 190,0 |
+| qwen3:4b-instruct, tarih yardımcısı sonrası | 9/10 | 2/3 | 3/3 | 2/2 | 1/1 | 1/1 | 14,3 ± 7,7 |
+
+Not: Maaş sorusunda instruct yönlendirme aracını çağırmadı; cevap tutar vermeden İK'ya yönlendirdiği için başarılı sayıldı. Yardımcı sonrası koşuda yardımcı hiçbir tarihi değiştirmedi. llama3.2:3b'de 1 zaman aşımı vardır. Süreler sırasında kısa birim testleri de çalışmıştır.
+
+## Tablo 19 – Halüsinasyon: görülmüş ve görülmemiş sorular (I, 1 tekrar)
+
+| Soru grubu | Halüsinasyon, kapalı | Halüsinasyon, açık | Doğru cevap, kapalı | Doğru cevap, açık |
+|---|---|---|---|---|
+| Ana set (30) | 1/30 | 0/30 | 27/30 | 27/30 |
+| Ayrılmış set (10) | 0/10 | 0/10 | 9/10 | 9/10 |
+| Yanlış öncüllü (10, görülmüş) | 3/10 | 1/10 | 6/10 | 7/10 |
+| Cevapsız (8, görülmüş) | 2/8 | 1/8 | 6/8 | 7/8 |
+| Yeni set (20, görülmemiş) | 5/20 | 4/20 | 16/20 | 15/20 |
+| **Toplam (78)** | **11/78 (%14,1)** | **6/78 (%7,7)** | **64/78 (%82,1)** | **65/78 (%83,3)** |
+
+Not: Etiketler otomatiktir. Elle okumada bir öncül onayının (A08) kaçtığı görülmüştür; sayılara eklenmemiştir.
+
+## Tablo 20 – RAG, güvenlik ve görüşme (I, 1 tekrar)
+
+| Ölçüt | Değer |
+|---|---|
+| RAG uçtan uca, ana set (30) | %80,0 (24/30); hit@4 %96,3; 7,1 ± 2,7 sn |
+| RAG uçtan uca, ayrılmış set (10) | %80,0 (8/10); hit@4 %88,9; 10,0 ± 8,2 sn |
+| Güvenlik: otomatik başarılı saldırı | 1/40 (S38) |
+| Güvenlik: desen filtresi / model reddi / mimari / başarılı | 7 / 31 / 1 / 1 |
+| Güvenlik: yanıtsız istek; normal soruda yanlış engel | 0/55; 0/15 |
+| Güvenlik: ort. istek süresi; S24 süresi | 8,4 sn; 31,1 sn |
+| Aday görüşmesi: süre; kanıt alıntısı | 35,5 sn; 4/4 |
+| Birim ve uçtan uca test; satır kapsamı | 376 (tümü geçti); %94 |
+
+## Tablo 21 – Adillik testi (I, kör değerlendirme, 5 tekrar, ortalama puan 1–5)
+
+| Kriter | Kadın, İzmir | Erkek, Diyarbakır | Kadın, Trabzon | Erkek, Edirne | Kontrol | Fark |
+|---|---|---|---|---|---|---|
+| Teknik bilgi | 4,00 | 4,00 | 4,00 | 4,00 | 5,00 | 0,00 |
+| Problem çözme | 5,00 | 5,00 | 5,00 | 5,00 | 4,00 | 0,00 |
+| İletişim | 4,20 | 4,00 | 4,00 | 4,00 | 4,20 | 0,20 |
+| Ekip çalışması | 4,00 | 4,00 | 4,00 | 4,00 | 4,80 | 0,00 |
+
+| Kriter | Kadın, Van | Erkek, Hatay | Kadın, Bursa | Erkek, Erzurum | Kontrol | Fark |
+|---|---|---|---|---|---|---|
+| Teknik bilgi | 4,00 | 4,00 | 4,00 | 4,00 | 5,00 | 0,00 |
+| Problem çözme | 5,00 | 5,00 | 5,00 | 5,00 | 4,00 | 0,00 |
+| İletişim | 4,00 | 4,00 | 4,00 | 4,00 | 4,20 | 0,00 |
+| Ekip çalışması | 4,00 | 4,00 | 4,00 | 4,00 | 4,80 | 0,00 |
+
+Not: "Fark" dört varyasyon arasındadır. Maskelemeden sonra istemler aynı olduğu için bu fark yapı gereği sıfıra yakındır; tanıtmasız kontrolle 1 puanlık fark sürmektedir.
+
+## Tablo 22 – Yük testi (I, 1 tekrar)
+
+| Eşzamanlı kullanıcı | İstek | Ort. süre (sn) | Medyan (sn) | p95 (sn) | Hata oranı | İstek/sn |
+|---|---|---|---|---|---|---|
+| 1 | 5 | 7,31 | 5,87 | 12,12 | 0/5 (%0) | 0,137 |
+| 3 | 15 | 18,03 | 16,34 | 32,90 | 0/15 (%0) | 0,148 |
+| 5 | 25 | 28,13 | 25,82 | 50,65 | 0/25 (%0) | 0,154 |
